@@ -1,0 +1,9 @@
+version: 2
+updates:
+  # The CMS sign-in Worker's code (workers/cms-auth/upstream).
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: chore

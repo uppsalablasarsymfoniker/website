@@ -256,8 +256,9 @@ fallback for developers.
 
 How it is set up:
 
-- The Worker's code is `workers/cms-auth/index.js`, `sveltia-cms-auth` copied
-  unchanged at a pinned commit; `workers/cms-auth/wrangler.jsonc` holds the
+- The Worker's code is `sveltia-cms-auth` itself, a git submodule at
+  `workers/cms-auth/upstream/` pinned to a commit; Dependabot proposes
+  upgrades. `workers/cms-auth/wrangler.jsonc` holds the
   client ID and `ALLOWED_DOMAINS`. `.github/workflows/cms-auth.yml` deploys it
   to `sveltia-cms-auth.uppsalablasarsymfoniker.workers.dev` when that folder
   changes.

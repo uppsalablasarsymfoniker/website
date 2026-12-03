@@ -116,7 +116,10 @@ edit `gleam.toml` or `manifest.toml` by hand to do something a command does.
 
 - **Two Workers:** `wrangler.jsonc` at the root is the site;
   `workers/cms-auth/` is the CMS sign-in service, deployed by its own
-  workflow. Both deploy with the `CLOUDFLARE_API_TOKEN` repository secret.
+  workflow. Its code is the `upstream/` submodule (`sveltia-cms-auth`),
+  upgraded through Dependabot; clone with `--recurse-submodules` or run
+  `git submodule update --init`. Both deploy with the `CLOUDFLARE_API_TOKEN`
+  repository secret.
 - **Tailwind** is downloaded by `glailglind` on first build into
   `build/bin/`; the version is pinned under `[tools.tailwind]` in
   `gleam.toml`.
