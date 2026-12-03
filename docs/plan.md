@@ -424,12 +424,13 @@ listed in the pull request or commit so the board can review it.
 
 ## Migration
 
-The full migration is **deferred** until the core pages are in place. It starts with an inventory
-of the current site (the WordPress sitemap lists ~140 posts and ~20 pages:
-concerts back to 2015, ~45 member profiles from 2018, competition pages, news,
-ticket notices, and the leftover pages above), and a keep / rework / drop
-decision per group. The intent is to clean up rather than carry everything
-over.
+The inventory of the current site is in
+[migration/inventory.md](migration/inventory.md): every page and post with a
+keep / rework / drop proposal, its new home, and its redirect. In short:
+concerts from 2015 move to `content/concerts/`; each competition becomes one
+news item, with the early results as a list on the about page; the 2018 member
+profiles, the 2022 member and board lists, and the leftover pages are dropped.
+The intent is to clean up rather than carry everything over.
 
 Then:
 

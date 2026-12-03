@@ -1,0 +1,104 @@
+# Inventory of the current site
+
+What the WordPress site at uppsalablasarsymfoniker.se holds, and what happens
+to each part in the move (issue #6). Crawled 2026-12-03 from the site's
+sitemap: 131 posts, 23 pages, 1 gallery, and about 220 linked files. The
+REST API and the uploads folder listing are closed, so media is what pages and
+posts link to.
+
+The detail is in four files, one row per page or post, each with its old URL,
+a proposal, the new home, the redirect, and the images that belong to it:
+
+| File | Covers |
+|---|---|
+| [pages.md](pages.md) | The 23 pages, menus, home page sections, footer, sponsors, press, English page |
+| [concerts.md](concerts.md) | 62 concert posts and ticket notices, 2015–2027 |
+| [competitions-news.md](competitions-news.md) | SM, VM and EM pages and results, news posts, press releases |
+| [members-media.md](members-media.md) | The 2018 member profiles (as a group), all media, videos |
+
+Proposals are ours, not yet the board's: the open questions below decide the
+uncertain ones.
+
+## Decisions by group
+
+| Group | Size | Proposal | New home |
+|---|---|---|---|
+| Fixed pages (home, about, join, booking, contact, English) | 7 | rework, mostly done | `content/pages/` already holds the rewritten text |
+| Concerts 2025–2027 | 8 | keep, done | `content/concerts/` |
+| Concerts 2015–2024 | 21 events | keep; 7 need rework (thin or wrong text) | `content/concerts/<date>-<slug>.sv.md` |
+| Concert notices, duplicates, placeholders | 14 posts | drop, fold dates and ticket links into their concerts | redirect to the concert or `/konserter/` |
+| Competition results (VM 2017 – EM 2024) | 8 competitions, ~20 posts and pages | rework: one news item per competition, dated on competition day, merging its result post, announcement and duplicates | `content/news/` (SM 2023 is done) |
+| Early SM results (2001, 2002, 2004) and `/tavlingar/` | 4 pages | rework into a results list | "Tävlingar" section of `/om-oss/` (draft in competitions-news.md) |
+| General news | 16 posts | keep 1 (Distansprojekt 2020), drop the rest (one-liners, ticket notices) | `content/news/` |
+| "Sagt om oss" quotes | 13 | rework: a curated few, if the board wants them | home or `/om-oss/` |
+| Press page | 5 PDFs, 8 photos | rework: keep the photos and logo as a press kit; drop the PDFs, which hold personal phone numbers | press section, place to decide |
+| Sponsors | 4 | rework: confirm current sponsors and logos | footer strip or `/om-oss/` |
+| Member list and board list (2022) | 2 pages | drop: stale, no consent | the consent-based member list (decision 0012) |
+| Member profiles (2018) | 50 posts, 80 images | drop | redirect to `/om-oss/` |
+| Photo gallery (2018) | 1 page, 20 photos | drop the page; maybe reuse a few photos with consent | — |
+| Videos | 8 YouTube videos, 1 playlist, all on the orchestra's channel | keep as links or embeds, per issue #12 | `/om-oss/` and the competition news items |
+| Leftovers (membership plugin, `test`, home drafts, repertoire) | 10 pages | drop | redirect to `/` or let them 404 |
+
+The concert inventory suggests a separate `competitions` collection for
+competition performances. This inventory uses news items instead: they fit the
+existing content model, and SM 2023 is already one. A collection can come
+later (#26) without changing the URLs.
+
+## Redirects
+
+Every file lists its own. In short: dropped pages go to their nearest parent
+(`/om-oss/`, `/konserter/`, `/nyheter/`), merged posts go to the item they were
+merged into, and `/english/` goes to `/en/`. The 50 member profile URLs contain
+names, so they aren't listed here; regenerate them at migration time from
+`/category/orkestermedlemmar/feed/?paged=1..5`. Issue #14 builds the redirects
+from these tables.
+
+## Media
+
+About 124 MB in 220 linked files. To keep: concert posters and photos for the
+kept concerts (~30 MB), competition photos and diplomas (~5 MB), and the press
+kit. The three 2018 group photos are 54 MB at full size: commit web-sized
+copies only and keep the originals outside git. Everything is converted to
+WebP at web size on the way in (see #29). Drop: the member portraits, the 2018
+gallery, theme graphics, and two files that are already 404.
+
+Several images are third-party photos (venues, Wikimedia, other ensembles'
+press photos); check their licences before reuse.
+
+## Open questions for the board
+
+1. **Concert archive:** keep everything from 2015 with a real description
+   (about 30 concerts), or only 2018 onward?
+2. **Thin concerts:** can someone supply a time and a sentence for Carmina
+   Burana 2015 (current text belongs to another concert), the 2018 Slottskyrkan
+   service, Regementsparken Gävle 2019 and the 2022 Linköping gala, or drop
+   them?
+3. **Members named in old texts** (soloists, presenters, a composer, the chair
+   quoted in a press text): may their names stay in the public archive, under
+   decision 0012?
+4. **Results:** what were the results of SM 2025 and EM 2026 (Stuttgart)? The
+   old site has neither. How many SM wins is it now? The old home page says
+   both 4 and 5.
+5. **"Guld vid EM 2023 och 2024":** the about page says gold, the old result
+   pages say 7th (91.08 p) and 6th (91.00 p). Was a gold rating awarded?
+6. **"Sagt om oss" quotes:** keep them? Which ones, and where? May we use the
+   portraits?
+7. **Press:** a press section with downloadable photos? Is there a group photo
+   newer than 2018, who holds the photo rights, and which address is the press
+   contact (a role address, not a personal phone)?
+8. **Sponsors:** who are the current sponsors and funders, and can we get
+   their current logos?
+9. **Board list:** list the board on the site (roles only, or names with
+   consent)?
+10. **Videos and photos:** is there anything newer than 2017–2018 to feature?
+    (See #12.)
+11. **Two-venue concerts** (Orphei Drängar 2022, Stockholm and Uppsala): two
+    concert files, or one with several venues?
+12. **Old name:** show the early results under the name Uppsala
+    Blåsarsinfonietta?
+
+## Next
+
+- #7 migrates what is kept, using these tables.
+- #14 builds the redirects from the *Redirects* sections.
+- #12 decides how the videos are shown.

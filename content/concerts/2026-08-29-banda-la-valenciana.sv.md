@@ -1,5 +1,5 @@
 +++
-title = "Gemensam konsert med Banda La Valenciana test"
+title = "Gemensam konsert med Banda La Valenciana"
 summary = "Vi tar emot den spanska orkestern Banda La Valenciana från Barcelona. Gratis och öppet för alla."
 performances = [ 2026-08-29T15:00:00 ]
 venue = "Uppsala Missionskyrka"
