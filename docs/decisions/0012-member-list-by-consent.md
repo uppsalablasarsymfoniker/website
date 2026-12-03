@@ -1,6 +1,6 @@
 # 0012. Members listed only with consent
 
-Status: Accepted · 2026-11-25
+Status: Superseded by [0019](0019-member-presentations.md) · 2026-12-04
 
 ## Context
 
