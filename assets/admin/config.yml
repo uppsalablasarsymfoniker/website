@@ -172,6 +172,46 @@ collections:
         required: false
         i18n: false
         hint: Bilden görs om till WebP och krymps automatiskt.
+      # Read by src/ubs_website/data/competition.gleam. A news item with a
+      # result is also listed on the competition results page.
+      - name: competition
+        label: Tävlingsresultat
+        widget: object
+        required: false
+        i18n: false
+        collapsed: true
+        hint: >-
+          Fyll i bara om nyheten handlar om en tävling. Då visas den också på
+          sidan Tävlingar. Datum ovan ska vara tävlingsdagen.
+        fields:
+          - name: event
+            label: Tävling
+            widget: select
+            options:
+              - { value: sm, label: SM i blåsmusik }
+              - { value: em, label: EM (European Championship for Wind Orchestras) }
+              - { value: vm, label: VM (World Music Contest) }
+          - { name: city, label: Ort, widget: string }
+          - name: place
+            label: Placering
+            widget: number
+            value_type: int
+            min: 1
+            required: false
+          - name: points
+            label: Poäng
+            widget: number
+            value_type: float
+            required: false
+            hint: Till exempel 97 eller 88.5.
+          - name: award
+            label: Utmärkelse
+            widget: select
+            required: false
+            options:
+              - { value: gold, label: Guld }
+              - { value: silver, label: Silver }
+              - { value: bronze, label: Brons }
       - { name: body, label: Text, widget: markdown, i18n: true }
 
   - name: data

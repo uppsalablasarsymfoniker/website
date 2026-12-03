@@ -9,6 +9,7 @@ import ubs_website/data/language.{type Language}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/competition as competition_view
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
 
@@ -20,8 +21,26 @@ pub fn list_view(
   items: List(NewsItem),
 ) -> List(Element(a)) {
   [
-    html.h1([attribute.class("mb-8 text-h1 font-bold")], [
+    html.h1([attribute.class("mb-4 text-h1 font-bold")], [
       html.text(title(language)),
+    ]),
+    html.p([attribute.class("mb-8")], [
+      html.a(
+        [
+          attribute.href(route.href(site, route.Competitions, language)),
+          attribute.class("text-primary underline"),
+        ],
+        [
+          html.text(language.pick(
+            language,
+            swedish: "Tävlingsresultat",
+            english: "Competition results",
+          )),
+          html.span([attribute.attribute("aria-hidden", "true")], [
+            html.text(" →"),
+          ]),
+        ],
+      ),
     ]),
     items_view(site, language, items),
   ]
@@ -67,6 +86,11 @@ pub fn detail_view(
         [html.text(text.title)],
       ),
       document.fallback_notice(language, text_language),
+      case item.competition {
+        Some(competition) ->
+          competition_view.summary_view(site, language, competition)
+        None -> element.none()
+      },
       case item.image {
         Some(image) ->
           html.div([attribute.class("mb-8 max-w-(--container-prose)")], [

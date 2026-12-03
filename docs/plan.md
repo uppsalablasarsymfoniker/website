@@ -119,6 +119,7 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 | `/kontakt/` | `/en/contact/` |
 | `/konserter/`, `/konserter/<slug>/` | `/en/concerts/`, `/en/concerts/<slug>/` |
 | `/nyheter/`, `/nyheter/<slug>/` | `/en/news/`, `/en/news/<slug>/` |
+| `/tavlingar/` | `/en/competitions/` |
 
 ## Repository layout
 
@@ -182,7 +183,7 @@ migration, once it is decided what to keep.
 |---|---|---|---|
 | `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body | Fixed set: home, about, join, booking, contact. Both languages required. |
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (list of date-times), venue, ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
-| `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image | |
+| `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, competition (event, city, place, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `members` | `content/members.toml` | list of: name, section, role (optional) | See *Members*. Sections are a fixed list in code with Swedish and English names. |
 | `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram | Footer and contact page. |
 | `competitions` | later | competition (SM/EM/VM), year, result, repertoire, report, images | Replaces the per-year `sm-2019`-style pages. |
@@ -287,7 +288,8 @@ Footer: contact details and social links from `settings`.
 | Konserter | Upcoming, soonest first; past, newest first, grouped by year |
 | Concert | Title, every performance date and time, venue, ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
-| News item | Title, date, image, body |
+| News item | Title, date, the competition result if any, image, body |
+| Tävlingar | Every competition result, newest first: year, competition and city (linking to its news item), place or award, points. Linked from the news page; in the menu under Nyheter |
 | Om oss | Body from `pages/about`; member list grouped by section in the order above |
 | Bli medlem | Body from `pages/join`; contact link |
 | Boka oss | Body from `pages/booking`; contact link |
@@ -428,7 +430,7 @@ The inventory of the current site is in
 [migration/inventory.md](migration/inventory.md): every page and post with a
 keep / rework / drop proposal, its new home, and its redirect. In short:
 concerts from 2015 move to `content/concerts/`; each competition becomes one
-news item, with the early results as a list on the about page; the 2018 member
+news item, back to SM 2001, listed together on `/tavlingar/`; the 2018 member
 profiles, the 2022 member and board lists, and the leftover pages are dropped.
 The intent is to clean up rather than carry everything over.
 

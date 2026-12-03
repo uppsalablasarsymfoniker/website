@@ -253,6 +253,50 @@ pub fn tables(entry: Entry, field: String) -> Result(List(Entry), Error) {
   }
 }
 
+/// An optional table, such as a news item's `[competition]`, read as its own
+/// entry so errors name the field they come from.
+///
+pub fn optional_table(
+  entry: Entry,
+  field: String,
+) -> Result(Option(Entry), Error) {
+  case tom.get(entry.fields, [field]) {
+    Error(tom.NotFound(_)) -> Ok(None)
+    Ok(tom.Table(fields)) | Ok(tom.InlineTable(fields)) ->
+      Ok(
+        Some(Entry(path: entry.path <> " (" <> field <> ")", fields:, body: "")),
+      )
+    Ok(_) | Error(_) ->
+      Error(error.ContentInvalidField(entry.path, field, "a table"))
+  }
+}
+
+/// An optional whole number.
+///
+pub fn optional_int(entry: Entry, field: String) -> Result(Option(Int), Error) {
+  case tom.get(entry.fields, [field]) {
+    Error(tom.NotFound(_)) -> Ok(None)
+    Ok(tom.Int(value)) -> Ok(Some(value))
+    Ok(_) | Error(_) ->
+      Error(error.ContentInvalidField(entry.path, field, "a whole number"))
+  }
+}
+
+/// An optional number, written with or without decimals (`97` or `88.5`).
+///
+pub fn optional_number(
+  entry: Entry,
+  field: String,
+) -> Result(Option(Float), Error) {
+  case tom.get(entry.fields, [field]) {
+    Error(tom.NotFound(_)) -> Ok(None)
+    Ok(tom.Int(value)) -> Ok(Some(int.to_float(value)))
+    Ok(tom.Float(value)) -> Ok(Some(value))
+    Ok(_) | Error(_) ->
+      Error(error.ContentInvalidField(entry.path, field, "a number"))
+  }
+}
+
 /// The entry's title, optional summary, and body.
 ///
 pub fn text(entry: Entry) -> Result(Text, Error) {

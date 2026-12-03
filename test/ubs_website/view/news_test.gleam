@@ -13,6 +13,7 @@ fn untranslated_item() -> news.NewsItem {
     slug: "nyhet",
     date: calendar.Date(2026, calendar.November, 1),
     image: None,
+    competition: None,
     swedish: entry.Text(title: "Rubrik", summary: None, body: "<p>Text</p>"),
     english: None,
   )

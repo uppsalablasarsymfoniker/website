@@ -12,6 +12,7 @@ import ubs_website/meta/sitemap
 import ubs_website/route.{type Route}
 import ubs_website/site.{type Site}
 import ubs_website/tailwind
+import ubs_website/view/competition as competition_view
 import ubs_website/view/concert as concert_view
 import ubs_website/view/document
 import ubs_website/view/member as member_view
@@ -127,6 +128,10 @@ fn pages(
     render(
       news_view.list_meta(language),
       news_view.list_view(site, language, content.news),
+    ),
+    render(
+      competition_view.list_meta(language),
+      competition_view.list_view(site, language, content.news),
     ),
     ..list.append(
       list.map(content.concerts, fn(concert) {

@@ -27,8 +27,8 @@ uncertain ones.
 | Concerts 2025–2027 | 8 | keep, done | `content/concerts/` |
 | Concerts 2015–2024 | 21 events | keep; 7 need rework (thin or wrong text) | `content/concerts/<date>-<slug>.sv.md` |
 | Concert notices, duplicates, placeholders | 14 posts | drop, fold dates and ticket links into their concerts | redirect to the concert or `/konserter/` |
-| Competition results (VM 2017 – EM 2024) | 8 competitions, ~20 posts and pages | rework: one news item per competition, dated on competition day, merging its result post, announcement and duplicates | `content/news/` (SM 2023 is done) |
-| Early SM results (2001, 2002, 2004) and `/tavlingar/` | 4 pages | rework into a results list | "Tävlingar" section of `/om-oss/` (draft in competitions-news.md) |
+| Competition results (SM 2001 – EM 2024) | 11 competitions, ~20 posts and pages | rework: one news item per competition, dated on competition day, with a `[competition]` result, merging its result post, announcement and duplicates | `content/news/`, listed on `/tavlingar/` ([0017](../decisions/0017-competitions-as-news-with-results.md)); SM 2023 is done |
+| `/tavlingar/` pages | 4 pages | drop; the results page replaces them at the same address | `/tavlingar/` |
 | General news | 16 posts | keep 1 (Distansprojekt 2020), drop the rest (one-liners, ticket notices) | `content/news/` |
 | "Sagt om oss" quotes | 13 | rework: a curated few, if the board wants them | home or `/om-oss/` |
 | Press page | 5 PDFs, 8 photos | rework: keep the photos and logo as a press kit; drop the PDFs, which hold personal phone numbers | press section, place to decide |
@@ -39,10 +39,11 @@ uncertain ones.
 | Videos | 8 YouTube videos, 1 playlist, all on the orchestra's channel | keep as links or embeds, per issue #12 | `/om-oss/` and the competition news items |
 | Leftovers (membership plugin, `test`, home drafts, repertoire) | 10 pages | drop | redirect to `/` or let them 404 |
 
-The concert inventory suggests a separate `competitions` collection for
-competition performances. This inventory uses news items instead: they fit the
-existing content model, and SM 2023 is already one. A collection can come
-later (#26) without changing the URLs.
+The concert and competitions files were written before decision 0017 and
+suggest a `competitions` collection, or a results list on the about page.
+Decision 0017 replaces both: every competition, SM 2001 included, is a news
+item with a result, and `/tavlingar/` lists them all. The draft results table
+in competitions-news.md has the data for each item's `[competition]`.
 
 ## Redirects
 
@@ -69,6 +70,7 @@ press photos); check their licences before reuse.
 
 1. **Concert archive:** keep everything from 2015 with a real description
    (about 30 concerts), or only 2018 onward?
+> 
 2. **Thin concerts:** can someone supply a time and a sentence for Carmina
    Burana 2015 (current text belongs to another concert), the 2018 Slottskyrkan
    service, Regementsparken Gävle 2019 and the 2022 Linköping gala, or drop

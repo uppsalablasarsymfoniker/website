@@ -19,6 +19,7 @@ pub type Route {
   Concert(slug: String)
   News
   NewsItem(slug: String)
+  Competitions
 }
 
 // QUERIES ---------------------------------------------------------------------
@@ -48,6 +49,8 @@ pub fn path(route: Route, language: Language) -> String {
     News, English -> "news/"
     NewsItem(slug), Swedish -> "nyheter/" <> slug <> "/"
     NewsItem(slug), English -> "news/" <> slug <> "/"
+    Competitions, Swedish -> "tavlingar/"
+    Competitions, English -> "competitions/"
   }
 
   prefix <> segments
