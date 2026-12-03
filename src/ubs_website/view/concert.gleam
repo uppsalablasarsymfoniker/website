@@ -16,7 +16,8 @@ import ubs_website/view/document.{type Meta, Meta}
 
 // PAGES -----------------------------------------------------------------------
 
-/// The concert list: upcoming soonest first, then past ones by year.
+/// The concert list: upcoming soonest first, then the most recent past ones
+/// by year, and links to every year's archive page.
 ///
 pub fn list_view(
   site: Site,
@@ -52,7 +53,7 @@ pub fn list_view(
             featured(site, language, next),
             case later {
               [] -> element.none()
-              _ -> cards(site, language, later)
+              _ -> cards(site, language, later, H3)
             },
           ])
       },
@@ -69,19 +70,213 @@ pub fn list_view(
             )),
           ]),
           element.fragment(
-            list.map(by_year(past), fn(group) {
+            list.map(recent_years(past), fn(group) {
               let #(year, concerts) = group
               html.div([attribute.class("mb-8")], [
                 html.h3([attribute.class("mb-4 text-h3")], [
                   html.text(int.to_string(year)),
                 ]),
-                cards(site, language, concerts),
+                cards(site, language, concerts, H4),
               ])
             }),
+          ),
+          archive_links(
+            site,
+            language,
+            concert.past_years(concerts, site.today),
           ),
         ])
     },
   ]
+}
+
+/// How many past concerts the concert page shows, at least, before the year
+/// links. Whole years are shown, so a year is never cut in half.
+const recent_past = 6
+
+fn recent_years(past: List(Concert)) -> List(#(Int, List(Concert))) {
+  let #(shown, _) =
+    list.fold_until(by_year(past), #([], 0), fn(acc, group) {
+      let #(shown, count) = acc
+      case count >= recent_past {
+        True -> list.Stop(acc)
+        False ->
+          list.Continue(#([group, ..shown], count + list.length(group.1)))
+      }
+    })
+  list.reverse(shown)
+}
+
+/// One year's past concerts, with links to the years either side.
+///
+pub fn year_view(
+  site: Site,
+  language: Language,
+  concerts: List(Concert),
+  year: Int,
+) -> List(Element(a)) {
+  let years = concert.past_years(concerts, site.today)
+  let in_year =
+    concert.past(concerts, site.today)
+    |> list.filter(fn(item) { concert.year(item) == year })
+    |> list.reverse
+  // Years run newest first, so the newer neighbour comes before this one.
+  let #(newer, older) = neighbours(years, year)
+
+  [
+    html.p([attribute.class("mb-4")], [
+      html.a(
+        [
+          attribute.href(route.href(site, route.Concerts, language)),
+          attribute.class("text-small text-primary hover:underline"),
+        ],
+        [
+          html.text(language.pick(
+            language,
+            swedish: "← Alla konserter",
+            english: "← All concerts",
+          )),
+        ],
+      ),
+    ]),
+    html.h1([attribute.class("mb-8 text-h1 font-bold")], [
+      html.text(year_title(language, year)),
+    ]),
+    html.div([attribute.class("mb-12")], [cards(site, language, in_year, H2)]),
+    html.nav(
+      [
+        attribute.attribute(
+          "aria-label",
+          language.pick(language, swedish: "Andra år", english: "Other years"),
+        ),
+        attribute.class("flex justify-between gap-4"),
+      ],
+      [
+        year_link(site, language, older, Older),
+        year_link(site, language, newer, Newer),
+      ],
+    ),
+  ]
+}
+
+pub fn year_meta(language: Language, year: Int) -> Meta {
+  Meta(
+    title: year_title(language, year),
+    description: language.pick(
+      language,
+      swedish: "Uppsala Blåsarsymfonikers konserter "
+        <> int.to_string(year)
+        <> ".",
+      english: "Uppsala Blåsarsymfoniker's concerts in "
+        <> int.to_string(year)
+        <> ".",
+    ),
+    route: route.ConcertYear(year),
+    image: None,
+  )
+}
+
+fn year_title(language: Language, year: Int) -> String {
+  language.pick(language, swedish: "Konserter ", english: "Concerts ")
+  <> int.to_string(year)
+}
+
+/// The years before and after `year` in a newest-first list.
+///
+fn neighbours(years: List(Int), year: Int) -> #(Option(Int), Option(Int)) {
+  case years {
+    [newer, current, ..rest] if current == year -> #(
+      Some(newer),
+      option.from_result(list.first(rest)),
+    )
+    [current, older, ..] if current == year -> #(None, Some(older))
+    [_] | [] -> #(None, None)
+    [_, ..rest] -> neighbours(rest, year)
+  }
+}
+
+type Direction {
+  Older
+  Newer
+}
+
+fn year_link(
+  site: Site,
+  language: Language,
+  year: Option(Int),
+  direction: Direction,
+) -> Element(a) {
+  case year {
+    // Keeps the newer link on the right when there is no older one.
+    None -> html.span([], [])
+    Some(year) -> {
+      let arrow = fn(text) {
+        html.span([attribute.attribute("aria-hidden", "true")], [
+          html.text(text),
+        ])
+      }
+      let label = html.text(int.to_string(year))
+      html.a(
+        [
+          attribute.href(route.href(site, route.ConcertYear(year), language)),
+          attribute.class("text-primary underline"),
+        ],
+        case direction {
+          Older -> [arrow("← "), label]
+          Newer -> [label, arrow(" →")]
+        },
+      )
+    }
+  }
+}
+
+/// Every archive year as a link, newest first.
+///
+fn archive_links(
+  site: Site,
+  language: Language,
+  years: List(Int),
+) -> Element(a) {
+  html.nav(
+    [
+      attribute.attribute(
+        "aria-label",
+        language.pick(
+          language,
+          swedish: "Konsertarkiv",
+          english: "Concert archive",
+        ),
+      ),
+      attribute.class("flex flex-col gap-2"),
+    ],
+    [
+      html.h3([attribute.class("label-type font-body text-muted")], [
+        html.text(language.pick(
+          language,
+          swedish: "Alla år",
+          english: "All years",
+        )),
+      ]),
+      html.ul(
+        [attribute.class("flex flex-wrap gap-x-4 gap-y-2")],
+        list.map(years, fn(year) {
+          html.li([], [
+            html.a(
+              [
+                attribute.href(route.href(
+                  site,
+                  route.ConcertYear(year),
+                  language,
+                )),
+                attribute.class("text-primary underline"),
+              ],
+              [html.text(int.to_string(year))],
+            ),
+          ])
+        }),
+      ),
+    ],
+  )
 }
 
 /// One concert: every performance, the venue, tickets while it is upcoming,
@@ -259,22 +454,42 @@ fn title(language: Language) -> String {
 
 // COMPONENTS ------------------------------------------------------------------
 
+/// The level of the cards' titles: one below the heading they sit under.
+///
+pub type Heading {
+  H2
+  H3
+  H4
+}
+
 /// Concert cards in a grid, for the concert list and the home page.
 ///
 pub fn cards(
   site: Site,
   language: Language,
   concerts: List(Concert),
+  heading: Heading,
 ) -> Element(a) {
   html.ul(
     [attribute.class("grid gap-6 sm:grid-cols-2 lg:grid-cols-3")],
     list.map(concerts, fn(concert) {
-      html.li([], [card(site, language, concert)])
+      html.li([], [card(site, language, concert, heading)])
     }),
   )
 }
 
-fn card(site: Site, language: Language, concert: Concert) -> Element(a) {
+fn card(
+  site: Site,
+  language: Language,
+  concert: Concert,
+  heading: Heading,
+) -> Element(a) {
+  let title = case heading {
+    H2 -> html.h2
+    H3 -> html.h3
+    H4 -> html.h4
+  }
+
   let #(text, text_language) =
     language.with_fallback(
       language,
@@ -292,7 +507,7 @@ fn card(site: Site, language: Language, concert: Concert) -> Element(a) {
       image(site, concert.image, "", Lazy, Framed),
       html.div([attribute.class("flex flex-1 flex-col gap-2 p-4")], [
         first_performance(concert.performances, language),
-        html.h3(
+        title(
           [
             attribute.class("text-h3 font-bold"),
             document.lang_if_different(language, text_language),
@@ -466,15 +681,11 @@ fn image(
 }
 
 fn by_year(concerts: List(Concert)) -> List(#(Int, List(Concert))) {
-  list.chunk(concerts, year)
+  list.chunk(concerts, concert.year)
   |> list.filter_map(fn(group) {
     case group {
-      [first, ..] -> Ok(#(year(first), group))
+      [first, ..] -> Ok(#(concert.year(first), group))
       [] -> Error(Nil)
     }
   })
-}
-
-fn year(concert: Concert) -> Int {
-  concert.performances.first.date.year
 }

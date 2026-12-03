@@ -1,10 +1,12 @@
 // IMPORTS ---------------------------------------------------------------------
 
+import gleam/bool
 import gleam/int
 import gleam/list
 import gleam/option.{type Option}
 import gleam/order
 import gleam/result
+import gleam/string
 import gleam/time/calendar.{type Date, type TimeOfDay}
 import ubs_website/data/entry.{type Text}
 import ubs_website/error.{type Error}
@@ -51,6 +53,10 @@ pub fn load(directory: String) -> Result(List(Concert), Error) {
   use collection <- result.try(entry.read_collection(directory))
   use translations <- list.try_map(collection)
   let source = translations.swedish
+  use <- bool.guard(
+    !starts_with_date(translations.slug),
+    Error(error.ContentConcertNameWithoutDate(source.path)),
+  )
 
   use tables <- result.try(entry.tables(source, "performances"))
   use performances <- result.try(
@@ -79,6 +85,19 @@ pub fn load(directory: String) -> Result(List(Concert), Error) {
     swedish:,
     english:,
   ))
+}
+
+/// `YYYY-MM-DD-`, as the CMS names concert files. Year pages live at
+/// `/konserter/<year>/`, so a slug like `2025` would overwrite one.
+///
+fn starts_with_date(slug: String) -> Bool {
+  case string.split(slug, "-") {
+    [year, month, day, _, ..] ->
+      list.all([#(year, 4), #(month, 2), #(day, 2)], fn(part) {
+        string.length(part.0) == part.1 && result.is_ok(int.parse(part.0))
+      })
+    _ -> False
+  }
 }
 
 // QUERIES ---------------------------------------------------------------------
@@ -125,6 +144,20 @@ pub fn past(concerts: List(Concert), today: Date) -> List(Concert) {
   concerts
   |> list.filter(fn(concert) { status(concert, today) == Past })
   |> list.sort(fn(a, b) { order.negate(compare_first_performance(a, b)) })
+}
+
+/// The years with past concerts, most recent first: one archive page each.
+///
+pub fn past_years(concerts: List(Concert), today: Date) -> List(Int) {
+  past(concerts, today)
+  |> list.map(year)
+  |> list.unique
+}
+
+/// The year a concert belongs to: that of its first performance.
+///
+pub fn year(concert: Concert) -> Int {
+  concert.performances.first.date.year
 }
 
 fn compare_first_performance(a: Concert, b: Concert) -> order.Order {

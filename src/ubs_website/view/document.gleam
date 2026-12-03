@@ -95,6 +95,7 @@ pub fn full_title(meta: Meta) -> String {
     | route.Contact
     | route.Concerts
     | route.Concert(_)
+    | route.ConcertYear(_)
     | route.News
     | route.NewsItem(_)
     | route.Competitions -> meta.title <> " – " <> site_name
@@ -452,7 +453,7 @@ fn nav_link(
 ///
 fn section(route: Route) -> Route {
   case route {
-    route.Concert(_) -> route.Concerts
+    route.Concert(_) | route.ConcertYear(_) -> route.Concerts
     route.NewsItem(_) -> route.News
     route.Home
     | route.About
@@ -468,7 +469,7 @@ fn section(route: Route) -> Route {
 fn nav_label(target: Route, language: Language) -> String {
   case target {
     route.Home -> language.pick(language, swedish: "Hem", english: "Home")
-    route.Concerts | route.Concert(_) ->
+    route.Concerts | route.Concert(_) | route.ConcertYear(_) ->
       language.pick(language, swedish: "Konserter", english: "Concerts")
     route.News | route.NewsItem(_) ->
       language.pick(language, swedish: "Nyheter", english: "News")

@@ -203,7 +203,7 @@ pub fn home_sections(
             [] -> element.none()
             more ->
               html.div([attribute.class("mt-6")], [
-                concert_view.cards(site, language, more),
+                concert_view.cards(site, language, more, concert_view.H3),
               ])
           },
           more_link(

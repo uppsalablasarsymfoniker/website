@@ -56,12 +56,29 @@ pub fn concert_without_performances_fails_test() -> Nil {
   let assert Ok(_) = simplifile.create_directory_all(directory)
   let assert Ok(_) =
     simplifile.write(
-      directory <> "/a.sv.md",
+      directory <> "/2027-01-30-a.sv.md",
       "+++\ntitle = \"A\"\nperformances = []\n+++\n",
     )
 
   assert concert.load(directory)
-    == Error(error.ContentMissingField(directory <> "/a.sv.md", "performances"))
+    == Error(error.ContentMissingField(
+      directory <> "/2027-01-30-a.sv.md",
+      "performances",
+    ))
+}
+
+pub fn concert_named_without_its_date_fails_test() -> Nil {
+  let directory = "build/test-content/no-date"
+  let _ = simplifile.delete(directory)
+  let assert Ok(_) = simplifile.create_directory_all(directory)
+  let assert Ok(_) =
+    simplifile.write(
+      directory <> "/2025.sv.md",
+      "+++\ntitle = \"A\"\n[[performances]]\nstart = 2025-05-01T19:00:00\nvenue = \"UKK\"\n+++\n",
+    )
+
+  assert concert.load(directory)
+    == Error(error.ContentConcertNameWithoutDate(directory <> "/2025.sv.md"))
 }
 
 pub fn venues_are_listed_once_in_order_test() -> Nil {
@@ -82,4 +99,19 @@ pub fn venues_are_listed_once_in_order_test() -> Nil {
     )
 
   assert concert.venues(touring) == ["Berwaldhallen", "Universitetsaulan"]
+}
+
+pub fn past_years_are_newest_first_and_unique_test() -> Nil {
+  let on = fn(slug, year) {
+    let base = concert(slug, [1])
+    let first =
+      Performance(
+        ..base.performances.first,
+        date: calendar.Date(year, calendar.March, 1),
+      )
+    Concert(..base, performances: Performances(first:, rest: []))
+  }
+  let concerts = [on("a", 2019), on("b", 2024), on("c", 2019), on("d", 2027)]
+
+  assert concert.past_years(concerts, today) == [2024, 2019]
 }

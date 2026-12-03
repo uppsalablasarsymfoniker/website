@@ -1,5 +1,6 @@
 // IMPORTS ---------------------------------------------------------------------
 
+import gleam/int
 import gleam/string
 import ubs_website/data/language.{type Language, English, Swedish}
 import ubs_website/site.{type Site}
@@ -17,6 +18,9 @@ pub type Route {
   Contact
   Concerts
   Concert(slug: String)
+  /// The past concerts of one year. Concert slugs must start with a full date
+  /// (`concert.load` rejects others), so a bare year never clashes with one.
+  ConcertYear(year: Int)
   News
   NewsItem(slug: String)
   Competitions
@@ -45,6 +49,8 @@ pub fn path(route: Route, language: Language) -> String {
     Concerts, English -> "concerts/"
     Concert(slug), Swedish -> "konserter/" <> slug <> "/"
     Concert(slug), English -> "concerts/" <> slug <> "/"
+    ConcertYear(year), Swedish -> "konserter/" <> int.to_string(year) <> "/"
+    ConcertYear(year), English -> "concerts/" <> int.to_string(year) <> "/"
     News, Swedish -> "nyheter/"
     News, English -> "news/"
     NewsItem(slug), Swedish -> "nyheter/" <> slug <> "/"

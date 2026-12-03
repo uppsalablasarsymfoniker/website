@@ -120,6 +120,7 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 | `/konserter/`, `/konserter/<slug>/` | `/en/concerts/`, `/en/concerts/<slug>/` |
 | `/nyheter/`, `/nyheter/<slug>/` | `/en/news/`, `/en/news/<slug>/` |
 | `/tavlingar/` | `/en/competitions/` |
+| `/konserter/<year>/` | `/en/concerts/<year>/` |
 
 ## Repository layout
 
@@ -285,7 +286,8 @@ Footer: contact details and social links from `settings`.
 | Page | Content |
 |---|---|
 | Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the three latest news items; links to join and booking |
-| Konserter | Upcoming, soonest first; past, newest first, grouped by year |
+| Konserter | Upcoming, soonest first; the most recent past years, whole, until at least six concerts show; links to every year |
+| Konserter <år> | `/konserter/2019/` (`/en/concerts/2019/`): one year's past concerts, with links to the years either side |
 | Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body |

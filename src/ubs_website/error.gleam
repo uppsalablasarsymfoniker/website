@@ -21,6 +21,7 @@ pub type Error {
   ContentMissingTranslation(path: String)
   ContentMissingSwedish(path: String)
   ContentUnknownSection(path: String, section: String)
+  ContentConcertNameWithoutDate(path: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
   AssetsCouldNotBeCopied(reason: simplifile.FileError)
@@ -60,6 +61,9 @@ pub fn to_string(error: Error) -> String {
       <> " has no Swedish version. Swedish is required; English is optional."
     ContentUnknownSection(path:, section:) ->
       path <> ": unknown section `" <> section <> "`."
+    ContentConcertNameWithoutDate(path:) ->
+      path
+      <> " must be named after its first date, like 2027-01-30-januarikalaset.sv.md."
     OutputCouldNotBeCleared(path:, reason:) ->
       "Could not remove the previous build in "
       <> path

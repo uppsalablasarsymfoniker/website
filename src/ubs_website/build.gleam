@@ -5,6 +5,7 @@ import gleam/list
 import gleam/result
 import lustre/element.{type Element}
 import simplifile
+import ubs_website/data/concert
 import ubs_website/data/content.{type Content}
 import ubs_website/data/language.{type Language}
 import ubs_website/error.{type Error}
@@ -133,7 +134,13 @@ fn pages(
       competition_view.list_meta(language),
       competition_view.list_view(site, language, content.news),
     ),
-    ..list.append(
+    ..list.flatten([
+      list.map(concert.past_years(content.concerts, site.today), fn(year) {
+        render(
+          concert_view.year_meta(language, year),
+          concert_view.year_view(site, language, content.concerts, year),
+        )
+      }),
       list.map(content.concerts, fn(concert) {
         render(
           concert_view.detail_meta(language, concert),
@@ -146,6 +153,6 @@ fn pages(
           news_view.detail_view(site, language, item),
         )
       }),
-    )
+    ])
   ]
 }
