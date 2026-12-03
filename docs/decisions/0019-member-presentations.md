@@ -1,6 +1,6 @@
 # 0019. Members listed with consent; the 2018 presentations stay
 
-Status: Accepted · 2026-12-04 · Supersedes [0012](0012-member-list-by-consent.md)
+Status: Superseded by [0020](0020-presentations-of-current-members.md) · 2026-12-04
 
 ## Context
 

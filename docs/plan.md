@@ -319,11 +319,12 @@ language's code (EN / SV).
 ## Members
 
 The member list is public personal data, so
-([0019](decisions/0019-member-presentations.md)):
+([0020](decisions/0020-presentations-of-current-members.md)):
 
 - Publish name, section, and role only, with each member's consent.
-- "Möt våra musiker": the nine presentations members wrote in 2018 (photo,
-  instrument, five questions) stay; new ones only from members who want one.
+- "Möt våra musiker": presentations of current members only (photo,
+  instrument, five questions). Four from 2018 stay; new ones come from members
+  who want one, and a presentation goes when its member leaves.
 - Keep the list current — a list that is years out of date is worse than none.
 - **Later, maybe:** generate the list from Orkestra, which already holds
   members and sections. Not designed for now; `members.toml` is kept simple

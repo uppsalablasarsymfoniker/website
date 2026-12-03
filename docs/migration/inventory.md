@@ -33,10 +33,10 @@ uncertain ones.
 | "Sagt om oss" quotes | 13 | keep all, with portraits: a few on the home page, all in a scrolling list on the about page | home and `/om-oss/` |
 | Press page | 5 PDFs, 8 photos | rework: the 2018 group photos and a logo kit in several formats; drop the conductor photos and the PDFs; info@ is the press contact | press section |
 | Sponsors | 4 | keep the same sponsors, with higher-resolution logos | footer strip or `/om-oss/` |
-| Member list (2022) | 1 page | drop: stale, no consent | the consent-based member list ([0019](../decisions/0019-member-presentations.md)) |
+| Member list (2022) | 1 page | drop: stale, no consent | the consent-based member list ([0020](../decisions/0020-presentations-of-current-members.md)) |
 | Board list | 1 page | rework: current board, names and roles | `/om-oss/` ([0018](../decisions/0018-names-in-archive-and-board.md)) |
-| Member presentations (2018) | 9 posts with text | keep, with photos: Leif Karlsson, Goedele Verburgh, Mattias Karlsson, Henrik Björke, Oskar Kåver, Mats Wessling, Niklas Wahlström, Robert Sundberg, Mikael Eriksson | "Möt våra musiker" ([0019](../decisions/0019-member-presentations.md)) |
-| Member profiles without text (2018) | 41 posts, ~70 images | drop | redirect to `/om-oss/` |
+| Member presentations (2018), current members | 4 posts with text | keep, with photos: Henrik Björke, Oskar Kåver, Mats Wessling, Niklas Wahlström | "Möt våra musiker" ([0020](../decisions/0020-presentations-of-current-members.md)) |
+| Other member profiles (2018) | 46 posts, ~75 images | drop: former members, or no text | redirect to `/om-oss/` |
 | Photo gallery (2018) | 1 page, 20 photos | drop the page; maybe reuse a few photos with consent | — |
 | Videos | 8 YouTube videos, 1 playlist, all on the orchestra's channel | keep as links or embeds, per issue #12 | `/om-oss/` and the competition news items |
 | Leftovers (membership plugin, `test`, home drafts, repertoire) | 10 pages | drop | redirect to `/` or let them 404 |
