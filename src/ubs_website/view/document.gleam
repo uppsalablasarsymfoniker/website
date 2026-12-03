@@ -31,6 +31,7 @@ const site_name = "Uppsala Blåsarsymfoniker"
 const navigation = [
   route.Concerts,
   route.News,
+  route.Competitions,
   route.About,
   route.Join,
   route.Booking,
@@ -447,20 +448,20 @@ fn nav_link(
   )
 }
 
-/// Concert and news pages highlight their section in the navigation. The
-/// competition results are drawn from news items, so they belong to News.
+/// Concert and news pages highlight their section in the navigation.
 ///
 fn section(route: Route) -> Route {
   case route {
     route.Concert(_) -> route.Concerts
-    route.NewsItem(_) | route.Competitions -> route.News
+    route.NewsItem(_) -> route.News
     route.Home
     | route.About
     | route.Join
     | route.Booking
     | route.Contact
     | route.Concerts
-    | route.News -> route
+    | route.News
+    | route.Competitions -> route
   }
 }
 

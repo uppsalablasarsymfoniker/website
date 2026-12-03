@@ -25,15 +25,16 @@ uncertain ones.
 |---|---|---|---|
 | Fixed pages (home, about, join, booking, contact, English) | 7 | rework, mostly done | `content/pages/` already holds the rewritten text |
 | Concerts 2025–2027 | 8 | keep, done | `content/concerts/` |
-| Concerts 2015–2024 | 21 events | keep; 7 need rework (thin or wrong text) | `content/concerts/<date>-<slug>.sv.md` |
+| Concerts 2015–2024 | 21 events | keep all; thin ones as short entries for now; the archive gets pages | `content/concerts/<date>-<slug>.sv.md` |
 | Concert notices, duplicates, placeholders | 14 posts | drop, fold dates and ticket links into their concerts | redirect to the concert or `/konserter/` |
 | Competition results (SM 2001 – EM 2024) | 11 competitions, ~20 posts and pages | rework: one news item per competition, dated on competition day, with a `[competition]` result, merging its result post, announcement and duplicates | `content/news/`, listed on `/tavlingar/` ([0017](../decisions/0017-competitions-as-news-with-results.md)); SM 2023 is done |
 | `/tavlingar/` pages | 4 pages | drop; the results page replaces them at the same address | `/tavlingar/` |
 | General news | 16 posts | keep 1 (Distansprojekt 2020), drop the rest (one-liners, ticket notices) | `content/news/` |
-| "Sagt om oss" quotes | 13 | rework: a curated few, if the board wants them | home or `/om-oss/` |
-| Press page | 5 PDFs, 8 photos | rework: keep the photos and logo as a press kit; drop the PDFs, which hold personal phone numbers | press section, place to decide |
-| Sponsors | 4 | rework: confirm current sponsors and logos | footer strip or `/om-oss/` |
-| Member list and board list (2022) | 2 pages | drop: stale, no consent | the consent-based member list (decision 0012) |
+| "Sagt om oss" quotes | 13 | keep all, with portraits: a few on the home page, all in a scrolling list on the about page | home and `/om-oss/` |
+| Press page | 5 PDFs, 8 photos | rework: the 2018 group photos and a logo kit in several formats; drop the conductor photos and the PDFs; info@ is the press contact | press section |
+| Sponsors | 4 | keep the same sponsors, with higher-resolution logos | footer strip or `/om-oss/` |
+| Member list (2022) | 1 page | drop: stale, no consent | the consent-based member list (decision 0012) |
+| Board list | 1 page | rework: current board, names and roles | `/om-oss/` ([0018](../decisions/0018-names-in-archive-and-board.md)) |
 | Member profiles (2018) | 50 posts, 80 images | drop | redirect to `/om-oss/` |
 | Photo gallery (2018) | 1 page, 20 photos | drop the page; maybe reuse a few photos with consent | — |
 | Videos | 8 YouTube videos, 1 playlist, all on the orchestra's channel | keep as links or embeds, per issue #12 | `/om-oss/` and the competition news items |
@@ -70,34 +71,45 @@ press photos); check their licences before reuse.
 
 1. **Concert archive:** keep everything from 2015 with a real description
    (about 30 concerts), or only 2018 onward?
-> 
+> Keep all but make sure some sort of pagination is in place on the concert page
 2. **Thin concerts:** can someone supply a time and a sentence for Carmina
    Burana 2015 (current text belongs to another concert), the 2018 Slottskyrkan
    service, Regementsparken Gävle 2019 and the 2022 Linköping gala, or drop
    them?
+> Create empty or thin entries for now
 3. **Members named in old texts** (soloists, presenters, a composer, the chair
    quoted in a press text): may their names stay in the public archive, under
    decision 0012?
+> Yes they may stay
 4. **Results:** what were the results of SM 2025 and EM 2026 (Stuttgart)? The
    old site has neither. How many SM wins is it now? The old home page says
    both 4 and 5.
+> EM 2026 can be found on ECWOs website. We'll add 2025 result later
 5. **"Guld vid EM 2023 och 2024":** the about page says gold, the old result
    pages say 7th (91.08 p) and 6th (91.00 p). Was a gold rating awarded?
+> gold rating is usually over a set amount of points so yes
 6. **"Sagt om oss" quotes:** keep them? Which ones, and where? May we use the
    portraits?
+> Keep all. Have some on the front page and the rest on about us in some scrolling vertical list. Use portraits.
 7. **Press:** a press section with downloadable photos? Is there a group photo
    newer than 2018, who holds the photo rights, and which address is the press
    contact (a role address, not a personal phone)?
+> We don't have a better photo yet but need to add later. Use existing but remove leif ones. info address is press contact. dont know photo rights. '/Users/m4reko/Downloads/UBS Styrelse' should contain more logos of different variants. suggest a set of logos with different file formats to include. 
 8. **Sponsors:** who are the current sponsors and funders, and can we get
    their current logos?
+> its the same ones. Can you find more high resolution logos on the internet?
 9. **Board list:** list the board on the site (roles only, or names with
    consent)?
+> list the board with names on about
 10. **Videos and photos:** is there anything newer than 2017–2018 to feature?
     (See #12.)
+> Not sure. look for it online
 11. **Two-venue concerts** (Orphei Drängar 2022, Stockholm and Uppsala): two
     concert files, or one with several venues?
+> one with several dates and venues
 12. **Old name:** show the early results under the name Uppsala
     Blåsarsinfonietta?
+> Yes
 
 ## Next
 

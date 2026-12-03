@@ -289,7 +289,7 @@ Footer: contact details and social links from `settings`.
 | Concert | Title, every performance date and time, venue, ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body |
-| Tävlingar | Every competition result, newest first: year, competition and city (linking to its news item), place or award, points. Linked from the news page; in the menu under Nyheter |
+| Tävlingar | Every competition result, newest first: year, competition and city (linking to its news item), place or award, points. In the menu, and linked from the news page |
 | Om oss | Body from `pages/about`; member list grouped by section in the order above |
 | Bli medlem | Body from `pages/join`; contact link |
 | Boka oss | Body from `pages/booking`; contact link |
