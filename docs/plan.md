@@ -319,7 +319,7 @@ language's code (EN / SV).
 ## Members
 
 The member list is public personal data, so
-([0020](decisions/0020-presentations-of-current-members.md)):
+([0019](decisions/0019-member-presentations.md)):
 
 - Publish name, section, and role only, with each member's consent.
 - "Möt våra musiker": presentations of current members only (photo,
