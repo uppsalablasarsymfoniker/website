@@ -122,6 +122,7 @@ pub fn not_found(site: Site, settings: Settings) -> Element(a) {
         attribute.rel("stylesheet"),
         attribute.href(route.asset(site, "/css/site.css")),
       ]),
+      font_preloads(site),
       analytics(site.analytics_token),
     ]),
     html.body([attribute.class("flex min-h-screen flex-col")], [
@@ -272,9 +273,31 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
       attribute.rel("stylesheet"),
       attribute.href(route.asset(site, "/css/site.css")),
     ]),
+    font_preloads(site),
 
     analytics(site.analytics_token),
   ])
+}
+
+/// Starts downloading the text and heading fonts alongside the stylesheet,
+/// instead of after it has been parsed, so the fallback font shows for as
+/// short a time as possible. Only the `latin` subsets: they cover Swedish,
+/// and every page uses them.
+///
+fn font_preloads(site: Site) -> Element(a) {
+  element.fragment(
+    list.map(["source-sans-3-latin", "playfair-display-latin"], fn(font) {
+      html.link([
+        attribute.rel("preload"),
+        attribute.href(route.asset(site, "/fonts/" <> font <> ".woff2")),
+        attribute.attribute("as", "font"),
+        attribute.type_("font/woff2"),
+        // Fonts are always fetched in CORS mode; without this the preloaded
+        // copy isn't reused and the font downloads twice.
+        attribute.attribute("crossorigin", ""),
+      ])
+    }),
+  )
 }
 
 fn property(name: String, content: String) -> Element(a) {

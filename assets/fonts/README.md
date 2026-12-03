@@ -33,6 +33,11 @@ the table above, and copy the `unicode-range` values into the `@font-face`
 rules in `src/app.css` — they must match the subset each file was built for, or
 glyphs go missing. Then rebuild with `gleam run build`.
 
+Browsers cache these files for a year without asking again (`assets/_headers`),
+so a changed font must get a **new file name**, or returning visitors keep the
+old one. Update the names in `src/app.css` and in `font_preloads` in
+`src/ubs_website/view/document.gleam`.
+
 ## Licence
 
 All three licences are SIL Open Font License 1.1, included verbatim as
