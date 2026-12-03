@@ -146,6 +146,8 @@ src/
                         member, date
     meta/               sitemap.xml and robots.txt
 test/                   gleeunit tests
+dev/                    `gleam dev`: serves dist/, rebuilds and reloads on
+                        changes; dev-only dependencies (mist, polly, shellout)
 assets/                 copied to dist/ as is
   admin/              Sveltia: index.html + config.yml
   fonts/              self-hosted woff2 + OFL licences
@@ -161,9 +163,9 @@ The layout mirrors Hayleigh Thompson's `hayleigh.dev`
 module. Unlike that site, the build returns errors rather than asserting, per
 *Build, test, deploy*.
 
-Build: `gleam run build`. A `serve` command with live reload, like
-`hayleigh.dev`'s, is a later follow-up; until then, preview `dist/` with any
-static file server.
+Build: `gleam run build`. Preview: `gleam dev`, which serves `dist/` at
+`http://localhost:8000`, rebuilds when `content/`, `src/` or `assets/` change,
+and reloads open pages.
 `SITE_URL` sets the public address, including any path the site lives under
 (e.g. `https://example.org/ubs-website`); without it the build targets
 `http://localhost:8000`.

@@ -47,14 +47,20 @@ gh issue view <n>
 ## Run it
 
 ```sh
-gleam test                            # includes loading the real content/
-gleam run build                       # writes dist/, runs Tailwind
-python3 -m http.server 8000 -d dist   # preview at http://localhost:8000
+gleam dev         # build, serve http://localhost:8000, rebuild and reload on changes
+gleam test        # includes loading the real content/
+gleam run build   # writes dist/, runs Tailwind
 ```
+
+`gleam dev` (`dev/`) watches `content/`, `src/` and `assets/`, reloads open
+pages after each build, and shows a failed build over the page. Its
+dependencies are dev-only. It serves `dist/` like Cloudflare does: `/x`
+redirects to `/x/`, missing pages get `404.html`.
 
 `SITE_URL` sets the public address and base path; unset, the build targets
 `http://localhost:8000`. To check that links survive a base path, build with
-`SITE_URL=http://localhost:8000/ubs-website` and serve `dist/` under that path.
+`SITE_URL=http://localhost:8000/ubs-website gleam run build` and serve `dist/`
+under that path with a static server; `gleam dev` always builds for the root.
 
 ## Gleam CLI
 
