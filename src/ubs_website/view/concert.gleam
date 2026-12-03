@@ -325,25 +325,29 @@ fn card(site: Site, language: Language, concert: Concert) -> Element(a) {
 fn facts(site: Site, language: Language, concert: Concert) -> Element(a) {
   let status = concert.status(concert, site.today)
 
-  html.dl([attribute.class("flex flex-col gap-4")], [
-    html.div([], [
-      html.dt([attribute.class("label-type text-muted")], [
-        html.text(language.pick(language, swedish: "När", english: "When")),
+  // The ticket link sits after the list: a <dl> may only hold term and
+  // description groups.
+  html.div([attribute.class("flex flex-col gap-4")], [
+    html.dl([attribute.class("flex flex-col gap-4")], [
+      html.div([], [
+        html.dt([attribute.class("label-type text-muted")], [
+          html.text(language.pick(language, swedish: "När", english: "When")),
+        ]),
+        html.dd(
+          [],
+          list.map(concert.performance_list(concert), fn(performance) {
+            html.p([], [
+              date.date_time_view(performance.date, performance.time, language),
+            ])
+          }),
+        ),
       ]),
-      html.dd(
-        [],
-        list.map(concert.performance_list(concert), fn(performance) {
-          html.p([], [
-            date.date_time_view(performance.date, performance.time, language),
-          ])
-        }),
-      ),
-    ]),
-    html.div([], [
-      html.dt([attribute.class("label-type text-muted")], [
-        html.text(language.pick(language, swedish: "Var", english: "Where")),
+      html.div([], [
+        html.dt([attribute.class("label-type text-muted")], [
+          html.text(language.pick(language, swedish: "Var", english: "Where")),
+        ]),
+        html.dd([], [html.text(concert.venue)]),
       ]),
-      html.dd([], [html.text(concert.venue)]),
     ]),
     case status, concert.ticket_url {
       concert.Upcoming, Some(url) ->

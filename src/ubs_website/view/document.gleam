@@ -300,6 +300,20 @@ fn font_preloads(site: Site) -> Element(a) {
   )
 }
 
+/// A decorative logo: the site name always sits beside it. The width and
+/// height are the SVG's proportions (viewBox 94.25 × 65.52), so the browser
+/// reserves the space before the file arrives; `class` sets the size.
+///
+fn logo(site: Site, file: String, class: String) -> Element(a) {
+  html.img([
+    attribute.src(route.asset(site, "/images/" <> file)),
+    attribute.width(94),
+    attribute.height(66),
+    attribute.alt(""),
+    attribute.class(class),
+  ])
+}
+
 fn property(name: String, content: String) -> Element(a) {
   html.meta([attribute.attribute("property", name), attribute.content(content)])
 }
@@ -365,11 +379,7 @@ fn header(
             attribute.class("flex flex-1 items-center gap-3"),
           ],
           [
-            html.img([
-              attribute.src(route.asset(site, "/images/ubs-logo.svg")),
-              attribute.alt(""),
-              attribute.class("h-10 w-auto md:h-12"),
-            ]),
+            logo(site, "ubs-logo.svg", "h-10 w-auto md:h-12"),
             html.span([attribute.class("font-display text-h3 font-bold")], [
               html.text(site_name),
             ]),
@@ -511,11 +521,7 @@ fn footer(site: Site, settings: Settings, heading: String) -> Element(a) {
       ],
       [
         html.div([attribute.class("flex items-center gap-3")], [
-          html.img([
-            attribute.src(route.asset(site, "/images/ubs-logo-white.svg")),
-            attribute.alt(""),
-            attribute.class("h-10 w-auto"),
-          ]),
+          logo(site, "ubs-logo-white.svg", "h-10 w-auto"),
           html.span([attribute.class("font-display text-h3")], [
             html.text(site_name),
           ]),
