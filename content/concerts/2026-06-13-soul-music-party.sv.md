@@ -1,10 +1,12 @@
 +++
 title = "Soul Music Party – en hyllning till Stevie Wonder"
 summary = "Uppsala Blåsarsymfoniker, The Gloryfires och Trio X möter Samuel Ljungblahd i Stora salen på UKK."
-performances = [2026-06-13T19:00:00]
-venue = "Uppsala Konsert & Kongress"
 ticket_url = "https://ukk.se/soul-music-party-en-hyllning-till-stevie-wonder/"
 image = "/images/concerts/2026-06-13-soul-music-party.webp"
+
+[[performances]]
+start = 2026-06-13T19:00:00
+venue = "Uppsala Konsert & Kongress"
 +++
 
 Upplev Stevie Wonders musik i en unik konsert när tre av Uppsalas främsta musikkonstellationer – Uppsala Blåsarsymfoniker, gospelkören The Gloryfires och Trio X – möter Sveriges soul- och gospelkung Samuel Ljungblahd i Stora salen på Uppsala Konsert & Kongress.

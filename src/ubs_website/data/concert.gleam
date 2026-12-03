@@ -11,14 +11,13 @@ import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
 
-/// A concert, with one or more performances. Dates, venue, tickets, and image
+/// A concert, with one or more performances. Performances, tickets, and image
 /// come from the Swedish file; the English translation only adds text.
 ///
 pub type Concert {
   Concert(
     slug: String,
     performances: Performances,
-    venue: String,
     ticket_url: Option(String),
     image: Option(String),
     swedish: Text,
@@ -26,8 +25,11 @@ pub type Concert {
   )
 }
 
+/// One performance. A concert can play in several places, such as Stockholm
+/// one evening and Uppsala the next, so each has its own venue.
+///
 pub type Performance {
-  Performance(date: Date, time: TimeOfDay)
+  Performance(date: Date, time: TimeOfDay, venue: String)
 }
 
 /// A concert's performances in time order. Split into the first and the rest
@@ -50,17 +52,20 @@ pub fn load(directory: String) -> Result(List(Concert), Error) {
   use translations <- list.try_map(collection)
   let source = translations.swedish
 
-  use performances <- result.try(entry.date_times(source, "performances"))
-  use venue <- result.try(entry.string(source, "venue"))
+  use tables <- result.try(entry.tables(source, "performances"))
+  use performances <- result.try(
+    list.try_map(tables, fn(table) {
+      use #(date, time) <- result.try(entry.date_time(table, "start"))
+      use venue <- result.try(entry.string(table, "venue"))
+      Ok(Performance(date:, time:, venue:))
+    }),
+  )
   use ticket_url <- result.try(entry.optional_string(source, "ticket_url"))
   use image <- result.try(entry.optional_string(source, "image"))
   use swedish <- result.try(entry.text(source))
   use english <- result.try(entry.optional_text(translations.english))
 
-  let sorted =
-    performances
-    |> list.map(fn(performance) { Performance(performance.0, performance.1) })
-    |> list.sort(compare_performances)
+  let sorted = list.sort(performances, compare_performances)
   use performances <- result.try(case sorted {
     [first, ..rest] -> Ok(Performances(first:, rest:))
     [] -> Error(error.ContentMissingField(source.path, "performances"))
@@ -69,7 +74,6 @@ pub fn load(directory: String) -> Result(List(Concert), Error) {
   Ok(Concert(
     slug: translations.slug,
     performances:,
-    venue:,
     ticket_url:,
     image:,
     swedish:,
@@ -92,6 +96,14 @@ pub fn status(concert: Concert, today: Date) -> Status {
 ///
 pub fn performance_list(concert: Concert) -> List(Performance) {
   [concert.performances.first, ..concert.performances.rest]
+}
+
+/// The concert's venues in the order it first plays them, each once.
+///
+pub fn venues(concert: Concert) -> List(String) {
+  performance_list(concert)
+  |> list.map(fn(performance) { performance.venue })
+  |> list.unique
 }
 
 pub fn last_performance(concert: Concert) -> Performance {

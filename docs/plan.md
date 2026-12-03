@@ -182,7 +182,7 @@ migration, once it is decided what to keep.
 | Collection | Storage | Fields | Notes |
 |---|---|---|---|
 | `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body | Fixed set: home, about, join, booking, contact. Both languages required. |
-| `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (list of date-times), venue, ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
+| `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a date-time and a venue, so one concert can play in several places), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, competition (event, city, place, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `members` | `content/members.toml` | list of: name, section, role (optional) | See *Members*. Sections are a fixed list in code with Swedish and English names. |
 | `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram | Footer and contact page. |
@@ -286,7 +286,7 @@ Footer: contact details and social links from `settings`.
 |---|---|
 | Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the three latest news items; links to join and booking |
 | Konserter | Upcoming, soonest first; past, newest first, grouped by year |
-| Concert | Title, every performance date and time, venue, ticket button while upcoming and a URL is set, image, body |
+| Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body |
 | Tävlingar | Every competition result, newest first: year, competition and city (linking to its news item), place or award, points. In the menu, and linked from the news page |

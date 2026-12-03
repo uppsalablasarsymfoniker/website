@@ -8,7 +8,14 @@ const concert =
   "+++
 title = \"Januarikalaset\"
 summary = \"\"
-performances = [2027-01-30T15:00:00.000, 2027-01-30T19:00:00]
+
+[[performances]]
+start = 2027-01-30T15:00:00.000
+venue = \"UKK\"
+
+[[performances]]
+start = 2027-01-30T19:00:00
+venue = \"UKK\"
 +++
 
 Med **Trio X**.
@@ -34,14 +41,23 @@ pub fn empty_string_counts_as_missing_test() -> Nil {
     == Error(error.ContentMissingField("concert.sv.md", "summary"))
 }
 
-pub fn date_times_accept_cms_milliseconds_test() -> Nil {
+pub fn date_time_accepts_cms_milliseconds_test() -> Nil {
   let assert Ok(concert) = entry.parse("concert.sv.md", concert)
-  let assert Ok([#(date, first), #(_, second)]) =
-    entry.date_times(concert, "performances")
+  let assert Ok([first, second]) = entry.tables(concert, "performances")
+  let assert Ok(#(date, first)) = entry.date_time(first, "start")
+  let assert Ok(#(_, second)) = entry.date_time(second, "start")
 
   assert date == calendar.Date(2027, calendar.January, 30)
   assert first.hours == 15
   assert second.hours == 19
+}
+
+pub fn tables_read_inline_lists_test() -> Nil {
+  let source =
+    "+++\nperformances = [{ start = 2027-01-30T15:00:00, venue = \"UKK\" }]\n+++\n"
+  let assert Ok(concert) = entry.parse("concert.sv.md", source)
+  let assert Ok([performance]) = entry.tables(concert, "performances")
+  assert entry.string(performance, "venue") == Ok("UKK")
 }
 
 pub fn tables_name_their_position_test() -> Nil {

@@ -14,13 +14,13 @@ fn concert(slug: String, days: List(Int)) -> Concert {
       Performance(
         calendar.Date(2026, calendar.November, day),
         calendar.TimeOfDay(19, 0, 0, 0),
+        "UKK",
       )
     })
   let performances = Performances(first:, rest:)
   Concert(
     slug:,
     performances:,
-    venue: "UKK",
     ticket_url: None,
     image: None,
     swedish: entry.Text(title: slug, summary: None, body: ""),
@@ -57,9 +57,29 @@ pub fn concert_without_performances_fails_test() -> Nil {
   let assert Ok(_) =
     simplifile.write(
       directory <> "/a.sv.md",
-      "+++\ntitle = \"A\"\nvenue = \"UKK\"\nperformances = []\n+++\n",
+      "+++\ntitle = \"A\"\nperformances = []\n+++\n",
     )
 
   assert concert.load(directory)
     == Error(error.ContentMissingField(directory <> "/a.sv.md", "performances"))
+}
+
+pub fn venues_are_listed_once_in_order_test() -> Nil {
+  let at = fn(day, venue) {
+    Performance(
+      calendar.Date(2022, calendar.May, day),
+      calendar.TimeOfDay(19, 0, 0, 0),
+      venue,
+    )
+  }
+  let touring =
+    Concert(
+      ..concert("od", [14]),
+      performances: Performances(first: at(14, "Berwaldhallen"), rest: [
+        at(15, "Universitetsaulan"),
+        at(15, "Universitetsaulan"),
+      ]),
+    )
+
+  assert concert.venues(touring) == ["Berwaldhallen", "Universitetsaulan"]
 }

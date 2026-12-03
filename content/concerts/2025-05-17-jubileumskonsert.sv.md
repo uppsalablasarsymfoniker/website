@@ -1,10 +1,12 @@
 +++
 title = "Jubileumskonsert – Uppsala Blåsarsymfoniker 25 år"
 summary = "Vi firar 25 år med Kristin Amparo och Trio X på Uppsala Konsert & Kongress."
-performances = [2025-05-17T15:00:00]
-venue = "Uppsala Konsert & Kongress"
 ticket_url = "https://secure.tickster.com/sv/2e43b3gmtbau73m/selectproductgroup"
 image = "/images/concerts/2025-05-17-jubileumskonsert.webp"
+
+[[performances]]
+start = 2025-05-17T15:00:00
+venue = "Uppsala Konsert & Kongress"
 +++
 
 Uppsala Blåsarsymfoniker firar sitt 25-årsjubileum med en konsert under ledning av Leif Karlsson. Jubileet gästas av sångerskan och låtskrivaren Kristin Amparo och pianotrion Trio X.

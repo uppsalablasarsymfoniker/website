@@ -1,9 +1,11 @@
 +++
 title = "Öppen repetition inför EM i Stuttgart"
 summary = "Vi framför hela tävlingsprogrammet inför European Championship for Wind Orchestras. Fri entré."
-performances = [ 2026-11-12T20:00:00.000 ]
-venue = "Brantingsskolans aula"
 image = "/images/concerts/2026-11-12-oppen-repetition.webp"
+
+[[performances]]
+start = 2026-11-12T20:00:00.000
+venue = "Brantingsskolans aula"
 +++
 
 Efter förra höstens vinst i SM vid Svensk Blåsmusikfestival i Linköping har vi äran att ännu en gång representera Sverige vid European Championship for Wind Orchestras – ECWO, som i år hålls den 21–22 november i Stuttgart. Inför avfärden håller vi en öppen repetition där vi framför tävlingsprogrammet i sin helhet – ett tillfälle för Uppsalapubliken att höra verken och önska oss lycka till.

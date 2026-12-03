@@ -1,10 +1,16 @@
 +++
 title = "Januarikalaset 2027"
 summary = "Jacke Sjödin bjuder in till Januarikalaset på UKK med Babben Larsson, Bröderna Rongedal, Trio X och Uppsala Blåsarsymfoniker."
-performances = [2027-01-30T15:00:00, 2027-01-30T19:00:00]
-venue = "Uppsala Konsert & Kongress"
 ticket_url = "https://ukk.se/januarikalaset-2027-jacke-sjodin-med-gaster/"
 image = "/images/concerts/2027-01-30-januarikalaset.webp"
+
+[[performances]]
+start = 2027-01-30T15:00:00
+venue = "Uppsala Konsert & Kongress"
+
+[[performances]]
+start = 2027-01-30T19:00:00
+venue = "Uppsala Konsert & Kongress"
 +++
 
 Januari är lång, mörk och dyr – och alldeles för tråkig för att inte fira när den äntligen är över! Den 30 januari bjuder Jacke Sjödin in till Januarikalaset, i år på UKK, med Babben Larsson, Bröderna Rongedal och en stor musikalisk ensemble. Räkna med en kväll fylld av humor, musik och välbehövlig januariavslutning – och en extraföreställning kl. 15.00.

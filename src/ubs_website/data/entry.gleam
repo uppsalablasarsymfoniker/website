@@ -208,48 +208,55 @@ pub fn date(entry: Entry, field: String) -> Result(Date, Error) {
   }
 }
 
-/// A list of local date-times, such as a concert's performances.
-///
-pub fn date_times(
-  entry: Entry,
-  field: String,
-) -> Result(List(#(Date, TimeOfDay)), Error) {
-  let invalid =
-    error.ContentInvalidField(entry.path, field, "a list of dates with times")
-  case tom.get(entry.fields, [field]) {
-    Error(_) -> Error(error.ContentMissingField(entry.path, field))
-    Ok(tom.Array(values)) ->
-      list.try_map(values, fn(value) {
-        case value {
-          tom.DateTime(date:, time:, ..) -> Ok(#(date, time))
-          _ -> Error(invalid)
-        }
-      })
-    Ok(_) -> Error(invalid)
-  }
-}
-
 /// A list of tables, such as `[[members]]`, each read as its own entry. The
 /// entries' paths name their position, so errors point at the right item.
 ///
 pub fn tables(entry: Entry, field: String) -> Result(List(Entry), Error) {
   case tom.get(entry.fields, [field]) {
     Error(tom.NotFound(_)) | Ok(tom.Array([])) -> Ok([])
-    Ok(tom.ArrayOfTables(tables)) ->
-      Ok(
-        list.index_map(tables, fn(fields, index) {
-          let path =
-            entry.path
-            <> " ("
-            <> field
-            <> " #"
-            <> int.to_string(index + 1)
-            <> ")"
-          Entry(path:, fields:, body: "")
-        }),
-      )
+    Ok(tom.ArrayOfTables(tables)) -> Ok(numbered(entry, field, tables))
+    // The same list written inline: `field = [{ … }, { … }]`.
+    Ok(tom.Array(values)) ->
+      list.try_map(values, fn(value) {
+        case value {
+          tom.InlineTable(fields) | tom.Table(fields) -> Ok(fields)
+          _ -> Error(Nil)
+        }
+      })
+      |> result.map(numbered(entry, field, _))
+      |> result.replace_error(error.ContentInvalidField(
+        entry.path,
+        field,
+        "a list of items",
+      ))
     Ok(_) | Error(_) ->
       Error(error.ContentInvalidField(entry.path, field, "a list of items"))
+  }
+}
+
+fn numbered(
+  entry: Entry,
+  field: String,
+  tables: List(Dict(String, Toml)),
+) -> List(Entry) {
+  list.index_map(tables, fn(fields, index) {
+    let path =
+      entry.path <> " (" <> field <> " #" <> int.to_string(index + 1) <> ")"
+    Entry(path:, fields:, body: "")
+  })
+}
+
+/// A local date-time, such as a performance's start.
+///
+pub fn date_time(
+  entry: Entry,
+  field: String,
+) -> Result(#(Date, TimeOfDay), Error) {
+  case tom.get(entry.fields, [field]) {
+    Ok(tom.DateTime(date:, time:, ..)) -> Ok(#(date, time))
+    Ok(_) ->
+      Error(error.ContentInvalidField(entry.path, field, "a date with a time"))
+    Error(_) -> Error(error.ContentMissingField(entry.path, field))
   }
 }
 

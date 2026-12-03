@@ -3,6 +3,7 @@
 import gleam/int
 import gleam/list
 import gleam/option.{type Option, None, Some}
+import gleam/string
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
@@ -311,7 +312,7 @@ fn card(site: Site, language: Language, concert: Concert) -> Element(a) {
           ],
         ),
         html.p([attribute.class("text-small text-muted")], [
-          html.text(concert.venue),
+          html.text(string.join(concert.venues(concert), " · ")),
         ]),
         case text_language == language {
           True -> element.none()
@@ -328,27 +329,47 @@ fn facts(site: Site, language: Language, concert: Concert) -> Element(a) {
   // The ticket link sits after the list: a <dl> may only hold term and
   // description groups.
   html.div([attribute.class("flex flex-col gap-4")], [
-    html.dl([attribute.class("flex flex-col gap-4")], [
-      html.div([], [
-        html.dt([attribute.class("label-type text-muted")], [
-          html.text(language.pick(language, swedish: "När", english: "When")),
-        ]),
-        html.dd(
-          [],
-          list.map(concert.performance_list(concert), fn(performance) {
+    html.dl(
+      [attribute.class("flex flex-col gap-4")],
+      case concert.venues(concert) {
+        // One venue: the dates, then the place once.
+        [venue] -> [
+          fact(language.pick(language, swedish: "När", english: "When"), {
+            use performance <- list.map(concert.performance_list(concert))
             html.p([], [
               date.date_time_view(performance.date, performance.time, language),
             ])
           }),
-        ),
-      ]),
-      html.div([], [
-        html.dt([attribute.class("label-type text-muted")], [
-          html.text(language.pick(language, swedish: "Var", english: "Where")),
-        ]),
-        html.dd([], [html.text(concert.venue)]),
-      ]),
-    ]),
+          fact(language.pick(language, swedish: "Var", english: "Where"), [
+            html.text(venue),
+          ]),
+        ]
+        // Several venues: each date with its place.
+        _ -> [
+          fact(
+            language.pick(
+              language,
+              swedish: "När och var",
+              english: "When and where",
+            ),
+            {
+              use performance <- list.map(concert.performance_list(concert))
+              html.p([], [
+                date.date_time_view(
+                  performance.date,
+                  performance.time,
+                  language,
+                ),
+                html.br([]),
+                html.span([attribute.class("text-muted")], [
+                  html.text(performance.venue),
+                ]),
+              ])
+            },
+          ),
+        ]
+      },
+    ),
     case status, concert.ticket_url {
       concert.Upcoming, Some(url) ->
         html.div([], [
@@ -370,6 +391,13 @@ fn facts(site: Site, language: Language, concert: Concert) -> Element(a) {
         ])
       concert.Upcoming, None | concert.Past, _ -> element.none()
     },
+  ])
+}
+
+fn fact(label: String, description: List(Element(a))) -> Element(a) {
+  html.div([], [
+    html.dt([attribute.class("label-type text-muted")], [html.text(label)]),
+    html.dd([attribute.class("flex flex-col gap-1")], description),
   ])
 }
 

@@ -102,14 +102,14 @@ collections:
       flyttas automatiskt till Tidigare konserter. Skriv på svenska; slå på engelska i
       redigerarens meny när du vill översätta.
     folder: content/concerts
-    slug: "{{performances.0 | date('YYYY-MM-DD')}}-{{title}}"
+    slug: "{{performances.0.start | date('YYYY-MM-DD')}}-{{title}}"
     media_folder: /assets/images/concerts
     public_folder: /images/concerts
     extension: md
     format: toml-frontmatter
     create: true
     i18n: true
-    sortable_fields: [title, performances]
+    sortable_fields: [title, performances.0.start]
     fields:
       - { name: title, label: Titel, widget: string, i18n: true }
       - name: summary
@@ -117,17 +117,21 @@ collections:
         widget: text
         i18n: true
         hint: En eller två meningar som visas i konsertlistan.
+      # Read by src/ubs_website/data/concert.gleam: each performance has its
+      # own venue, so one concert can play in several places.
       - name: performances
         label: Föreställningar
         label_singular: Föreställning
         widget: list
         i18n: false
         min: 1
+        summary: "{{fields.start | date('YYYY-MM-DD HH:mm')}}, {{fields.venue}}"
         hint: >-
-          Lägg till en rad per föreställning. Det första datumet blir en del av
-          filnamnet.
-        field: { name: performance, label: Datum och tid, widget: datetime }
-      - { name: venue, label: Plats, widget: string, i18n: false }
+          Lägg till en rad per föreställning, med datum, tid och plats. Det
+          första datumet blir en del av filnamnet.
+        fields:
+          - { name: start, label: Datum och tid, widget: datetime }
+          - { name: venue, label: Plats, widget: string }
       - name: ticket_url
         label: Biljettlänk
         widget: string

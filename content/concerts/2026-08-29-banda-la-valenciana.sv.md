@@ -1,9 +1,11 @@
 +++
 title = "Gemensam konsert med Banda La Valenciana"
 summary = "Vi tar emot den spanska orkestern Banda La Valenciana från Barcelona. Gratis och öppet för alla."
-performances = [ 2026-08-29T15:00:00 ]
-venue = "Uppsala Missionskyrka"
 image = "/images/concerts/2026-08-29-banda-la-valenciana.webp"
+
+[[performances]]
+start = 2026-08-29T15:00:00
+venue = "Uppsala Missionskyrka"
 +++
 
 Uppsala Blåsarsymfoniker tar emot den spanska orkestern Banda La Valenciana från Barcelona. Besöket bjuder på två publika evenemang mitt i Uppsala centrum, helt gratis och öppet för alla.
