@@ -36,6 +36,9 @@ jobs:
         with:
           otp-version: "28"
           gleam-version: "1.19.2"
+          # gleam test compiles the dev dependencies too, and mist (used by
+          # `gleam dev`) depends on an Erlang package built with rebar3.
+          rebar3-version: "3"
 
       - name: Download dependencies
         run: gleam deps download
