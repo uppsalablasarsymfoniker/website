@@ -279,6 +279,7 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
     font_preloads(site),
 
     analytics(site.analytics_token),
+    mouse_notes(site),
   ])
 }
 
@@ -339,6 +340,18 @@ fn analytics(token: Option(String)) -> Element(a) {
         "",
       )
   }
+}
+
+/// Eighth notes that trail the mouse pointer (`assets/js/notes.js`).
+///
+fn mouse_notes(site: Site) -> Element(a) {
+  html.script(
+    [
+      attribute.attribute("defer", ""),
+      attribute.src(route.asset(site, "/js/notes.js")),
+    ],
+    "",
+  )
 }
 
 // HEADER ----------------------------------------------------------------------
