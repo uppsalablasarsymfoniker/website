@@ -29,7 +29,8 @@ pub type Competition {
     /// How many orchestras competed in the class, for "7th of 9".
     entrants: Option(Int),
     points: Option(Float),
-    /// A rating band, such as the World Music Contest's gold.
+    /// A medal for a points band, which SM and the World Music Contest award
+    /// (gold from 90 points at SM). The EM ranks only, so it has none.
     award: Option(Award),
   )
 }
@@ -97,7 +98,7 @@ pub fn from_entry(item: Entry) -> Result(Option(Competition), Error) {
           Error(error.ContentInvalidField(
             table.path,
             "entrants",
-            "only given with a placing",
+            "given only together with a placing",
           ))
         Some(_), Some(_) | None, _ -> Ok(entrants)
       })
@@ -113,6 +114,19 @@ pub fn from_entry(item: Entry) -> Result(Option(Competition), Error) {
             "award",
             "gold, silver or bronze",
           ))
+      })
+
+      use award <- result.try(case event, award {
+        EuropeanChampionship, Some(_) ->
+          Error(error.ContentInvalidField(
+            table.path,
+            "award",
+            "empty for the EM, which gives no medals",
+          ))
+        EuropeanChampionship, None
+        | SwedishChampionship, _
+        | WorldMusicContest, _
+        -> Ok(award)
       })
 
       Ok(Some(Competition(event:, city:, place:, entrants:, points:, award:)))
