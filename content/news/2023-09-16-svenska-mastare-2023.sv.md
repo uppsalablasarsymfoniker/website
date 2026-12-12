@@ -8,7 +8,6 @@ event = "sm"
 city = "Linköping"
 place = 1
 points = 97
-award = "gold"
 +++
 
 För femte gången har Uppsala Blåsarsymfoniker korats till vinnare i svenska mästerskapen i blåsmusik. Under tävlingarna den 16 september 2023 på Svensk Blåsmusikfestival i Linköping vann orkestern den högsta klassen med hela 97 poäng av 100, och är därmed svenska mästare 2023!

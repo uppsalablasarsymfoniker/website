@@ -8,7 +8,6 @@ event = "sm"
 city = "Linköping"
 place = 1
 points = 97
-award = "gold"
 +++
 
 Den 15 september 2018 var det återigen dags för blåsorkestertävlingar vid Svensk Blåsmusikfestival i Linköping. Uppsala Blåsarsymfoniker vann och tog mästartiteln för andra året i rad, med 97 poäng av 100: poängrekord och en guldmedalj.

@@ -1,5 +1,5 @@
 import gleam/option.{Some}
-import ubs_website/data/competition.{Competition, EuropeanChampionship, Gold}
+import ubs_website/data/competition.{Competition, Gold, WorldMusicContest}
 import ubs_website/data/language.{English, Swedish}
 import ubs_website/view/competition as competition_view
 
@@ -27,8 +27,8 @@ pub fn points_test() -> Nil {
 pub fn result_with_entrants_test() -> Nil {
   let result =
     Competition(
-      event: EuropeanChampionship,
-      city: "Oslo",
+      event: WorldMusicContest,
+      city: "Kerkrade",
       place: Some(6),
       entrants: Some(7),
       points: Some(91.0),

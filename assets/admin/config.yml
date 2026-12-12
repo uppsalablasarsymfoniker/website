@@ -219,7 +219,7 @@ collections:
             label: Utmärkelse
             widget: select
             required: false
-            hint: Medalj i SM och VM, till exempel guld från 90 poäng i SM. EM delar inte ut medaljer.
+            hint: Bara för VM (World Music Contest). Lämna tomt för SM och EM.
             options:
               - { value: gold, label: Guld }
               - { value: silver, label: Silver }

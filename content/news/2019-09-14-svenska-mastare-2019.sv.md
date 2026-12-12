@@ -8,7 +8,6 @@ event = "sm"
 city = "Linköping"
 place = 1
 points = 96
-award = "gold"
 +++
 
 Lördagen den 14 september 2019 avgjordes SM i blåsmusik vid Svensk Blåsmusikfestival i Linköping. Uppsala Blåsarsymfoniker vann mästartiteln för tredje året i rad, med 96 poäng av 100. Närmaste konkurrent fick 88 poäng. Segern gav platsen som Sveriges representant vid EM i Amiens i maj 2020, en tävling som sedan ställdes in på grund av pandemin.

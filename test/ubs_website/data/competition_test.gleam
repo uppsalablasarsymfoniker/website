@@ -112,13 +112,24 @@ pub fn entrants_without_a_placing_test() -> Nil {
     ))
 }
 
-pub fn no_medal_at_the_em_test() -> Nil {
+pub fn medal_only_at_the_world_music_contest_test() -> Nil {
   assert read(
       "[competition]\nevent = \"em\"\ncity = \"Oslo\"\nplace = 6\naward = \"gold\"",
     )
     == Error(error.ContentInvalidField(
       "news.sv.md (competition)",
       "award",
-      "empty for the EM, which gives no medals",
+      "given only for the World Music Contest",
+    ))
+}
+
+pub fn no_medal_at_sm_test() -> Nil {
+  assert read(
+      "[competition]\nevent = \"sm\"\ncity = \"Linköping\"\nplace = 1\naward = \"gold\"",
+    )
+    == Error(error.ContentInvalidField(
+      "news.sv.md (competition)",
+      "award",
+      "given only for the World Music Contest",
     ))
 }
