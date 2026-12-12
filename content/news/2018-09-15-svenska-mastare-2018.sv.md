@@ -2,6 +2,7 @@
 title = "Svenska mästare 2018"
 summary = "Orkestern försvarade mästartiteln med 97 poäng, ett nytt poängrekord."
 date = 2018-09-15
+image = "/images/news/2018-09-15-svenska-mastare-2018.webp"
 
 [competition]
 event = "sm"

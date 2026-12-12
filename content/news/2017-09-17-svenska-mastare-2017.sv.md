@@ -8,6 +8,10 @@ event = "sm"
 city = "Linköping"
 place = 1
 points = 95
+
+[[gallery]]
+image = "/images/news/2017-09-17-svenska-mastare-2017-diplom.webp"
+alt = "Diplom från SM för blåsorkestrar 2017: årets vinnare, 95 poäng."
 +++
 
 Den 17 september 2017 avgjordes svenska mästerskapen i blåsmusik i Linköping. Uppsala Blåsarsymfoniker vann med klar marginal och blev för andra gången svenska mästare i blåsmusik, med 95 poäng av 100, tretton poäng före tvåan Sundsvalls Blåsorkester.
