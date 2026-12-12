@@ -280,6 +280,7 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
 
     analytics(site.analytics_token),
     mouse_notes(site),
+    mascot(site),
   ])
 }
 
@@ -349,6 +350,19 @@ fn mouse_notes(site: Site) -> Element(a) {
     [
       attribute.attribute("defer", ""),
       attribute.src(route.asset(site, "/js/notes.js")),
+    ],
+    "",
+  )
+}
+
+/// Ubbe Undulaten, the budgerigar in the bottom right corner, who sings when
+/// fed (`assets/js/ubbe.js`).
+///
+fn mascot(site: Site) -> Element(a) {
+  html.script(
+    [
+      attribute.attribute("defer", ""),
+      attribute.src(route.asset(site, "/js/ubbe.js")),
     ],
     "",
   )
