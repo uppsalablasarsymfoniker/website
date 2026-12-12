@@ -25,6 +25,7 @@ pub fn whole_points_and_place_test() -> Nil {
         event: SwedishChampionship,
         city: "Linköping",
         place: Some(1),
+        entrants: None,
         points: Some(97.0),
         award: None,
       )),
@@ -40,6 +41,7 @@ pub fn award_and_decimal_points_test() -> Nil {
         event: WorldMusicContest,
         city: "Kerkrade",
         place: None,
+        entrants: None,
         points: Some(88.5),
         award: Some(Gold),
       )),
@@ -77,5 +79,35 @@ pub fn place_below_one_test() -> Nil {
       "news.sv.md (competition)",
       "place",
       "a placing from 1",
+    ))
+}
+
+pub fn entrants_test() -> Nil {
+  let assert Ok(Some(result)) =
+    read(
+      "[competition]\nevent = \"em\"\ncity = \"Oslo\"\nplace = 6\nentrants = 7",
+    )
+  assert result.entrants == Some(7)
+}
+
+pub fn fewer_entrants_than_the_placing_test() -> Nil {
+  assert read(
+      "[competition]\nevent = \"em\"\ncity = \"Oslo\"\nplace = 8\nentrants = 7",
+    )
+    == Error(error.ContentInvalidField(
+      "news.sv.md (competition)",
+      "entrants",
+      "at least the placing",
+    ))
+}
+
+pub fn entrants_without_a_placing_test() -> Nil {
+  assert read(
+      "[competition]\nevent = \"vm\"\ncity = \"Kerkrade\"\nentrants = 23",
+    )
+    == Error(error.ContentInvalidField(
+      "news.sv.md (competition)",
+      "entrants",
+      "only given with a placing",
     ))
 }

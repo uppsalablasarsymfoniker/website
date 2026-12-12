@@ -16,12 +16,15 @@ import ubs_website/data/language.{type Language, English, Swedish}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
+import ubs_website/view/icon
+import ubs_website/view/timeline
 
 // PAGES -----------------------------------------------------------------------
 
-/// Every news item that reports a competition, as a results table, newest
-/// first. Each row links to its news item.
+/// Every news item that reports a competition, as a timeline, newest first.
+/// Each item links to its news item.
 ///
 pub fn list_view(
   site: Site,
@@ -56,7 +59,7 @@ pub fn list_view(
             english: "No results yet.",
           )),
         ])
-      _ -> table(site, language, results)
+      _ -> timeline_view(site, language, results)
     },
   ]
 }
@@ -80,64 +83,100 @@ fn title(language: Language) -> String {
 
 // COMPONENTS ------------------------------------------------------------------
 
-fn table(
+/// Newest first. The year stands beside the first competition of each year;
+/// every item also carries its full date for screen readers.
+///
+fn timeline_view(
   site: Site,
   language: Language,
   results: List(#(NewsItem, Competition)),
 ) -> Element(a) {
-  let heading = fn(swedish, english) {
-    html.th(
-      [attribute.scope("col"), attribute.class("label-type pb-2 text-muted")],
-      [html.text(language.pick(language, swedish:, english:))],
-    )
-  }
-  let cell = fn(children) { html.td([attribute.class("py-3")], children) }
+  let years = list.map(results, fn(result) { { result.0 }.date.year })
+  let previous_years = [None, ..list.map(years, Some)]
 
-  html.table([attribute.class("w-full max-w-3xl text-left")], [
-    html.thead([attribute.class("border-b border-base-300")], [
-      html.tr([attribute.class("[&>th]:pr-4")], [
-        heading("År", "Year"),
-        heading("Tävling", "Competition"),
-        heading("Resultat", "Result"),
-        heading("Poäng", "Points"),
+  list.zip(results, previous_years)
+  |> list.map(fn(pair) {
+    let #(#(item, competition), previous_year) = pair
+    let label = case previous_year == Some(item.date.year) {
+      True -> None
+      False -> Some(int.to_string(item.date.year))
+    }
+    timeline.Item(
+      label:,
+      marker: marker(competition),
+      content: result_view(site, language, item, competition),
+    )
+  })
+  |> timeline.view
+}
+
+/// A win gets the trophy in red, a gold rating the medal in brass.
+///
+fn marker(competition: Competition) -> timeline.Marker(a) {
+  case competition.place, competition.award {
+    Some(1), _ -> timeline.Highlight(icon.trophy("size-4"))
+    _, Some(Gold) -> timeline.Accent(icon.medal("size-4"))
+    _, Some(Silver) | _, Some(Bronze) | _, None -> timeline.Plain
+  }
+}
+
+fn result_view(
+  site: Site,
+  language: Language,
+  item: NewsItem,
+  competition: Competition,
+) -> List(Element(a)) {
+  let #(text, text_language) =
+    language.with_fallback(
+      language,
+      swedish: item.swedish,
+      english: item.english,
+    )
+  let facts =
+    list.append(
+      result_parts(competition, language),
+      option.values([
+        option.map(competition.points, fn(value) {
+          points(value, language)
+          <> language.pick(language, swedish: " poäng", english: " points")
+        }),
       ]),
+    )
+
+  [
+    html.p([attribute.class("label-type text-muted")], [
+      date.view(item.date, language),
     ]),
-    html.tbody(
-      [],
-      list.map(results, fn(result) {
-        let #(item, competition) = result
-        html.tr([attribute.class("border-b border-base-300 [&>td]:pr-4")], [
-          cell([html.text(int.to_string(item.date.year))]),
-          cell([
-            html.a(
-              [
-                attribute.href(route.href(
-                  site,
-                  route.NewsItem(item.slug),
-                  language,
-                )),
-                attribute.class("text-primary underline"),
-              ],
-              [
-                html.text(
-                  event_name(competition.event, language)
-                  <> ", "
-                  <> competition.city,
-                ),
-              ],
-            ),
-          ]),
-          cell([html.text(result_text(competition, language))]),
-          cell([
-            html.text(
-              option.map(competition.points, points(_, language))
-              |> option.unwrap("–"),
-            ),
-          ]),
+    html.h2([attribute.class("text-h3 font-bold")], [
+      html.a(
+        [
+          attribute.href(route.href(site, route.NewsItem(item.slug), language)),
+          attribute.class("hover:text-primary hover:underline"),
+        ],
+        [
+          html.text(
+            event_name(competition.event, language) <> ", " <> competition.city,
+          ),
+        ],
+      ),
+    ]),
+    case facts {
+      [] -> element.none()
+      _ ->
+        html.p([attribute.class("font-semibold")], [
+          html.text(string.join(facts, " · ")),
         ])
-      }),
-    ),
-  ])
+    },
+    // A Swedish summary on an English page would need its own "in Swedish"
+    // label on every item; the link to the item is enough there.
+    case text.summary, text_language == language {
+      Some(summary), True ->
+        html.p([attribute.class("max-w-(--container-prose)")], [
+          html.text(summary),
+        ])
+      Some(_), False | None, _ -> element.none()
+    },
+  ]
 }
 
 /// The result on a news item's own page, with a link to all results.
@@ -210,18 +249,30 @@ pub fn event_name(event: Event, language: Language) -> String {
   }
 }
 
-/// "Guld, 14:e plats", "1:a plats", or a dash when neither is known.
+/// "Guld, 14:e plats av 23", "1:a plats", or a dash when neither is known.
 ///
 pub fn result_text(competition: Competition, language: Language) -> String {
-  let parts =
-    option.values([
-      option.map(competition.award, award_name(_, language)),
-      option.map(competition.place, place(_, language)),
-    ])
-  case parts {
+  case result_parts(competition, language) {
     [] -> "–"
-    _ -> string.join(parts, ", ")
+    parts -> string.join(parts, ", ")
   }
+}
+
+/// The award and the placing, whichever are known.
+///
+fn result_parts(competition: Competition, language: Language) -> List(String) {
+  option.values([
+    option.map(competition.award, award_name(_, language)),
+    option.map(competition.place, fn(value) {
+      case competition.entrants {
+        Some(entrants) ->
+          place(value, language)
+          <> language.pick(language, swedish: " av ", english: " of ")
+          <> int.to_string(entrants)
+        None -> place(value, language)
+      }
+    }),
+  ])
 }
 
 fn award_name(award: Award, language: Language) -> String {

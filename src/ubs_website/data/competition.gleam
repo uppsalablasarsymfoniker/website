@@ -7,6 +7,7 @@
 //// event = "sm"
 //// city = "Linköping"
 //// place = 1
+//// entrants = 6
 //// points = 97
 //// ```
 
@@ -25,6 +26,8 @@ pub type Competition {
     city: String,
     /// The placing in the class, when the competition ranks.
     place: Option(Int),
+    /// How many orchestras competed in the class, for "7th of 9".
+    entrants: Option(Int),
     points: Option(Float),
     /// A rating band, such as the World Music Contest's gold.
     award: Option(Award),
@@ -81,6 +84,23 @@ pub fn from_entry(item: Entry) -> Result(Option(Competition), Error) {
           ))
         Some(_) | None -> Ok(place)
       })
+      use entrants <- result.try(entry.optional_int(table, "entrants"))
+      use entrants <- result.try(case entrants, place {
+        Some(entrants), Some(place) if entrants < place ->
+          Error(error.ContentInvalidField(
+            table.path,
+            "entrants",
+            "at least the placing",
+          ))
+        // Shown only as "7th of 9", so a count without a placing would be lost.
+        Some(_), None ->
+          Error(error.ContentInvalidField(
+            table.path,
+            "entrants",
+            "only given with a placing",
+          ))
+        Some(_), Some(_) | None, _ -> Ok(entrants)
+      })
       use points <- result.try(entry.optional_number(table, "points"))
       use award_key <- result.try(entry.optional_string(table, "award"))
       use award <- result.try(case award_key {
@@ -95,7 +115,7 @@ pub fn from_entry(item: Entry) -> Result(Option(Competition), Error) {
           ))
       })
 
-      Ok(Some(Competition(event:, city:, place:, points:, award:)))
+      Ok(Some(Competition(event:, city:, place:, entrants:, points:, award:)))
     }
   }
 }

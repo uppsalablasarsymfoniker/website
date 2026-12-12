@@ -60,6 +60,56 @@ pub fn globe(class: String) -> Element(a) {
   )
 }
 
+/// A trophy, for a win. From Lucide (ISC).
+///
+pub fn trophy(class: String) -> Element(a) {
+  outlined(class, [
+    path("M6 9H4.5a2.5 2.5 0 0 1 0-5H6"),
+    path("M18 9h1.5a2.5 2.5 0 0 0 0-5H18"),
+    path("M4 22h16"),
+    path("M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"),
+    path("M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"),
+    path("M18 2H6v7a6 6 0 0 0 12 0V2Z"),
+  ])
+}
+
+/// A medal on a ribbon, for an award such as gold. From Lucide (ISC).
+///
+pub fn medal(class: String) -> Element(a) {
+  outlined(class, [
+    path(
+      "M7.21 15 2.66 7.14a2 2 0 0 1 .13-2.2L4.4 2.8A2 2 0 0 1 6 2h12a2 2 0 0 1 1.6.8l1.6 2.14a2 2 0 0 1 .14 2.2L16.79 15",
+    ),
+    path("M11 12 5.12 2.2"),
+    path("m13 12 5.88-9.8"),
+    path("M8 7h8"),
+    svg.circle([
+      attribute.attribute("cx", "12"),
+      attribute.attribute("cy", "17"),
+      attribute.attribute("r", "5"),
+    ]),
+  ])
+}
+
+fn outlined(class: String, children: List(Element(a))) -> Element(a) {
+  svg.svg(
+    [
+      attribute.attribute("viewBox", "0 0 24 24"),
+      attribute.attribute("fill", "none"),
+      attribute.attribute("stroke", "currentColor"),
+      attribute.attribute("stroke-width", "2"),
+      attribute.attribute("stroke-linecap", "round"),
+      attribute.attribute("stroke-linejoin", "round"),
+      ..decorative(class)
+    ],
+    children,
+  )
+}
+
+fn path(d: String) -> Element(a) {
+  svg.path([attribute.attribute("d", d)])
+}
+
 fn filled(class: String, children: List(Element(a))) -> Element(a) {
   svg.svg(
     [

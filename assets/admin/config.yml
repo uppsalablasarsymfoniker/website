@@ -202,6 +202,13 @@ collections:
             value_type: int
             min: 1
             required: false
+          - name: entrants
+            label: Antal orkestrar
+            widget: number
+            value_type: int
+            min: 1
+            required: false
+            hint: Hur många orkestrar som tävlade i klassen, för "7:e plats av 9". Kräver placering.
           - name: points
             label: Poäng
             widget: number
