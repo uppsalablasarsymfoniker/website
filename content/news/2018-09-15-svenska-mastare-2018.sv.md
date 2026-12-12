@@ -24,3 +24,8 @@ Den 15 september 2018 var det återigen dags för blåsorkestertävlingar vid Sv
 Efter tävlingarna 2018 meddelades poängen bara till varje orkester.
 
 **Division 1 (SM-klass):** Uppsala Blåsarsymfoniker (97 poäng, guld), Linköping Symphonic Band (silver), Mjölby Stadsmusikkår (silver).
+
+## I medierna
+
+- [Sveriges Radio: Uppsala blåsarsymfoniker vann igen](https://www.sverigesradio.se/artikel/7044984)
+- [UNT: Uppsalablåsare blev svenska mästare](https://www.unt.se/kultur/kultur-och-noje/artikel/uppsalablasare-blev-svenska-mastare/l76vv9wr)

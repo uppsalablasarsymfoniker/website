@@ -8,6 +8,7 @@ event = "sm"
 city = "Linköping"
 place = 1
 points = 95
+award = "gold"
 +++
 
 Den 17 september 2017 avgjordes svenska mästerskapen i blåsmusik i Linköping. Uppsala Blåsarsymfoniker vann med klar marginal och blev för andra gången svenska mästare i blåsmusik, med 95 poäng av 100, tretton poäng före tvåan Sundsvalls Blåsorkester.
@@ -34,3 +35,4 @@ Juryn sammanfattade vid prisutdelningen: ”Mycket värdiga vinnare! Superdirige
 ## I medierna
 
 - [SVT Uppsala: SM-guld till Uppsala Blåsarsymfoniker](https://www.svt.se/nyheter/lokalt/uppsala/sm-guld-till-uppsala-blasarsymfoniker)
+- [UNT: Svenska mästare för andra gången](https://www.unt.se/kultur/musik/artikel/svenska-mastare-for-andra-gangen/lyw4do9j)
