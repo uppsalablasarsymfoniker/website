@@ -17,8 +17,10 @@ import ubs_website/view/competition as competition_view
 import ubs_website/view/concert as concert_view
 import ubs_website/view/document
 import ubs_website/view/member as member_view
+import ubs_website/view/musician as musician_view
 import ubs_website/view/news as news_view
 import ubs_website/view/page
+import ubs_website/view/quote as quote_view
 
 // MAIN ------------------------------------------------------------------------
 
@@ -108,11 +110,20 @@ fn pages(
         page.meta(text, route.Home),
         page.home_view(
           text,
-          page.home_sections(site, language, content.concerts, content.news),
+          page.home_sections(
+            site,
+            language,
+            content.concerts,
+            content.news,
+            content.musicians,
+            content.quotes,
+          ),
         ),
       )
     },
     general(route.About, pages.about, [
+      musician_view.about_section(site, language, content.musicians),
+      quote_view.all_view(site, language, content.quotes),
       member_view.view(language, content.members),
     ]),
     general(route.Join, pages.join, [page.email_button(settings, language)]),
@@ -135,6 +146,10 @@ fn pages(
       competition_view.list_meta(language),
       competition_view.list_view(site, language, content.news),
     ),
+    render(
+      musician_view.list_meta(language),
+      musician_view.list_view(site, language, content.musicians),
+    ),
     ..list.flatten([
       list.map(concert.past_years(content.concerts, site.today), fn(year) {
         render(
@@ -152,6 +167,12 @@ fn pages(
         render(
           news_view.detail_meta(language, item),
           news_view.detail_view(site, language, item),
+        )
+      }),
+      list.map(content.musicians, fn(musician) {
+        render(
+          musician_view.detail_meta(language, musician),
+          musician_view.detail_view(site, language, musician),
         )
       }),
     ])

@@ -72,10 +72,11 @@ migrate.
 
 | Old path | 301 to | Why |
 |---|---|---|
-| `/<firstname-lastname>/` × 50 (member profiles; regenerate the slug list from `/category/orkestermedlemmar/feed/?paged=1..5` at migration time, not from this public file) | `/om-oss/` | Dropped; the about page holds the consented member list. |
+| `/henrik-bjorke/`, `/oskar-kaver/`, `/mats-wessling/`, `/niklas-wahlstrom/` | `/musiker/<same slug>/` | Kept as "Möt våra musiker" presentations ([0019](../decisions/0019-member-presentations.md), #38). |
+| `/<firstname-lastname>/` × 46 other member profiles (regenerate the slug list from `/category/orkestermedlemmar/feed/?paged=1..5` at migration time, not from this public file) | `/om-oss/` | Dropped; the about page holds the consented member list. |
 | `/category/orkestermedlemmar/` and `/category/orkestermedlemmar/med-personlig-information/` | `/om-oss/` | Dropped archives. |
 | `/orkestermedlemmar/`, `/styrelse/` | `/om-oss/` | (Also in pages slice.) |
-| `/press/` | `/om-oss/` (or `/press/` kept if a press page is built) | Press kit moves to about. |
+| `/press/` | `/kontakt/#press` | The press section is on the contact page. |
 | `/bilder/`, `/project/narbilder/` | `/om-oss/` | Gallery dropped. |
 | `/filmklipp/` | `/om-oss/` | Video section of about. |
 | `/project_category/konserter/` | `/konserter/` | Theme leftover. |

@@ -289,6 +289,17 @@ pub fn optional_int(entry: Entry, field: String) -> Result(Option(Int), Error) {
   }
 }
 
+/// An optional true/false field; missing means false.
+///
+pub fn bool(entry: Entry, field: String) -> Result(Bool, Error) {
+  case tom.get(entry.fields, [field]) {
+    Error(tom.NotFound(_)) -> Ok(False)
+    Ok(tom.Bool(value)) -> Ok(value)
+    Ok(_) | Error(_) ->
+      Error(error.ContentInvalidField(entry.path, field, "true or false"))
+  }
+}
+
 /// An optional number, written with or without decimals (`97` or `88.5`).
 ///
 pub fn optional_number(

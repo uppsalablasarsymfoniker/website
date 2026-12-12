@@ -241,11 +241,52 @@ collections:
               - { value: bronze, label: Brons }
       - { name: body, label: Text, widget: markdown, i18n: true }
 
+  # Read by src/ubs_website/data/musician.gleam. Shown under "Möt våra
+  # musiker" (/musiker/); decision 0019: current members only.
+  - name: musicians
+    label: Möt våra musiker
+    label_singular: Musiker
+    description: >-
+      Presentationer som medlemmar har skrivit om sig själva. Bara nuvarande
+      medlemmar, och bara med deras ja. Ta bort presentationen när någon slutar.
+    folder: content/musicians
+    slug: "{{fields.name}}"
+    identifier_field: name
+    media_folder: /assets/images/musicians
+    public_folder: /images/musicians
+    extension: md
+    format: toml-frontmatter
+    create: true
+    i18n: true
+    fields:
+      - { name: name, label: Namn, widget: string, i18n: false }
+      - name: instrument
+        label: Instrument
+        widget: string
+        i18n: true
+        hint: Till exempel "Klarinett, solo, konsertmästare".
+      - name: image
+        label: Foto
+        widget: image
+        required: false
+        i18n: false
+        hint: Gärna stående, ungefär 2:3.
+      - name: body
+        label: Presentation
+        widget: markdown
+        i18n: true
+        hint: >-
+          Frågorna som mellanrubriker (Rubrik 2) och svaren som text under. De
+          vanliga frågorna är: Hur länge har du varit med i UBS? Berätta om din
+          musikaliska bakgrund! Vilket är ditt bästa minne med UBS? Vilken musik
+          tycker du är roligast att spela? Vad gör du annars?
+
   - name: data
     label: Inställningar
     description: >-
-      Medlemslistan och föreningens kontaktuppgifter. Lägg bara in medlemmar
-      som har sagt ja till att synas på webbplatsen.
+      Medlemslistan, citaten under "Sagt om oss" och föreningens
+      kontaktuppgifter. Lägg bara in medlemmar som har sagt ja till att synas
+      på webbplatsen.
     format: toml
     files:
       - name: members
@@ -283,6 +324,54 @@ collections:
                 widget: string
                 required: false
                 hint: Till exempel ordförande eller stämledare. Lämna tomt annars.
+      # Read by src/ubs_website/data/quote.gleam.
+      - name: quotes
+        label: Sagt om oss
+        file: content/quotes.toml
+        media_folder: /assets/images/quotes
+        public_folder: /images/quotes
+        fields:
+          - name: quotes
+            label: Citat
+            label_singular: Citat
+            widget: list
+            required: false
+            summary: "{{fields.name}} ({{fields.year}})"
+            hint: Visas i den här ordningen på Om oss. Dra för att ändra ordning.
+            fields:
+              - { name: name, label: Namn, widget: string }
+              - name: role
+                label: Roll
+                widget: string
+                hint: Till exempel "dirigent och kompositör".
+              - name: role_en
+                label: Roll på engelska
+                widget: string
+                required: false
+              - name: text
+                label: Citat
+                widget: text
+                hint: Utan citattecken runt, de läggs till automatiskt.
+              - name: language
+                label: Citatets språk
+                widget: select
+                default: sv
+                options:
+                  - { value: sv, label: Svenska }
+                  - { value: en, label: Engelska }
+                  - { value: da, label: Danska }
+                  - { value: no, label: Norska }
+                  - { value: de, label: Tyska }
+              - { name: year, label: År, widget: number, value_type: int }
+              - name: portrait
+                label: Porträtt
+                widget: image
+                required: false
+              - name: featured
+                label: Visa på startsidan
+                widget: boolean
+                required: false
+                default: false
       - name: settings
         label: Kontaktuppgifter
         file: content/settings.toml

@@ -98,7 +98,9 @@ pub fn full_title(meta: Meta) -> String {
     | route.ConcertYear(_)
     | route.News
     | route.NewsItem(_)
-    | route.Competitions -> meta.title <> " – " <> site_name
+    | route.Competitions
+    | route.Musicians
+    | route.Musician(_) -> meta.title <> " – " <> site_name
   }
 }
 
@@ -449,12 +451,14 @@ fn nav_link(
   )
 }
 
-/// Concert and news pages highlight their section in the navigation.
+/// Concert and news pages highlight their section in the navigation, and the
+/// musicians' pages, which aren't in it, highlight About.
 ///
 fn section(route: Route) -> Route {
   case route {
     route.Concert(_) | route.ConcertYear(_) -> route.Concerts
     route.NewsItem(_) -> route.News
+    route.Musicians | route.Musician(_) -> route.About
     route.Home
     | route.About
     | route.Join
@@ -482,6 +486,12 @@ fn nav_label(target: Route, language: Language) -> String {
       language.pick(language, swedish: "Kontakt", english: "Contact")
     route.Competitions ->
       language.pick(language, swedish: "Tävlingar", english: "Competitions")
+    route.Musicians | route.Musician(_) ->
+      language.pick(
+        language,
+        swedish: "Möt våra musiker",
+        english: "Meet our musicians",
+      )
   }
 }
 

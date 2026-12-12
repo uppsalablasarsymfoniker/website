@@ -21,6 +21,8 @@ pub fn paths_per_language_test() -> Nil {
   assert route.path(route.ConcertYear(2019), Swedish) == "/konserter/2019/"
   assert route.path(route.ConcertYear(2019), English) == "/en/concerts/2019/"
   assert route.path(route.Competitions, English) == "/en/competitions/"
+  assert route.path(route.Musicians, Swedish) == "/musiker/"
+  assert route.path(route.Musician("x"), English) == "/en/musicians/x/"
 }
 
 pub fn links_include_the_base_path_test() -> Nil {

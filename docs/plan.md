@@ -120,6 +120,7 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 | `/konserter/`, `/konserter/<slug>/` | `/en/concerts/`, `/en/concerts/<slug>/` |
 | `/nyheter/`, `/nyheter/<slug>/` | `/en/news/`, `/en/news/<slug>/` |
 | `/tavlingar/` | `/en/competitions/` |
+| `/musiker/`, `/musiker/<slug>/` | `/en/musicians/`, `/en/musicians/<slug>/` |
 | `/konserter/<year>/` | `/en/concerts/<year>/` |
 
 ## Repository layout
@@ -129,7 +130,9 @@ content/          Markdown + TOML front matter, edited by the CMS and agents
   pages/          <page>.sv.md + <page>.en.md
   concerts/       <slug>.sv.md [+ <slug>.en.md]
   news/           <slug>.sv.md [+ <slug>.en.md]
+  musicians/      <slug>.sv.md [+ <slug>.en.md]
   members.toml    member list
+  quotes.toml     "Sagt om oss"
   settings.toml   contact details, social links
 src/
   app.css               Tailwind input with the profile tokens
@@ -185,10 +188,11 @@ migration, once it is decided what to keep.
 | `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body | Fixed set: home, about, join, booking, contact. Both languages required. |
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a date-time and a venue, so one concert can play in several places), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
+| `musicians` | `content/musicians/<slug>.<locale>.md` | instrument, body (the questions as headings, answers below) · *Swedish only:* name, photo | "Möt våra musiker": current members' own presentations ([0019](decisions/0019-member-presentations.md)) |
+| `quotes` | `content/quotes.toml` | list of: name, role, role in English (optional), text, the text's language, year, portrait, featured | "Sagt om oss". Each quote stays in the language it was said in. Featured ones show on the home page. |
 | `members` | `content/members.toml` | list of: name, section, role (optional) | See *Members*. Sections are a fixed list in code with Swedish and English names. |
 | `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram, press folder | Footer and contact page. The press folder is a public Google Drive folder ("Pressmaterial" on the UBS shared drive, owned by info@) with full-size group photos and the logo kit. |
 | `competitions` | later | competition (SM/EM/VM), year, result, repertoire, report, images | Replaces the per-year `sm-2019`-style pages. |
-| `testimonials` | later | quote, author, author role, date | "Sagt om oss". |
 | `videos` | later | title, YouTube ID, composer, date | "Filmklipp". |
 | `galleries` | later | title, date, images | "Bilder". |
 | `press` | later | releases; press images with photographer credit | |
@@ -285,14 +289,15 @@ Footer: contact details and social links from `settings`.
 
 | Page | Content |
 |---|---|
-| Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the three latest news items; links to join and booking |
+| Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the three latest news items; the featured "Sagt om oss" quotes; one musician, a different one each day the site is built; links to join and booking |
 | Konserter | Upcoming, soonest first; the most recent past years, whole, until at least six concerts show; links to every year |
 | Konserter <år> | `/konserter/2019/` (`/en/concerts/2019/`): one year's past concerts, with links to the years either side |
 | Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body, then a gallery of further pictures (each links to the full size) |
 | Tävlingar | Every competition result as a vertical timeline, newest first: the year beside the line, a marker per competition (a trophy for a win, a brass medal for a gold rating), then the date, competition and city (linking to its news item), award, place of entrants, points, and the item's summary. In the menu, and linked from the news page |
-| Om oss | Body from `pages/about`; member list grouped by section in the order above |
+| Om oss | Body from `pages/about`; a card per musician; every "Sagt om oss" quote in a panel that scrolls by itself (`#sagt-om-oss`); member list grouped by section in the order above |
+| Möt våra musiker | `/musiker/`: a card per musician with photo, name and instrument; each links to `/musiker/<slug>/` with the whole presentation. Not in the menu; highlights Om oss |
 | Bli medlem | Body from `pages/join`; contact link |
 | Boka oss | Body from `pages/booking`; contact link |
 | Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
