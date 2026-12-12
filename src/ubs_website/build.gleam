@@ -121,6 +121,7 @@ fn pages(
     ]),
     general(route.Contact, pages.contact, [
       page.contact_details(settings, language),
+      page.press_section(site, settings, language),
     ]),
     render(
       concert_view.list_meta(language),

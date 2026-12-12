@@ -16,6 +16,9 @@ pub type Settings {
     postal_address: Option(String),
     facebook: Option(String),
     instagram: Option(String),
+    /// A shared folder with press photos and logos at full size. The contact
+    /// page shows a press section while it is set.
+    press_folder: Option(String),
   )
 }
 
@@ -28,6 +31,14 @@ pub fn load(path: String) -> Result(Settings, Error) {
   use postal_address <- result.try(entry.optional_string(data, "postal_address"))
   use facebook <- result.try(entry.optional_string(data, "facebook"))
   use instagram <- result.try(entry.optional_string(data, "instagram"))
+  use press_folder <- result.try(entry.optional_string(data, "press_folder"))
 
-  Ok(Settings(email:, phone:, postal_address:, facebook:, instagram:))
+  Ok(Settings(
+    email:,
+    phone:,
+    postal_address:,
+    facebook:,
+    instagram:,
+    press_folder:,
+  ))
 }

@@ -62,22 +62,104 @@ pub fn meta(text: Text, route: Route) -> Meta {
 ///
 pub fn email_button(settings: Settings, language: Language) -> Element(a) {
   html.p([attribute.class("mt-8")], [
-    html.a(
-      [
-        attribute.href("mailto:" <> settings.email),
-        attribute.class(
-          "inline-block rounded-sm bg-primary px-5 py-2 font-semibold text-primary-content hover:bg-primary-hover",
-        ),
-      ],
-      [
-        html.text(language.pick(
-          language,
-          swedish: "Mejla oss",
-          english: "Email us",
-        )),
-      ],
+    button_link(
+      "mailto:" <> settings.email,
+      language.pick(language, swedish: "Mejla oss", english: "Email us"),
     ),
   ])
+}
+
+/// A link styled as the site's primary button.
+///
+fn button_link(href: String, label: String) -> Element(a) {
+  html.a(
+    [
+      attribute.href(href),
+      attribute.class(
+        "inline-block rounded-sm bg-primary px-5 py-2 font-semibold text-primary-content hover:bg-primary-hover",
+      ),
+    ],
+    [html.text(label)],
+  )
+}
+
+/// Press photos and logos, on the contact page: a preview of the group
+/// photo and a link to the shared folder that holds everything at full size.
+/// Shown only while the settings name a press folder.
+///
+pub fn press_section(
+  site: Site,
+  settings: Settings,
+  language: Language,
+) -> Element(a) {
+  case settings.press_folder {
+    None -> element.none()
+    Some(folder) ->
+      html.section(
+        [
+          attribute.id("press"),
+          attribute.class("mt-16 flex max-w-(--container-prose) flex-col gap-6"),
+        ],
+        [
+          html.h2([attribute.class("text-h2 font-bold")], [
+            html.text(language.pick(
+              language,
+              swedish: "Press",
+              english: "Press",
+            )),
+          ]),
+          html.p([], [
+            html.text(language.pick(
+              language,
+              swedish: "Pressbilder och logotyper i full upplösning finns i vår pressmapp. För intervjuer och frågor, mejla ",
+              english: "Press photos and logos at full resolution are in our press folder. For interviews and questions, email ",
+            )),
+            html.a(
+              [
+                attribute.href("mailto:" <> settings.email),
+                attribute.class("text-primary underline"),
+              ],
+              [html.text(settings.email)],
+            ),
+            html.text("."),
+          ]),
+          html.figure([attribute.class("flex flex-col gap-2")], [
+            html.img([
+              attribute.src(route.asset(
+                site,
+                "/images/press/ubs-grupp-2018.webp",
+              )),
+              attribute.alt(language.pick(
+                language,
+                swedish: "Uppsala Blåsarsymfoniker uppställda längs Fyrisån, med Uppsala domkyrka i bakgrunden.",
+                english: "Uppsala Blåsarsymfoniker lined up along the Fyris river, with Uppsala Cathedral behind.",
+              )),
+              attribute.width(1200),
+              attribute.height(857),
+              attribute.attribute("loading", "lazy"),
+              attribute.class("h-auto w-full rounded-md"),
+            ]),
+            html.figcaption([attribute.class("text-small text-muted")], [
+              html.text(language.pick(
+                language,
+                swedish: "Gruppbild 2018.",
+                english: "Group photo, 2018.",
+              )),
+            ]),
+          ]),
+          html.p([], [
+            button_link(
+              folder,
+              language.pick(
+                language,
+                swedish: "Öppna pressmappen",
+                english: "Open the press folder",
+              ),
+            ),
+          ]),
+        ],
+      )
+  }
 }
 
 /// Contact details from the site settings.

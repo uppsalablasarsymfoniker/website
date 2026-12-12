@@ -186,7 +186,7 @@ migration, once it is decided what to keep.
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a date-time and a venue, so one concert can play in several places), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, competition (event, city, place, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `members` | `content/members.toml` | list of: name, section, role (optional) | See *Members*. Sections are a fixed list in code with Swedish and English names. |
-| `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram | Footer and contact page. |
+| `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram, press folder | Footer and contact page. The press folder is a public Google Drive folder ("Pressmaterial" on the UBS shared drive, owned by info@) with full-size group photos and the logo kit. |
 | `competitions` | later | competition (SM/EM/VM), year, result, repertoire, report, images | Replaces the per-year `sm-2019`-style pages. |
 | `testimonials` | later | quote, author, author role, date | "Sagt om oss". |
 | `videos` | later | title, YouTube ID, composer, date | "Filmklipp". |
@@ -295,7 +295,7 @@ Footer: contact details and social links from `settings`.
 | Om oss | Body from `pages/about`; member list grouped by section in the order above |
 | Bli medlem | Body from `pages/join`; contact link |
 | Boka oss | Body from `pages/booking`; contact link |
-| Kontakt | Body from `pages/contact`; contact details and social links from `settings` |
+| Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
 | 404 | Both languages on one page, with links home |
 
 There are no recent photos of the orchestra, so the design must not depend on

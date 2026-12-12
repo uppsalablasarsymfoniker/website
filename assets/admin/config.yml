@@ -272,3 +272,11 @@ collections:
             required: false
           - { name: facebook, label: Facebook, widget: string, type: url, required: false }
           - { name: instagram, label: Instagram, widget: string, type: url, required: false }
+          - name: press_folder
+            label: Pressmapp
+            widget: string
+            type: url
+            required: false
+            hint: >-
+              Länk till mappen med pressbilder och logotyper (Google Drive,
+              "Pressmaterial"). Visas under Press på kontaktsidan.

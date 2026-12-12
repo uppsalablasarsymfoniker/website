@@ -31,7 +31,7 @@ uncertain ones.
 | `/tavlingar/` pages | 4 pages | drop; the results page replaces them at the same address | `/tavlingar/` |
 | General news | 16 posts | keep 1 (Distansprojekt 2020), drop the rest (one-liners, ticket notices) | `content/news/` |
 | "Sagt om oss" quotes | 13 | keep all, with portraits: a few on the home page, all in a scrolling list on the about page | home and `/om-oss/` |
-| Press page | 5 PDFs, 8 photos | rework: the 2018 group photos and a logo kit in several formats; drop the conductor photos and the PDFs; info@ is the press contact | press section |
+| Press page | 5 PDFs, 8 photos | rework: the 2018 group photos and a logo kit in several formats; drop the conductor photos and the PDFs; info@ is the press contact | Press section on `/kontakt/`; full-size files in the "Pressmaterial" Drive folder; `/press/` redirects to `/kontakt/#press` |
 | Sponsors | 4 | keep the same sponsors, with higher-resolution logos | footer strip or `/om-oss/` |
 | Member list (2022) | 1 page | drop: stale, no consent | the consent-based member list ([0019](../decisions/0019-member-presentations.md)) |
 | Board list | 1 page | rework: current board, names and roles | `/om-oss/` ([0018](../decisions/0018-names-in-archive-and-board.md)) |
