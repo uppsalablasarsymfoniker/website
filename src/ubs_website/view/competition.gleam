@@ -171,7 +171,7 @@ fn result_view(
     // label on every item; the link to the item is enough there.
     case text.summary, text_language == language {
       Some(summary), True ->
-        html.p([attribute.class("max-w-(--container-prose)")], [
+        html.p([], [
           html.text(summary),
         ])
       Some(_), False | None, _ -> element.none()

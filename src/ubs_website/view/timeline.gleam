@@ -43,7 +43,7 @@ pub type Marker(a) {
 pub fn view(items: List(Item(a))) -> Element(a) {
   let count = list.length(items)
   html.ol(
-    [attribute.class("max-w-3xl")],
+    [attribute.class("max-w-(--container-prose)")],
     list.index_map(items, fn(item, index) {
       item_view(item, first: index == 0, last: index == count - 1)
     }),
