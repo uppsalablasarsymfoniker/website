@@ -1,5 +1,5 @@
 +++
-title = "Gemensam konsert med Banda La Valenciana Test"
+title = "Gemensam konsert med Banda La Valenciana"
 summary = "Vi tar emot den spanska orkestern Banda La Valenciana från Barcelona. Gratis och öppet för alla."
 image = "/images/concerts/2026-08-29-banda-la-valenciana.webp"
 
