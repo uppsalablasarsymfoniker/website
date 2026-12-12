@@ -13,7 +13,7 @@ Over the years we have worked with distinguished musicians and composers, among 
 
 ## Competitions
 
-Competing is part of how the orchestra develops, in Sweden and abroad. We have won the Swedish Wind Band Championships several times, most recently in autumn 2025, took gold at the World Music Contest in Kerkrade in 2017, and gold at the European Championship for Wind Orchestras in 2023 and 2024. In November 2026 we represented Sweden at the European Championship in Stuttgart.
+Competing is part of how the orchestra develops, in Sweden and abroad. We have won the Swedish Wind Band Championships several times, most recently in autumn 2025, and took gold at the World Music Contest in Kerkrade in 2017. We have also represented Sweden at the European Championship for Wind Orchestras four times: in Brussels 2018, Amiens 2023, Oslo 2024 and Stuttgart 2026, with sixth place in Oslo as our best result.
 
 ## Conductor
 

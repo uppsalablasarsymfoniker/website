@@ -13,7 +13,7 @@ Genom åren har vi samarbetat med framstående musiker och tonsättare, bland an
 
 ## Tävlingar
 
-Som ett led i orkesterns utveckling tävlar vi både i Sverige och utomlands. Vi har vunnit svenska mästerskapen i blåsmusik flera gånger, senast hösten 2025, tog guld vid World Music Contest i Kerkrade 2017 och guld vid European Championship for Wind Orchestras 2023 och 2024. I november 2026 representerade vi Sverige vid EM i Stuttgart.
+Som ett led i orkesterns utveckling tävlar vi både i Sverige och utomlands. Vi har vunnit svenska mästerskapen i blåsmusik flera gånger, senast hösten 2025, och tog guld vid World Music Contest i Kerkrade 2017. Vi har också representerat Sverige vid europamästerskapen för blåsorkestrar fyra gånger: i Bryssel 2018, Amiens 2023, Oslo 2024 och Stuttgart 2026, med sjätte plats i Oslo som bästa placering.
 
 ## Dirigent
 
