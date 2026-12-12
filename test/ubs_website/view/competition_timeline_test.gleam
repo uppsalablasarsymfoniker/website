@@ -15,6 +15,7 @@ fn item(slug: String, date: calendar.Date) -> news.NewsItem {
     slug:,
     date:,
     image: None,
+    gallery: [],
     competition: Some(Competition(
       event: SwedishChampionship,
       city: "Linköping",

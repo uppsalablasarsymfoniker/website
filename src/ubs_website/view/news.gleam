@@ -5,7 +5,7 @@ import gleam/option.{None, Some}
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
-import ubs_website/data/language.{type Language}
+import ubs_website/data/language.{type Language, Swedish}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/route
 import ubs_website/site.{type Site}
@@ -108,6 +108,7 @@ pub fn detail_view(
         [document.lang_if_different(language, text_language)],
         text.body,
       ),
+      gallery_view(site, language, item.gallery),
     ]),
   ]
 }
@@ -202,4 +203,38 @@ pub fn items_view(
       ])
     }),
   )
+}
+
+/// Pictures in a row that wraps, each at the same height so diplomas and
+/// wide stage photos sit together. Each links to the full picture.
+///
+fn gallery_view(
+  site: Site,
+  language: Language,
+  pictures: List(news.Picture),
+) -> Element(a) {
+  case pictures {
+    [] -> element.none()
+    _ ->
+      html.ul(
+        [
+          attribute.class("mt-8 flex max-w-(--container-prose) flex-wrap gap-4"),
+          // The descriptions come from the Swedish file only.
+          document.lang_if_different(language, Swedish),
+        ],
+        list.map(pictures, fn(picture) {
+          let src = route.asset(site, picture.path)
+          html.li([], [
+            html.a([attribute.href(src), attribute.class("block")], [
+              html.img([
+                attribute.src(src),
+                attribute.alt(picture.description),
+                attribute.attribute("loading", "lazy"),
+                attribute.class("block h-48 w-auto max-w-full rounded-md"),
+              ]),
+            ]),
+          ])
+        }),
+      )
+  }
 }

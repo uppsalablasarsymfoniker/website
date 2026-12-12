@@ -184,7 +184,7 @@ migration, once it is decided what to keep.
 |---|---|---|---|
 | `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body | Fixed set: home, about, join, booking, contact. Both languages required. |
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a date-time and a venue, so one concert can play in several places), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
-| `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
+| `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `members` | `content/members.toml` | list of: name, section, role (optional) | See *Members*. Sections are a fixed list in code with Swedish and English names. |
 | `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram, press folder | Footer and contact page. The press folder is a public Google Drive folder ("Pressmaterial" on the UBS shared drive, owned by info@) with full-size group photos and the logo kit. |
 | `competitions` | later | competition (SM/EM/VM), year, result, repertoire, report, images | Replaces the per-year `sm-2019`-style pages. |
@@ -290,7 +290,7 @@ Footer: contact details and social links from `settings`.
 | Konserter <år> | `/konserter/2019/` (`/en/concerts/2019/`): one year's past concerts, with links to the years either side |
 | Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
-| News item | Title, date, the competition result if any, image, body |
+| News item | Title, date, the competition result if any, image, body, then a gallery of further pictures (each links to the full size) |
 | Tävlingar | Every competition result as a vertical timeline, newest first: the year beside the line, a marker per competition (a trophy for a win, a brass medal for a gold rating), then the date, competition and city (linking to its news item), award, place of entrants, points, and the item's summary. In the menu, and linked from the news page |
 | Om oss | Body from `pages/about`; member list grouped by section in the order above |
 | Bli medlem | Body from `pages/join`; contact link |

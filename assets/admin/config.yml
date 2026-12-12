@@ -176,6 +176,21 @@ collections:
         required: false
         i18n: false
         hint: Bilden görs om till WebP och krymps automatiskt.
+      - name: gallery
+        label: Fler bilder
+        label_singular: Bild
+        widget: list
+        required: false
+        i18n: false
+        collapsed: true
+        hint: Visas efter texten, till exempel diplom eller fler bilder från dagen.
+        summary: "{{alt}}"
+        fields:
+          - { name: image, label: Bild, widget: image }
+          - name: alt
+            label: Bildbeskrivning
+            widget: string
+            hint: Vad bilden visar, för den som inte ser den. Till exempel "Diplom från SM 2019, 96 poäng".
       # Read by src/ubs_website/data/competition.gleam. A news item with a
       # result is also listed on the competition results page.
       - name: competition

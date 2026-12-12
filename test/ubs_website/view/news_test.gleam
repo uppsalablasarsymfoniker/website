@@ -13,6 +13,7 @@ fn untranslated_item() -> news.NewsItem {
     slug: "nyhet",
     date: calendar.Date(2026, calendar.November, 1),
     image: None,
+    gallery: [],
     competition: None,
     swedish: entry.Text(title: "Rubrik", summary: None, body: "<p>Text</p>"),
     english: None,
@@ -46,4 +47,26 @@ pub fn fallback_is_labelled_in_english_test() -> Nil {
   assert string.contains(html, "In Swedish")
   let assert Ok(#(before_title, _)) = string.split_once(html, "Rubrik")
   assert string.contains(before_title, "← All news")
+}
+
+pub fn gallery_pictures_carry_their_description_test() -> Nil {
+  let site =
+    site.new(
+      url: "https://example.org/ubs",
+      analytics_token: None,
+      today: calendar.Date(2026, calendar.November, 26),
+    )
+  let item =
+    NewsItem(..untranslated_item(), gallery: [
+      news.Picture(path: "/images/news/diplom.webp", description: "Diplom"),
+    ])
+  let html =
+    news_view.detail_view(site, English, item)
+    |> element.fragment
+    |> element.to_string
+
+  assert string.contains(html, "href=\"/ubs/images/news/diplom.webp\"")
+  assert string.contains(html, "alt=\"Diplom\"")
+  // The descriptions are Swedish on an English page.
+  assert string.contains(html, "gap-4\" lang=\"sv\"")
 }
