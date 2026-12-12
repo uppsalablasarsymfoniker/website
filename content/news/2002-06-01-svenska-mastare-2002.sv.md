@@ -8,6 +8,7 @@ event = "sm"
 city = "Jönköping"
 place = 1
 points = 90
+award = "gold"
 +++
 
 Uppsala Blåsarsinfonietta tävlade i SM för blåsorkestrar vid Svensk Blåsmusikfestival i Jönköping lördagen den 1 juni 2002. Orkestern gick ut först i startfältet, och domare var Torgny Hanson och Ray Farr.
