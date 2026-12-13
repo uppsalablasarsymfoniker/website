@@ -1,5 +1,5 @@
 //// A presentation a current member wrote about themselves, shown under "Möt
-//// våra musiker" (docs/decisions/0019-member-presentations.md). One file per
+//// våra musiker" (docs/decisions/0020-no-member-list.md). One file per
 //// musician in `content/musicians/`: the Swedish file holds the name and
 //// photo; an English translation only adds text.
 ////

@@ -23,9 +23,9 @@ Cloudflare (`.github/workflows/deploy.yml`, `wrangler.jsonc`).
 
 ## Edit content
 
-Content lives in `content/`: pages, concerts and news as `<slug>.sv.md` /
-`<slug>.en.md` files, plus `members.toml` and `settings.toml`. Edit the files
-directly, or use Sveltia CMS at `/admin` (configured in
+Content lives in `content/`: pages, concerts, news and musicians as
+`<slug>.sv.md` / `<slug>.en.md` files, plus `quotes.toml` and `settings.toml`.
+Edit the files directly, or use Sveltia CMS at `/admin` (configured in
 `assets/admin/config.yml`), which commits to `main`.
 
 ## Docs

@@ -20,7 +20,6 @@ pub type Error {
   ContentInvalidField(path: String, field: String, expected: String)
   ContentMissingTranslation(path: String)
   ContentMissingSwedish(path: String)
-  ContentUnknownSection(path: String, section: String)
   ContentConcertNameWithoutDate(path: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
@@ -59,8 +58,6 @@ pub fn to_string(error: Error) -> String {
     ContentMissingSwedish(path:) ->
       path
       <> " has no Swedish version. Swedish is required; English is optional."
-    ContentUnknownSection(path:, section:) ->
-      path <> ": unknown section `" <> section <> "`."
     ContentConcertNameWithoutDate(path:) ->
       path
       <> " must be named after its first date, like 2027-01-30-januarikalaset.sv.md."

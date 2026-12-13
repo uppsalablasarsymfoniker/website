@@ -242,7 +242,7 @@ collections:
       - { name: body, label: Text, widget: markdown, i18n: true }
 
   # Read by src/ubs_website/data/musician.gleam. Shown under "Möt våra
-  # musiker" (/musiker/); decision 0019: current members only.
+  # musiker" (/musiker/); decision 0020: current members only, no member list.
   - name: musicians
     label: Möt våra musiker
     label_singular: Musiker
@@ -284,46 +284,9 @@ collections:
   - name: data
     label: Inställningar
     description: >-
-      Medlemslistan, citaten under "Sagt om oss" och föreningens
-      kontaktuppgifter. Lägg bara in medlemmar som har sagt ja till att synas
-      på webbplatsen.
+      Citaten under "Sagt om oss" och föreningens kontaktuppgifter.
     format: toml
     files:
-      - name: members
-        label: Medlemmar
-        file: content/members.toml
-        fields:
-          - name: members
-            label: Medlemmar
-            label_singular: Medlem
-            widget: list
-            required: false
-            summary: "{{fields.name}} ({{fields.section}})"
-            fields:
-              - { name: name, label: Namn, widget: string }
-              # Keys match section_to_key in src/ubs_website/data/member.gleam.
-              - name: section
-                label: Stämma
-                widget: select
-                options:
-                  - { value: conductor, label: Dirigent }
-                  - { value: flute, label: Flöjt }
-                  - { value: oboe, label: Oboe }
-                  - { value: bassoon, label: Fagott }
-                  - { value: clarinet, label: Klarinett }
-                  - { value: saxophone, label: Saxofon }
-                  - { value: horn, label: Valthorn }
-                  - { value: trumpet, label: Trumpet }
-                  - { value: trombone, label: Trombon }
-                  - { value: euphonium, label: Eufonium }
-                  - { value: tuba, label: Tuba }
-                  - { value: double_bass, label: Kontrabas }
-                  - { value: percussion, label: Slagverk }
-              - name: role
-                label: Roll
-                widget: string
-                required: false
-                hint: Till exempel ordförande eller stämledare. Lämna tomt annars.
       # Read by src/ubs_website/data/quote.gleam.
       - name: quotes
         label: Sagt om oss

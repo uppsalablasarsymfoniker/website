@@ -16,7 +16,6 @@ import ubs_website/tailwind
 import ubs_website/view/competition as competition_view
 import ubs_website/view/concert as concert_view
 import ubs_website/view/document
-import ubs_website/view/member as member_view
 import ubs_website/view/musician as musician_view
 import ubs_website/view/news as news_view
 import ubs_website/view/page
@@ -124,7 +123,6 @@ fn pages(
     general(route.About, pages.about, [
       musician_view.about_section(site, language, content.musicians),
       quote_view.all_view(site, language, content.quotes),
-      member_view.view(language, content.members),
     ]),
     general(route.Join, pages.join, [page.email_button(settings, language)]),
     general(route.Booking, pages.booking, [

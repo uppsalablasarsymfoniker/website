@@ -60,7 +60,7 @@ pub fn parse(path: String, source: String) -> Result(Entry, Error) {
   Ok(Entry(path:, fields:, body: string.trim(body)))
 }
 
-/// Read a plain TOML data file, such as the member list. The entry has no body.
+/// Read a plain TOML data file, such as the quotes. The entry has no body.
 ///
 pub fn read_data(path: String) -> Result(Entry, Error) {
   use source <- result.try(
@@ -208,7 +208,7 @@ pub fn date(entry: Entry, field: String) -> Result(Date, Error) {
   }
 }
 
-/// A list of tables, such as `[[members]]`, each read as its own entry. The
+/// A list of tables, such as `[[quotes]]`, each read as its own entry. The
 /// entries' paths name their position, so errors point at the right item.
 ///
 pub fn tables(entry: Entry, field: String) -> Result(List(Entry), Error) {

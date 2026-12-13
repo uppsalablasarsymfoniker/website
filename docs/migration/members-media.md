@@ -72,8 +72,8 @@ migrate.
 
 | Old path | 301 to | Why |
 |---|---|---|
-| `/henrik-bjorke/`, `/oskar-kaver/`, `/mats-wessling/`, `/niklas-wahlstrom/` | `/musiker/<same slug>/` | Kept as "Möt våra musiker" presentations ([0019](../decisions/0019-member-presentations.md), #38). |
-| `/<firstname-lastname>/` × 46 other member profiles (regenerate the slug list from `/category/orkestermedlemmar/feed/?paged=1..5` at migration time, not from this public file) | `/om-oss/` | Dropped; the about page holds the consented member list. |
+| `/henrik-bjorke/`, `/oskar-kaver/`, `/mats-wessling/`, `/niklas-wahlstrom/` | `/musiker/<same slug>/` | Kept as "Möt våra musiker" presentations ([0020](../decisions/0020-no-member-list.md), #38). |
+| `/<firstname-lastname>/` × 46 other member profiles (regenerate the slug list from `/category/orkestermedlemmar/feed/?paged=1..5` at migration time, not from this public file) | `/musiker/` | Dropped; there is no member list ([0020](../decisions/0020-no-member-list.md)). |
 | `/category/orkestermedlemmar/` and `/category/orkestermedlemmar/med-personlig-information/` | `/om-oss/` | Dropped archives. |
 | `/orkestermedlemmar/`, `/styrelse/` | `/om-oss/` | (Also in pages slice.) |
 | `/press/` | `/kontakt/#press` | The press section is on the contact page. |
