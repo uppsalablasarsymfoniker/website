@@ -104,14 +104,15 @@ fn pages(
 
   [
     {
-      let text = language.get(pages.home, language)
+      let home = language.get(pages.home, language)
       render(
-        page.meta(text, route.Home),
+        page.meta(home.text, route.Home),
         page.home_view(
-          text,
+          home.text,
           page.home_sections(
             site,
             language,
+            home,
             content.concerts,
             content.news,
             content.musicians,
@@ -128,26 +129,41 @@ fn pages(
     general(route.Booking, pages.booking, [
       page.email_button(settings, language),
     ]),
-    general(route.Contact, pages.contact, [
-      page.contact_details(settings, language),
-      page.press_section(site, settings, language),
-    ]),
-    render(
-      concert_view.list_meta(language),
-      concert_view.list_view(site, language, content.concerts),
-    ),
+    {
+      let contact = language.get(pages.contact, language)
+      render(
+        page.meta(contact.text, route.Contact),
+        page.view(contact.text, [
+          page.contact_details(settings, language),
+          page.press_section(site, settings, language, contact.press),
+        ]),
+      )
+    },
+    {
+      let text = language.get(pages.concerts, language)
+      render(
+        page.meta(text, route.Concerts),
+        concert_view.list_view(site, language, text, content.concerts),
+      )
+    },
     render(
       news_view.list_meta(language),
       news_view.list_view(site, language, content.news),
     ),
-    render(
-      competition_view.list_meta(language),
-      competition_view.list_view(site, language, content.news),
-    ),
-    render(
-      musician_view.list_meta(language),
-      musician_view.list_view(site, language, content.musicians),
-    ),
+    {
+      let text = language.get(pages.competitions, language)
+      render(
+        page.meta(text, route.Competitions),
+        competition_view.list_view(site, language, text, content.news),
+      )
+    },
+    {
+      let text = language.get(pages.musicians, language)
+      render(
+        page.meta(text, route.Musicians),
+        musician_view.list_view(site, language, text, content.musicians),
+      )
+    },
     ..list.flatten([
       list.map(concert.past_years(content.concerts, site.today), fn(year) {
         render(

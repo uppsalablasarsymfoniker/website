@@ -12,12 +12,13 @@ import ubs_website/data/competition.{
   type Award, type Competition, type Event, Bronze, EuropeanChampionship, Gold,
   Silver, SwedishChampionship, WorldMusicContest,
 }
+import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language, English, Swedish}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/date
-import ubs_website/view/document.{type Meta, Meta}
+import ubs_website/view/document
 import ubs_website/view/icon
 import ubs_website/view/timeline
 
@@ -29,6 +30,7 @@ import ubs_website/view/timeline
 pub fn list_view(
   site: Site,
   language: Language,
+  text: Text,
   items: List(NewsItem),
 ) -> List(Element(a)) {
   let results =
@@ -40,16 +42,7 @@ pub fn list_view(
     })
 
   [
-    html.h1([attribute.class("mb-4 text-h1 font-bold")], [
-      html.text(title(language)),
-    ]),
-    html.p([attribute.class("mb-8 max-w-(--container-prose)")], [
-      html.text(language.pick(
-        language,
-        swedish: "Orkesterns resultat i SM, EM och VM i blåsmusik. Varje tävling har en nyhet med programmet och berättelsen från dagen.",
-        english: "The orchestra's results at the Swedish, European and world championships for wind orchestras. Each competition links to a news item with the programme and the story of the day.",
-      )),
-    ]),
+    document.page_intro(text),
     case results {
       [] ->
         html.p([], [
@@ -62,23 +55,6 @@ pub fn list_view(
       _ -> timeline_view(site, language, results)
     },
   ]
-}
-
-pub fn list_meta(language: Language) -> Meta {
-  Meta(
-    title: title(language),
-    description: language.pick(
-      language,
-      swedish: "Uppsala Blåsarsymfonikers resultat i SM, EM och VM i blåsmusik.",
-      english: "Uppsala Blåsarsymfoniker's results at the Swedish, European and world championships for wind orchestras.",
-    ),
-    route: route.Competitions,
-    image: None,
-  )
-}
-
-fn title(language: Language) -> String {
-  language.pick(language, swedish: "Tävlingar", english: "Competitions")
 }
 
 // COMPONENTS ------------------------------------------------------------------

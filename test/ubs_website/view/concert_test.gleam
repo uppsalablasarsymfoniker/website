@@ -112,7 +112,12 @@ pub fn list_shows_whole_recent_years_and_links_every_year_test() -> Nil {
     in_year("a19", 2019),
   ]
   let html =
-    concert_view.list_view(site, Swedish, concerts)
+    concert_view.list_view(
+      site,
+      Swedish,
+      entry.Text(title: "Konserter", summary: None, body: ""),
+      concerts,
+    )
     |> element.fragment
     |> element.to_string
 

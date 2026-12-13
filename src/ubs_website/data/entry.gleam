@@ -338,8 +338,14 @@ pub fn optional_text(entry: Option(Entry)) -> Result(Option(Text), Error) {
 /// The body rendered from Markdown to HTML.
 ///
 pub fn body_to_html(entry: Entry) -> String {
+  markdown_to_html(entry.body)
+}
+
+/// Markdown from a field rendered to HTML, the same way as a body.
+///
+pub fn markdown_to_html(markdown: String) -> String {
   mork.configure()
   |> mork.tables(True)
-  |> mork.parse_with_options(entry.body)
+  |> mork.parse_with_options(markdown)
   |> mork.to_html
 }

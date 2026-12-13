@@ -12,6 +12,7 @@ import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/data/musician.{type Musician}
 import ubs_website/data/news.{type NewsItem}
+import ubs_website/data/page.{type Home, type Invitation, type Press}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/data/settings.{type Settings}
 import ubs_website/route.{type Route}
@@ -87,14 +88,15 @@ fn button_link(href: String, label: String) -> Element(a) {
   )
 }
 
-/// Press photos and logos, on the contact page: a preview of the group
-/// photo and a link to the shared folder that holds everything at full size.
-/// Shown only while the settings name a press folder.
+/// The press section on the contact page, shown while the settings name a
+/// press folder: the editors' text, the group photo, and a button to the
+/// folder.
 ///
 pub fn press_section(
   site: Site,
   settings: Settings,
   language: Language,
+  press: Press,
 ) -> Element(a) {
   case settings.press_folder {
     None -> element.none()
@@ -112,12 +114,9 @@ pub fn press_section(
               english: "Press",
             )),
           ]),
+          document.prose([], press.text),
           html.p([], [
-            html.text(language.pick(
-              language,
-              swedish: "Pressbilder och logotyper i full upplösning finns i vår pressmapp. För intervjuer och frågor, mejla ",
-              english: "Press photos and logos at full resolution are in our press folder. For interviews and questions, email ",
-            )),
+            html.text(press.email_lead <> " "),
             html.a(
               [
                 attribute.href("mailto:" <> settings.email),
@@ -129,38 +128,16 @@ pub fn press_section(
           ]),
           html.figure([attribute.class("flex flex-col gap-2")], [
             html.img([
-              attribute.src(route.asset(
-                site,
-                "/images/press/ubs-grupp-2018.webp",
-              )),
-              attribute.alt(language.pick(
-                language,
-                swedish: "Uppsala Blåsarsymfoniker uppställda längs Fyrisån, med Uppsala domkyrka i bakgrunden.",
-                english: "Uppsala Blåsarsymfoniker lined up along the Fyris river, with Uppsala Cathedral behind.",
-              )),
-              attribute.width(1200),
-              attribute.height(857),
+              attribute.src(route.asset(site, press.image)),
+              attribute.alt(press.image_alt),
               attribute.attribute("loading", "lazy"),
               attribute.class("h-auto w-full rounded-md"),
             ]),
             html.figcaption([attribute.class("text-small text-muted")], [
-              html.text(language.pick(
-                language,
-                swedish: "Gruppbild 2018.",
-                english: "Group photo, 2018.",
-              )),
+              html.text(press.caption),
             ]),
           ]),
-          html.p([], [
-            button_link(
-              folder,
-              language.pick(
-                language,
-                swedish: "Öppna pressmappen",
-                english: "Open the press folder",
-              ),
-            ),
-          ]),
+          html.p([], [button_link(folder, press.button)]),
         ],
       )
   }
@@ -270,6 +247,7 @@ pub fn account_name(url: String, prefix: String) -> String {
 pub fn home_sections(
   site: Site,
   language: Language,
+  home: Home,
   concerts: List(Concert),
   news: List(NewsItem),
   musicians: List(Musician),
@@ -358,38 +336,8 @@ pub fn home_sections(
       Error(Nil) -> element.none()
     },
     html.section([attribute.class("mt-16 grid gap-6 md:grid-cols-2")], [
-      invitation(
-        route.href(site, route.Join, language),
-        language.pick(
-          language,
-          swedish: "Spela med oss",
-          english: "Play with us",
-        ),
-        language.pick(
-          language,
-          swedish: "Vi repeterar varje måndag i Uppsala. Berätta om dig själv och vad du spelar.",
-          english: "We rehearse every Monday in Uppsala. Tell us about yourself and what you play.",
-        ),
-        language.pick(
-          language,
-          swedish: "Så blir du medlem",
-          english: "How to join",
-        ),
-      ),
-      invitation(
-        route.href(site, route.Booking, language),
-        language.pick(language, swedish: "Boka oss", english: "Book us"),
-        language.pick(
-          language,
-          swedish: "Omkring 50 musiker till konserter, festivaler och evenemang.",
-          english: "Around 50 musicians for concerts, festivals, and events.",
-        ),
-        language.pick(
-          language,
-          swedish: "Boka orkestern",
-          english: "Book the orchestra",
-        ),
-      ),
+      invitation(route.href(site, route.Join, language), home.join),
+      invitation(route.href(site, route.Booking, language), home.booking),
     ]),
   ]
 }
@@ -406,12 +354,7 @@ fn more_link(href: String, label: String) -> Element(a) {
   ])
 }
 
-fn invitation(
-  href: String,
-  title: String,
-  description: String,
-  action: String,
-) -> Element(a) {
+fn invitation(href: String, invitation: Invitation) -> Element(a) {
   html.a(
     [
       attribute.href(href),
@@ -424,15 +367,15 @@ fn invitation(
         [
           attribute.class("font-display text-h3 font-bold"),
         ],
-        [html.text(title)],
+        [html.text(invitation.title)],
       ),
       html.span([attribute.class("text-muted-inverse")], [
-        html.text(description),
+        html.text(invitation.text),
       ]),
       html.span(
         [attribute.class("font-semibold text-accent group-hover:underline")],
         [
-          html.text(action <> " "),
+          html.text(invitation.action <> " "),
           html.span([attribute.aria_hidden(True)], [html.text("→")]),
         ],
       ),

@@ -37,11 +37,16 @@ pub fn year_is_shown_once_per_year_test() -> Nil {
       today: calendar.Date(2026, calendar.December, 12),
     )
   let html =
-    competition_view.list_view(site, Swedish, [
-      item("b", calendar.Date(2023, calendar.September, 16)),
-      item("a", calendar.Date(2023, calendar.May, 6)),
-      item("c", calendar.Date(2019, calendar.September, 14)),
-    ])
+    competition_view.list_view(
+      site,
+      Swedish,
+      entry.Text(title: "Tävlingar", summary: None, body: ""),
+      [
+        item("b", calendar.Date(2023, calendar.September, 16)),
+        item("a", calendar.Date(2023, calendar.May, 6)),
+        item("c", calendar.Date(2019, calendar.September, 14)),
+      ],
+    )
     |> element.fragment
     |> element.to_string
 

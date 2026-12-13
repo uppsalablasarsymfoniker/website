@@ -1,41 +1,147 @@
 // IMPORTS ---------------------------------------------------------------------
 
+import gleam/option.{None, Some}
 import gleam/result
-import ubs_website/data/entry.{type Text}
+import ubs_website/data/entry.{type Entry, type Text}
 import ubs_website/data/language.{type Translated, Translated}
 import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
 
-/// The general pages. Each exists in both languages, as
-/// `content/pages/<name>.sv.md` and `<name>.en.md`.
+/// The fixed pages. Each exists in both languages, as
+/// `content/pages/<name>.sv.md` and `<name>.en.md`. The concert, competition
+/// and musician pages hold the title, description and intro of a list the
+/// site builds from other content.
 ///
 pub type Pages {
   Pages(
-    home: Translated(Text),
+    home: Translated(Home),
     about: Translated(Text),
     join: Translated(Text),
     booking: Translated(Text),
-    contact: Translated(Text),
+    contact: Translated(Contact),
+    concerts: Translated(Text),
+    competitions: Translated(Text),
+    musicians: Translated(Text),
+  )
+}
+
+/// The home page: its introduction and the two boxes at the foot that invite
+/// visitors to join and to book the orchestra.
+///
+pub type Home {
+  Home(text: Text, join: Invitation, booking: Invitation)
+}
+
+pub type Invitation {
+  Invitation(title: String, text: String, action: String)
+}
+
+/// The contact page, with its press section.
+///
+pub type Contact {
+  Contact(text: Text, press: Press)
+}
+
+/// The press section's text (HTML from Markdown), the words that lead into
+/// the orchestra's email address (which comes from the settings, so it is
+/// written once), the group photo with its description and caption, and the
+/// label of the button to the press folder.
+///
+pub type Press {
+  Press(
+    text: String,
+    email_lead: String,
+    image: String,
+    image_alt: String,
+    caption: String,
+    button: String,
   )
 }
 
 // CONSTRUCTORS ----------------------------------------------------------------
 
 pub fn load(directory: String) -> Result(Pages, Error) {
-  use home <- result.try(read(directory, "home"))
-  use about <- result.try(read(directory, "about"))
-  use join <- result.try(read(directory, "join"))
-  use booking <- result.try(read(directory, "booking"))
-  use contact <- result.try(read(directory, "contact"))
+  use home <- result.try(read(directory, "home", home))
+  use about <- result.try(read(directory, "about", entry.text))
+  use join <- result.try(read(directory, "join", entry.text))
+  use booking <- result.try(read(directory, "booking", entry.text))
+  use contact <- result.try(read(directory, "contact", contact))
+  use concerts <- result.try(read(directory, "concerts", entry.text))
+  use competitions <- result.try(read(directory, "competitions", entry.text))
+  use musicians <- result.try(read(directory, "musicians", entry.text))
 
-  Ok(Pages(home:, about:, join:, booking:, contact:))
+  Ok(Pages(
+    home:,
+    about:,
+    join:,
+    booking:,
+    contact:,
+    concerts:,
+    competitions:,
+    musicians:,
+  ))
 }
 
-fn read(directory: String, name: String) -> Result(Translated(Text), Error) {
+fn read(
+  directory: String,
+  name: String,
+  decode: fn(Entry) -> Result(a, Error),
+) -> Result(Translated(a), Error) {
   use entries <- result.try(entry.read_translated(directory, name))
-  use swedish <- result.try(entry.text(entries.swedish))
-  use english <- result.try(entry.text(entries.english))
+  use swedish <- result.try(decode(entries.swedish))
+  use english <- result.try(decode(entries.english))
 
   Ok(Translated(swedish:, english:))
+}
+
+fn home(source: Entry) -> Result(Home, Error) {
+  use text <- result.try(entry.text(source))
+  use join <- result.try(table(source, "join", invitation))
+  use booking <- result.try(table(source, "booking", invitation))
+  Ok(Home(text:, join:, booking:))
+}
+
+fn invitation(source: Entry) -> Result(Invitation, Error) {
+  use title <- result.try(entry.string(source, "title"))
+  use text <- result.try(entry.string(source, "text"))
+  use action <- result.try(entry.string(source, "action"))
+  Ok(Invitation(title:, text:, action:))
+}
+
+fn contact(source: Entry) -> Result(Contact, Error) {
+  use text <- result.try(entry.text(source))
+  use press <- result.try(table(source, "press", press))
+  Ok(Contact(text:, press:))
+}
+
+fn press(source: Entry) -> Result(Press, Error) {
+  use text <- result.try(entry.string(source, "text"))
+  use email_lead <- result.try(entry.string(source, "email_lead"))
+  use image <- result.try(entry.string(source, "image"))
+  use image_alt <- result.try(entry.string(source, "image_alt"))
+  use caption <- result.try(entry.string(source, "caption"))
+  use button <- result.try(entry.string(source, "button"))
+  Ok(Press(
+    text: entry.markdown_to_html(text),
+    email_lead:,
+    image:,
+    image_alt:,
+    caption:,
+    button:,
+  ))
+}
+
+/// A table the page must have, read as its own entry.
+///
+fn table(
+  source: Entry,
+  field: String,
+  decode: fn(Entry) -> Result(a, Error),
+) -> Result(a, Error) {
+  use found <- result.try(entry.optional_table(source, field))
+  case found {
+    Some(found) -> decode(found)
+    None -> Error(error.ContentMissingField(source.path, field))
+  }
 }

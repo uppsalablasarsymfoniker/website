@@ -6,6 +6,7 @@ import gleam/time/calendar
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
+import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/data/musician.{type Musician}
 import ubs_website/route
@@ -17,34 +18,13 @@ import ubs_website/view/document.{type Meta, Meta}
 pub fn list_view(
   site: Site,
   language: Language,
+  text: Text,
   musicians: List(Musician),
 ) -> List(Element(a)) {
   [
-    html.h1([attribute.class("mb-4 text-h1 font-bold")], [
-      html.text(title(language)),
-    ]),
-    html.p([attribute.class("mb-8 max-w-(--container-prose)")], [
-      html.text(language.pick(
-        language,
-        swedish: "Några av orkesterns musiker berättar om sig själva: hur länge de har spelat i UBS, var de kommer ifrån musikaliskt och vad de helst spelar.",
-        english: "Some of the orchestra's musicians tell their story: how long they have played in UBS, where they come from musically, and what they like to play most.",
-      )),
-    ]),
+    document.page_intro(text),
     cards(site, language, musicians),
   ]
-}
-
-pub fn list_meta(language: Language) -> Meta {
-  Meta(
-    title: title(language),
-    description: language.pick(
-      language,
-      swedish: "Musiker i Uppsala Blåsarsymfoniker berättar om sig själva.",
-      english: "Musicians in Uppsala Blåsarsymfoniker tell their story.",
-    ),
-    route: route.Musicians,
-    image: None,
-  )
 }
 
 pub fn detail_view(

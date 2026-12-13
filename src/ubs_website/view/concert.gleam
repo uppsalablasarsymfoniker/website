@@ -8,6 +8,7 @@ import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
 import ubs_website/data/concert.{type Concert, type Performances}
+import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/route
 import ubs_website/site.{type Site}
@@ -22,15 +23,14 @@ import ubs_website/view/document.{type Meta, Meta}
 pub fn list_view(
   site: Site,
   language: Language,
+  text: Text,
   concerts: List(Concert),
 ) -> List(Element(a)) {
   let upcoming = concert.upcoming(concerts, site.today)
   let past = concert.past(concerts, site.today)
 
   [
-    html.h1([attribute.class("mb-8 text-h1 font-bold")], [
-      html.text(title(language)),
-    ]),
+    document.page_intro(text),
     html.section([attribute.class("mb-16")], [
       html.h2([attribute.class("mb-6 text-h2 font-bold")], [
         html.text(language.pick(
@@ -419,19 +419,6 @@ pub fn featured(
   )
 }
 
-pub fn list_meta(language: Language) -> Meta {
-  Meta(
-    title: title(language),
-    description: language.pick(
-      language,
-      swedish: "Kommande och tidigare konserter med Uppsala Blåsarsymfoniker.",
-      english: "Upcoming and past concerts with Uppsala Blåsarsymfoniker.",
-    ),
-    route: route.Concerts,
-    image: None,
-  )
-}
-
 pub fn detail_meta(language: Language, concert: Concert) -> Meta {
   let #(text, _) =
     language.with_fallback(
@@ -446,10 +433,6 @@ pub fn detail_meta(language: Language, concert: Concert) -> Meta {
     route: route.Concert(concert.slug),
     image: concert.image,
   )
-}
-
-fn title(language: Language) -> String {
-  language.pick(language, swedish: "Konserter", english: "Concerts")
 }
 
 // COMPONENTS ------------------------------------------------------------------

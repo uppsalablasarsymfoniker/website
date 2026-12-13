@@ -69,15 +69,40 @@ collections:
         label: Hem
         file: content/pages/home.{{locale}}.md
         i18n: true
-        fields: &page_fields
+        fields:
           - { name: title, label: Titel, widget: string, i18n: true }
-          - { name: summary, label: Sammanfattning, widget: text, i18n: true }
+          - &summary_field
+            name: summary
+            label: Beskrivning
+            widget: text
+            i18n: true
+            hint: >-
+              En eller två meningar som sökmotorer och länkförhandsvisningar
+              visar. Syns inte på själva sidan.
           - { name: body, label: Text, widget: markdown, i18n: true }
+          - name: join
+            label: Rutan "Spela med oss"
+            widget: object
+            i18n: true
+            hint: Rutan längst ner på startsidan som länkar till Bli medlem.
+            fields: &invitation_fields
+              - { name: title, label: Rubrik, widget: string, i18n: true }
+              - { name: text, label: Text, widget: string, i18n: true }
+              - { name: action, label: Länktext, widget: string, i18n: true }
+          - name: booking
+            label: Rutan "Boka oss"
+            widget: object
+            i18n: true
+            hint: Rutan längst ner på startsidan som länkar till Boka oss.
+            fields: *invitation_fields
       - name: about
         label: Om oss
         file: content/pages/about.{{locale}}.md
         i18n: true
-        fields: *page_fields
+        fields: &page_fields
+          - { name: title, label: Titel, widget: string, i18n: true }
+          - *summary_field
+          - { name: body, label: Text, widget: markdown, i18n: true }
       - name: join
         label: Bli medlem
         file: content/pages/join.{{locale}}.md
@@ -92,7 +117,64 @@ collections:
         label: Kontakt
         file: content/pages/contact.{{locale}}.md
         i18n: true
-        fields: *page_fields
+        fields:
+          - { name: title, label: Titel, widget: string, i18n: true }
+          - *summary_field
+          - { name: body, label: Text, widget: markdown, i18n: true }
+          - name: press
+            label: Press
+            widget: object
+            i18n: true
+            hint: >-
+              Avsnittet Press längst ner på sidan. Det syns bara när en
+              pressmapp är angiven under Inställningar → Kontaktuppgifter.
+            fields:
+              - { name: text, label: Text, widget: markdown, i18n: true }
+              - name: email_lead
+                label: Inledning till e-postadressen
+                widget: string
+                i18n: true
+                hint: >-
+                  Till exempel "För intervjuer och frågor, mejla". Adressen
+                  läggs till efter, från Inställningar → Kontaktuppgifter.
+              - name: image
+                label: Gruppbild
+                widget: image
+                i18n: duplicate
+                media_folder: /assets/images/press
+                public_folder: /images/press
+              - name: image_alt
+                label: Bildbeskrivning
+                widget: string
+                i18n: true
+                hint: Vad bilden visar, för den som inte ser den.
+              - { name: caption, label: Bildtext, widget: string, i18n: true }
+              - { name: button, label: Knapptext, widget: string, i18n: true }
+      # The intro above a list the site builds from other content. Leave the
+      # text empty for no intro.
+      - name: concerts
+        label: Konserter
+        file: content/pages/concerts.{{locale}}.md
+        i18n: true
+        fields: &list_page_fields
+          - { name: title, label: Titel, widget: string, i18n: true }
+          - *summary_field
+          - name: body
+            label: Inledning
+            widget: markdown
+            i18n: true
+            required: false
+            hint: Visas överst, före listan. Lämna tomt för ingen inledning.
+      - name: competitions
+        label: Tävlingar
+        file: content/pages/competitions.{{locale}}.md
+        i18n: true
+        fields: *list_page_fields
+      - name: musicians
+        label: Möt våra musiker
+        file: content/pages/musicians.{{locale}}.md
+        i18n: true
+        fields: *list_page_fields
 
   - name: concerts
     label: Konserter

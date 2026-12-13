@@ -2,9 +2,11 @@
 
 import gleam/list
 import gleam/option.{type Option, None, Some}
+import gleam/string
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
+import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language, English, Swedish}
 import ubs_website/data/settings.{type Settings}
 import ubs_website/route.{type Route}
@@ -68,6 +70,25 @@ pub fn view(
       ),
     ]),
   ])
+}
+
+/// A list page's heading and the intro editors write for it, which may be
+/// empty.
+///
+pub fn page_intro(text: Text) -> Element(a) {
+  case string.trim(text.body) {
+    "" ->
+      html.h1([attribute.class("mb-8 text-h1 font-bold")], [
+        html.text(text.title),
+      ])
+    _ ->
+      element.fragment([
+        html.h1([attribute.class("mb-4 text-h1 font-bold")], [
+          html.text(text.title),
+        ]),
+        prose([attribute.class("mb-8")], text.body),
+      ])
+  }
 }
 
 /// Markdown rendered to HTML, styled by the `prose` utility.
