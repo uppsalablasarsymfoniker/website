@@ -32,7 +32,7 @@ pub fn load(root: String) -> Result(Content, Error) {
   use concerts <- result.try(concert.load(filepath.join(root, "concerts")))
   use news <- result.try(news.load(filepath.join(root, "news")))
   use musicians <- result.try(musician.load(filepath.join(root, "musicians")))
-  use quotes <- result.try(quote.load(filepath.join(root, "quotes.toml")))
+  use quotes <- result.try(quote.load(filepath.join(root, "quotes")))
   use settings <- result.try(
     settings.load(filepath.join(root, "settings.toml")),
   )

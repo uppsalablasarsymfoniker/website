@@ -363,61 +363,58 @@ collections:
           musikaliska bakgrund! Vilket är ditt bästa minne med UBS? Vilken musik
           tycker du är roligast att spela? Vad gör du annars?
 
-  # Read by src/ubs_website/data/quote.gleam.
+  # Read by src/ubs_website/data/quote.gleam. Shown newest first by year.
   - name: quotes
     label: Sagt om oss
+    label_singular: Citat
     description: >-
-      Vad musiker, dirigenter och domare har sagt om orkestern. Citat märkta
-      "Visa på startsidan" syns där; alla syns på Om oss.
+      Vad musiker, dirigenter och domare har sagt om orkestern. Citaten visas
+      på Om oss med det senaste först; de som är märkta "Visa på startsidan"
+      syns även där.
+    folder: content/quotes
+    extension: toml
     format: toml
-    files:
-      - name: quotes
+    slug: "{{fields.year}}-{{fields.name}}"
+    identifier_field: name
+    summary: "{{fields.name}} ({{fields.year}})"
+    sortable_fields: [year, name]
+    media_folder: /assets/images/quotes
+    public_folder: /images/quotes
+    create: true
+    fields:
+      - { name: name, label: Namn, widget: string }
+      - name: role
+        label: Roll
+        widget: string
+        hint: Till exempel "dirigent och kompositör".
+      - name: role_en
+        label: Roll på engelska
+        widget: string
+        required: false
+      - name: text
         label: Citat
-        file: content/quotes.toml
-        media_folder: /assets/images/quotes
-        public_folder: /images/quotes
-        fields:
-          - name: quotes
-            label: Citat
-            label_singular: Citat
-            widget: list
-            required: false
-            summary: "{{fields.name}} ({{fields.year}})"
-            hint: Visas i den här ordningen på Om oss. Dra för att ändra ordning.
-            fields:
-              - { name: name, label: Namn, widget: string }
-              - name: role
-                label: Roll
-                widget: string
-                hint: Till exempel "dirigent och kompositör".
-              - name: role_en
-                label: Roll på engelska
-                widget: string
-                required: false
-              - name: text
-                label: Citat
-                widget: text
-                hint: Utan citattecken runt, de läggs till automatiskt.
-              - name: language
-                label: Citatets språk
-                widget: select
-                default: sv
-                options:
-                  - { value: sv, label: Svenska }
-                  - { value: en, label: Engelska }
-                  - { value: da, label: Danska }
-                  - { value: no, label: Norska }
-                  - { value: de, label: Tyska }
-              - { name: year, label: År, widget: number, value_type: int }
-              - name: portrait
-                label: Porträtt
-                widget: image
-                required: false
-              - name: featured
-                label: Visa på startsidan
-                widget: boolean
-                required: false
-                default: false
+        widget: text
+        hint: Utan citattecken runt, de läggs till automatiskt.
+      - name: language
+        label: Citatets språk
+        widget: select
+        default: sv
+        options:
+          - { value: sv, label: Svenska }
+          - { value: en, label: Engelska }
+          - { value: da, label: Danska }
+          - { value: no, label: Norska }
+          - { value: de, label: Tyska }
+      - { name: year, label: År, widget: number, value_type: int }
+      - name: portrait
+        label: Porträtt
+        widget: image
+        required: false
+      - name: featured
+        label: Visa på startsidan
+        widget: boolean
+        required: false
+        default: false
 
   - name: data
     label: Inställningar
