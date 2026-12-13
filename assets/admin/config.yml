@@ -363,15 +363,16 @@ collections:
           musikaliska bakgrund! Vilket är ditt bästa minne med UBS? Vilken musik
           tycker du är roligast att spela? Vad gör du annars?
 
-  - name: data
-    label: Inställningar
+  # Read by src/ubs_website/data/quote.gleam.
+  - name: quotes
+    label: Sagt om oss
     description: >-
-      Citaten under "Sagt om oss" och föreningens kontaktuppgifter.
+      Vad musiker, dirigenter och domare har sagt om orkestern. Citat märkta
+      "Visa på startsidan" syns där; alla syns på Om oss.
     format: toml
     files:
-      # Read by src/ubs_website/data/quote.gleam.
       - name: quotes
-        label: Sagt om oss
+        label: Citat
         file: content/quotes.toml
         media_folder: /assets/images/quotes
         public_folder: /images/quotes
@@ -417,6 +418,13 @@ collections:
                 widget: boolean
                 required: false
                 default: false
+
+  - name: data
+    label: Inställningar
+    description: >-
+      Föreningens kontaktuppgifter och pressmapp.
+    format: toml
+    files:
       - name: settings
         label: Kontaktuppgifter
         file: content/settings.toml
