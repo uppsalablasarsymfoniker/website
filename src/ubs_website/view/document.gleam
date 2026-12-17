@@ -303,6 +303,7 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
 
     analytics(site.analytics_token),
     carousel(site),
+    expandable(site),
   ])
 }
 
@@ -373,6 +374,19 @@ fn carousel(site: Site) -> Element(a) {
     [
       attribute.attribute("defer", ""),
       attribute.src(route.asset(site, "/js/carousel.js")),
+    ],
+    "",
+  )
+}
+
+/// Shortened texts with a button that shows the rest
+/// (`assets/js/expand.js`).
+///
+fn expandable(site: Site) -> Element(a) {
+  html.script(
+    [
+      attribute.attribute("defer", ""),
+      attribute.src(route.asset(site, "/js/expand.js")),
     ],
     "",
   )

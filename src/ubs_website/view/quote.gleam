@@ -18,7 +18,7 @@ import ubs_website/view/icon
 /// a phone) in a row that scrolls sideways, with buttons to step through it.
 /// The buttons stay hidden until `assets/js/carousel.js` shows them; without
 /// it the row still scrolls by swiping or with the keyboard. Long quotes are
-/// cut short here; the about page has them in full.
+/// cut short, with a button that shows the whole quote.
 ///
 pub fn featured_view(
   site: Site,
@@ -50,7 +50,7 @@ pub fn featured_view(
                   "-mr-4 flex snap-x snap-mandatory overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary",
                 ),
               ],
-              list.map(featured, fn(quote) {
+              list.index_map(featured, fn(quote, index) {
                 html.li(
                   [
                     attribute.class(
@@ -64,7 +64,14 @@ pub fn featured_view(
                           "flex w-full rounded-lg border border-base-300 bg-card p-6",
                         ),
                       ],
-                      [card(site, language, quote, Shortened)],
+                      [
+                        card(
+                          site,
+                          language,
+                          quote,
+                          Shortened(id: "citat-" <> int.to_string(index + 1)),
+                        ),
+                      ],
                     ),
                   ],
                 )
@@ -178,8 +185,10 @@ pub fn title(language: Language) -> String {
 ///
 type Length {
   Full
-  /// A few lines, ending in an ellipsis.
-  Shortened
+  /// A few lines, ending in an ellipsis, with a button that shows the rest.
+  /// `assets/js/expand.js` does the shortening, so without it the whole
+  /// quote shows; the id ties the button to the text it expands.
+  Shortened(id: String)
 }
 
 fn card(
@@ -208,16 +217,49 @@ fn card(
       ],
       [
         html.p(
-          [
-            case length {
-              Full -> attribute.none()
-              Shortened -> attribute.class("line-clamp-6")
-            },
-          ],
+          case length {
+            Full -> []
+            Shortened(id:) -> [
+              attribute.id(id),
+              attribute.attribute("data-expandable-text", ""),
+              attribute.class("data-shortened:line-clamp-6"),
+            ]
+          },
           [html.text(marks(quote.language, quote.text))],
         ),
       ],
     ),
+    case length {
+      Full -> element.none()
+      Shortened(id:) ->
+        html.button(
+          [
+            attribute.type_("button"),
+            attribute.attribute("data-expandable-toggle", ""),
+            attribute.attribute("hidden", ""),
+            attribute.attribute("aria-controls", id),
+            attribute.attribute("aria-expanded", "false"),
+            attribute.attribute(
+              "data-label-less",
+              language.pick(
+                language,
+                swedish: "Visa mindre",
+                english: "Show less",
+              ),
+            ),
+            attribute.class(
+              "self-start text-small text-primary underline focus-visible:outline-2 focus-visible:outline-primary",
+            ),
+          ],
+          [
+            html.text(language.pick(
+              language,
+              swedish: "Visa hela citatet",
+              english: "Show the whole quote",
+            )),
+          ],
+        )
+    },
     html.figcaption([attribute.class("mt-auto flex items-center gap-3")], [
       case quote.portrait {
         Some(portrait) ->
