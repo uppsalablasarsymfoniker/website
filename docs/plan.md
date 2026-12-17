@@ -297,7 +297,7 @@ Footer: contact details and social links from `settings`.
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body, then a gallery of further pictures (each links to the full size) |
 | Tävlingar | Every competition result as a vertical timeline, newest first: the year beside the line, a marker per competition (a trophy for a win, a brass medal for a gold rating), then the date, competition and city (linking to its news item), award, place of entrants, points, and the item's summary. In the menu, and linked from the news page |
-| Om oss | Body from `pages/about`; a card per musician; every "Sagt om oss" quote as its own card, stacked in two columns that don't line up across, in a full-width panel that scrolls by itself (`#sagt-om-oss`) |
+| Om oss | Body from `pages/about`; a card per musician; every "Sagt om oss" quote as its own card, dealt alternately into two columns so they read left to right while each column stacks without gaps, in a full-width panel that scrolls by itself (`#sagt-om-oss`) |
 | Möt våra musiker | `/musiker/`: a card per musician with photo, name and instrument; each links to `/musiker/<slug>/` with the whole presentation. Not in the menu; highlights Om oss |
 | Bli medlem | Body from `pages/join`; contact link |
 | Boka oss | Body from `pages/booking`; contact link |

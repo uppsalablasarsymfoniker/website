@@ -125,8 +125,8 @@ fn step_button(data: String, label: String, arrow: Element(a)) -> Element(a) {
   )
 }
 
-/// Every quote as its own card, stacked in two columns (one on a phone)
-/// without lining up across them, inside a panel that scrolls by itself so
+/// Every quote as its own card, in two columns (one on a phone) that read
+/// left to right but stack without lining up across, inside a panel that scrolls by itself so
 /// the about page stays short. The columns are balanced inside the panel,
 /// so they scroll together. The panel takes keyboard focus, so it can be
 /// scrolled without a mouse, and a fade at its foot shows there is more.
@@ -158,18 +158,21 @@ pub fn all_view(
               attribute.attribute("aria-labelledby", "sagt-om-oss"),
             ],
             [
-              html.ul(
-                [attribute.class("gap-6 pb-16 md:columns-2")],
-                list.map(quotes, fn(quote) {
-                  html.li(
-                    [
-                      attribute.class(
-                        "mb-6 flex break-inside-avoid rounded-lg border border-base-300 bg-card p-6",
-                      ),
-                    ],
-                    [card(site, language, quote, Full)],
-                  )
-                }),
+              // Dealt alternately into two columns, so the quotes read left
+              // to right, row by row, while each column stacks its cards
+              // without gaps. On a phone the columns dissolve
+              // (`display: contents`) and `order` puts the quotes back in
+              // sequence in one column.
+              html.div(
+                [
+                  attribute.class(
+                    "flex flex-col gap-6 pb-16 md:grid md:grid-cols-2 md:items-start",
+                  ),
+                ],
+                [
+                  column(site, language, quotes, 0),
+                  column(site, language, quotes, 1),
+                ],
               ),
             ],
           ),
@@ -185,6 +188,33 @@ pub fn all_view(
         ]),
       ])
   }
+}
+
+/// Every other quote, starting at `offset`, as one column of cards.
+///
+fn column(
+  site: Site,
+  language: Language,
+  quotes: List(Quote),
+  offset: Int,
+) -> Element(a) {
+  html.ul(
+    [attribute.class("contents md:flex md:flex-col md:gap-6")],
+    list.index_map(quotes, fn(quote, index) { #(quote, index) })
+      |> list.filter(fn(pair) { pair.1 % 2 == offset })
+      |> list.map(fn(pair) {
+        let #(quote, index) = pair
+        html.li(
+          [
+            attribute.style("order", int.to_string(index)),
+            attribute.class(
+              "flex rounded-lg border border-base-300 bg-card p-6",
+            ),
+          ],
+          [card(site, language, quote, Full)],
+        )
+      }),
+  )
 }
 
 pub fn title(language: Language) -> String {
