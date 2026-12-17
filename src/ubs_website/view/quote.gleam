@@ -125,10 +125,11 @@ fn step_button(data: String, label: String, arrow: Element(a)) -> Element(a) {
   )
 }
 
-/// Every quote, in two columns inside a full-width panel that scrolls by
-/// itself, so the about page stays short. The panel takes keyboard focus, so
-/// it can be scrolled without a mouse, and a fade at its foot shows there is
-/// more below.
+/// Every quote as its own card, stacked in two columns (one on a phone)
+/// without lining up across them, inside a panel that scrolls by itself so
+/// the about page stays short. The columns are balanced inside the panel,
+/// so they scroll together. The panel takes keyboard focus, so it can be
+/// scrolled without a mouse, and a fade at its foot shows there is more.
 ///
 pub fn all_view(
   site: Site,
@@ -147,24 +148,35 @@ pub fn all_view(
           [html.text(title(language))],
         ),
         html.div([attribute.class("relative")], [
-          html.ul(
+          html.div(
             [
               attribute.class(
-                "grid max-h-144 gap-8 overflow-y-auto rounded-lg border border-base-300 bg-card p-6 pb-16 focus-visible:outline-2 focus-visible:outline-primary md:grid-cols-2 md:gap-x-12",
+                "max-h-160 overflow-y-auto rounded-lg focus-visible:outline-2 focus-visible:outline-primary",
               ),
               attribute.attribute("tabindex", "0"),
+              attribute.attribute("role", "region"),
               attribute.attribute("aria-labelledby", "sagt-om-oss"),
             ],
-            list.map(quotes, fn(quote) {
-              html.li([attribute.class("flex")], [
-                card(site, language, quote, Full),
-              ])
-            }),
+            [
+              html.ul(
+                [attribute.class("gap-6 pb-16 md:columns-2")],
+                list.map(quotes, fn(quote) {
+                  html.li(
+                    [
+                      attribute.class(
+                        "mb-6 flex break-inside-avoid rounded-lg border border-base-300 bg-card p-6",
+                      ),
+                    ],
+                    [card(site, language, quote, Full)],
+                  )
+                }),
+              ),
+            ],
           ),
           html.div(
             [
               attribute.class(
-                "pointer-events-none absolute inset-x-px bottom-px h-16 rounded-b-lg bg-linear-to-t from-card",
+                "pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-linear-to-t from-base-100",
               ),
               attribute.aria_hidden(True),
             ],
