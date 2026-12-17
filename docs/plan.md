@@ -290,14 +290,14 @@ Footer: contact details and social links from `settings`.
 
 | Page | Content |
 |---|---|
-| Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the three latest news items; the featured "Sagt om oss" quotes; one musician, a different one each day the site is built; links to join and booking |
+| Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the three latest news items; the featured "Sagt om oss" quotes, two at a time in a row that scrolls sideways with previous and next buttons, long ones cut after six lines; one musician, a different one each day the site is built; links to join and booking |
 | Konserter | Upcoming, soonest first; the most recent past years, whole, until at least six concerts show; links to every year |
 | Konserter <år> | `/konserter/2019/` (`/en/concerts/2019/`): one year's past concerts, with links to the years either side |
 | Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body, then a gallery of further pictures (each links to the full size) |
 | Tävlingar | Every competition result as a vertical timeline, newest first: the year beside the line, a marker per competition (a trophy for a win, a brass medal for a gold rating), then the date, competition and city (linking to its news item), award, place of entrants, points, and the item's summary. In the menu, and linked from the news page |
-| Om oss | Body from `pages/about`; a card per musician; every "Sagt om oss" quote in a panel that scrolls by itself (`#sagt-om-oss`) |
+| Om oss | Body from `pages/about`; a card per musician; every "Sagt om oss" quote, in two columns in a full-width panel that scrolls by itself (`#sagt-om-oss`) |
 | Möt våra musiker | `/musiker/`: a card per musician with photo, name and instrument; each links to `/musiker/<slug>/` with the whole presentation. Not in the menu; highlights Om oss |
 | Bli medlem | Body from `pages/join`; contact link |
 | Boka oss | Body from `pages/booking`; contact link |

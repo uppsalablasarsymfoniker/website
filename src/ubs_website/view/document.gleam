@@ -302,6 +302,7 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
     font_preloads(site),
 
     analytics(site.analytics_token),
+    carousel(site),
   ])
 }
 
@@ -362,6 +363,19 @@ fn analytics(token: Option(String)) -> Element(a) {
         "",
       )
   }
+}
+
+/// Previous and next buttons for rows that scroll sideways
+/// (`assets/js/carousel.js`).
+///
+fn carousel(site: Site) -> Element(a) {
+  html.script(
+    [
+      attribute.attribute("defer", ""),
+      attribute.src(route.asset(site, "/js/carousel.js")),
+    ],
+    "",
+  )
 }
 
 // HEADER ----------------------------------------------------------------------

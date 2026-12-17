@@ -91,6 +91,18 @@ pub fn medal(class: String) -> Element(a) {
   ])
 }
 
+/// An arrow pointing left, for stepping back. From Lucide (ISC).
+///
+pub fn arrow_left(class: String) -> Element(a) {
+  outlined(class, [path("m12 19-7-7 7-7"), path("M19 12H5")])
+}
+
+/// An arrow pointing right, for stepping forward. From Lucide (ISC).
+///
+pub fn arrow_right(class: String) -> Element(a) {
+  outlined(class, [path("M5 12h14"), path("m12 5 7 7-7 7")])
+}
+
 fn outlined(class: String, children: List(Element(a))) -> Element(a) {
   svg.svg(
     [

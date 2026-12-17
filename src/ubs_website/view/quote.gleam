@@ -10,10 +10,15 @@ import ubs_website/data/language.{type Language, English, Swedish}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/icon
 
 // VIEW ------------------------------------------------------------------------
 
-/// The quotes marked for the home page, side by side, if any are.
+/// The quotes marked for the home page, if any are: two side by side (one on
+/// a phone) in a row that scrolls sideways, with buttons to step through it.
+/// The buttons stay hidden until `assets/js/carousel.js` shows them; without
+/// it the row still scrolls by swiping or with the keyboard. Long quotes are
+/// cut short here; the about page has them in full.
 ///
 pub fn featured_view(
   site: Site,
@@ -23,25 +28,100 @@ pub fn featured_view(
   case list.filter(quotes, fn(quote) { quote.featured }) {
     [] -> Error(Nil)
     featured ->
-      Ok(html.ul(
-        [attribute.class("grid gap-6 md:grid-cols-3")],
-        list.map(featured, fn(quote) {
-          html.li(
-            [
-              attribute.class(
-                "flex rounded-lg border border-base-300 bg-card p-6",
-              ),
-            ],
-            [card(site, language, quote)],
-          )
-        }),
-      ))
+      Ok(
+        html.div(
+          [
+            attribute.attribute("data-carousel", ""),
+            attribute.attribute("role", "region"),
+            attribute.attribute(
+              "aria-roledescription",
+              language.pick(language, swedish: "karusell", english: "carousel"),
+            ),
+            attribute.attribute("aria-label", title(language)),
+            attribute.class("flex flex-col gap-4"),
+          ],
+          [
+            html.ul(
+              [
+                attribute.id("sagt-om-oss-karusell"),
+                attribute.attribute("data-carousel-track", ""),
+                attribute.attribute("tabindex", "0"),
+                attribute.class(
+                  "-mr-4 flex snap-x snap-mandatory overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary",
+                ),
+              ],
+              list.map(featured, fn(quote) {
+                html.li(
+                  [
+                    attribute.class(
+                      "flex w-full shrink-0 snap-start pr-4 md:w-1/2",
+                    ),
+                  ],
+                  [
+                    html.div(
+                      [
+                        attribute.class(
+                          "flex w-full rounded-lg border border-base-300 bg-card p-6",
+                        ),
+                      ],
+                      [card(site, language, quote, Shortened)],
+                    ),
+                  ],
+                )
+              }),
+            ),
+            html.div(
+              [
+                attribute.attribute("data-carousel-buttons", ""),
+                attribute.attribute("hidden", ""),
+                attribute.class("flex gap-2"),
+              ],
+              [
+                step_button(
+                  "data-carousel-previous",
+                  language.pick(
+                    language,
+                    swedish: "Föregående citat",
+                    english: "Previous quotes",
+                  ),
+                  icon.arrow_left("size-6"),
+                ),
+                step_button(
+                  "data-carousel-next",
+                  language.pick(
+                    language,
+                    swedish: "Nästa citat",
+                    english: "Next quotes",
+                  ),
+                  icon.arrow_right("size-6"),
+                ),
+              ],
+            ),
+          ],
+        ),
+      )
   }
 }
 
-/// Every quote, in a panel that scrolls by itself so the about page stays
-/// short. The panel takes keyboard focus, so it can be scrolled without a
-/// mouse, and a fade at its foot shows there is more below.
+fn step_button(data: String, label: String, arrow: Element(a)) -> Element(a) {
+  html.button(
+    [
+      attribute.type_("button"),
+      attribute.attribute(data, ""),
+      attribute.attribute("aria-controls", "sagt-om-oss-karusell"),
+      attribute.attribute("aria-label", label),
+      attribute.class(
+        "flex size-10 items-center justify-center rounded-sm border border-base-300 bg-card text-primary hover:border-primary aria-disabled:cursor-default aria-disabled:text-muted aria-disabled:hover:border-base-300 focus-visible:outline-2 focus-visible:outline-primary",
+      ),
+    ],
+    [arrow],
+  )
+}
+
+/// Every quote, in two columns inside a full-width panel that scrolls by
+/// itself, so the about page stays short. The panel takes keyboard focus, so
+/// it can be scrolled without a mouse, and a fade at its foot shows there is
+/// more below.
 ///
 pub fn all_view(
   site: Site,
@@ -59,17 +139,19 @@ pub fn all_view(
           ],
           [html.text(title(language))],
         ),
-        html.div([attribute.class("relative max-w-(--container-prose)")], [
+        html.div([attribute.class("relative")], [
           html.ul(
             [
               attribute.class(
-                "flex max-h-144 flex-col gap-8 overflow-y-auto rounded-lg border border-base-300 bg-card p-6 pb-16 focus-visible:outline-2 focus-visible:outline-primary",
+                "grid max-h-144 gap-8 overflow-y-auto rounded-lg border border-base-300 bg-card p-6 pb-16 focus-visible:outline-2 focus-visible:outline-primary md:grid-cols-2 md:gap-x-12",
               ),
               attribute.attribute("tabindex", "0"),
               attribute.attribute("aria-labelledby", "sagt-om-oss"),
             ],
             list.map(quotes, fn(quote) {
-              html.li([], [card(site, language, quote)])
+              html.li([attribute.class("flex")], [
+                card(site, language, quote, Full),
+              ])
             }),
           ),
           html.div(
@@ -92,7 +174,20 @@ pub fn title(language: Language) -> String {
 
 // COMPONENTS ------------------------------------------------------------------
 
-fn card(site: Site, language: Language, quote: Quote) -> Element(a) {
+/// How much of a quote's text a card shows.
+///
+type Length {
+  Full
+  /// A few lines, ending in an ellipsis.
+  Shortened
+}
+
+fn card(
+  site: Site,
+  language: Language,
+  quote: Quote,
+  length: Length,
+) -> Element(a) {
   let role = case language, quote.role_english {
     English, Some(role) -> role
     English, None | Swedish, _ -> quote.role
@@ -111,7 +206,17 @@ fn card(site: Site, language: Language, quote: Quote) -> Element(a) {
           False -> attribute.lang(quote.language)
         },
       ],
-      [html.p([], [html.text(marks(quote.language, quote.text))])],
+      [
+        html.p(
+          [
+            case length {
+              Full -> attribute.none()
+              Shortened -> attribute.class("line-clamp-6")
+            },
+          ],
+          [html.text(marks(quote.language, quote.text))],
+        ),
+      ],
     ),
     html.figcaption([attribute.class("mt-auto flex items-center gap-3")], [
       case quote.portrait {
