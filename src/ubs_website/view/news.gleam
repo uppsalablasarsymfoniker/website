@@ -12,6 +12,7 @@ import ubs_website/site.{type Site}
 import ubs_website/view/competition as competition_view
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
+import ubs_website/view/picture as picture_view
 
 // PAGES -----------------------------------------------------------------------
 
@@ -95,11 +96,15 @@ pub fn detail_view(
         Some(image) ->
           html.div([attribute.class("mb-8 max-w-(--container-prose)")], [
             html.img([
-              attribute.src(route.asset(site, image)),
               attribute.alt(""),
               attribute.class(
                 "block h-auto max-h-160 w-auto max-w-full rounded-md",
               ),
+              ..picture_view.attributes(
+                site,
+                image,
+                sizes: "(min-width: 768px) 580px, 100vw",
+              )
             ]),
           ])
         None -> element.none()
@@ -227,10 +232,10 @@ fn gallery_view(
           html.li([], [
             html.a([attribute.href(src), attribute.class("block")], [
               html.img([
-                attribute.src(src),
                 attribute.alt(picture.description),
                 attribute.attribute("loading", "lazy"),
                 attribute.class("block h-48 w-auto max-w-full rounded-md"),
+                ..picture_view.attributes(site, picture.path, sizes: "340px")
               ]),
             ]),
           ])

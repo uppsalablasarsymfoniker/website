@@ -9,6 +9,7 @@ import ubs_website/data/concert
 import ubs_website/data/content.{type Content}
 import ubs_website/data/language.{type Language}
 import ubs_website/error.{type Error}
+import ubs_website/image
 import ubs_website/meta/redirects
 import ubs_website/meta/sitemap
 import ubs_website/route.{type Route}
@@ -39,6 +40,12 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     simplifile.copy_directory("assets", out)
     |> result.map_error(error.AssetsCouldNotBeCopied),
   )
+  use images <- result.try(image.process(
+    assets: "assets",
+    cache: "build/images",
+    out:,
+  ))
+  let site = site.with_images(site, images)
   let pages = pages(site, content)
   use _ <- result.try(
     list.try_each(pages, fn(page) {

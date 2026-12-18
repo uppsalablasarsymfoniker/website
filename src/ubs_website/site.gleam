@@ -1,11 +1,13 @@
 // IMPORTS ---------------------------------------------------------------------
 
 import envoy
+import gleam/dict
 import gleam/option.{type Option, None, Some}
 import gleam/string
 import gleam/time/calendar.{type Date}
 import gleam/time/timestamp
 import gleam/uri
+import ubs_website/image.{type Images}
 
 // TYPES -----------------------------------------------------------------------
 
@@ -24,6 +26,9 @@ pub type Site {
     analytics_token: Option(String),
     /// The build date, which decides whether a concert is upcoming.
     today: Date,
+    /// The sizes of the photos and posters and their smaller copies, filled
+    /// in by the build once it has made them.
+    images: Images,
   )
 }
 
@@ -64,7 +69,13 @@ pub fn new(
     Error(Nil) -> ""
   }
 
-  Site(url:, base_path:, analytics_token:, today:)
+  Site(url:, base_path:, analytics_token:, today:, images: dict.new())
+}
+
+/// The site with the images the build has measured and copied.
+///
+pub fn with_images(site: Site, images: Images) -> Site {
+  Site(..site, images:)
 }
 
 fn trim_trailing_slash(path: String) -> String {

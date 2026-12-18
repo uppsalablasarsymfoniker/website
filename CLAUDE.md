@@ -59,6 +59,10 @@ redirects to `/x/`, missing pages get `404.html`. It doesn't apply `assets/_redi
 which only Cloudflare reads; the build checks that every redirect lands on a
 page.
 
+The build resizes photos and posters with libvips: install it with
+`brew install vips` (CI installs `libvips-tools`). Copies are cached in
+`build/images/`.
+
 `SITE_URL` sets the public address and base path; unset, the build targets
 `http://localhost:8000`. To check that links survive a base path, build with
 `SITE_URL=http://localhost:8000/ubs-website gleam run build` and serve `dist/`

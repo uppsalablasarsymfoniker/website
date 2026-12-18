@@ -10,6 +10,7 @@ import ubs_website/data/musician.{type Musician}
 import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/document.{type Meta, Meta}
+import ubs_website/view/picture
 
 // PAGES -----------------------------------------------------------------------
 
@@ -48,13 +49,15 @@ pub fn detail_view(
         case musician.image {
           Some(image) ->
             html.img([
-              attribute.src(route.asset(site, image)),
               attribute.alt(""),
-              attribute.width(400),
-              attribute.height(600),
               attribute.class(
                 "aspect-2/3 w-full max-w-64 rounded-lg object-cover md:max-w-none",
               ),
+              ..picture.attributes(
+                site,
+                image,
+                sizes: "(min-width: 768px) 330px, 256px",
+              )
             ])
           None -> element.none()
         },
@@ -158,12 +161,14 @@ fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
       case musician.image {
         Some(image) ->
           html.img([
-            attribute.src(route.asset(site, image)),
             attribute.alt(""),
-            attribute.width(400),
-            attribute.height(600),
             attribute.attribute("loading", "lazy"),
             attribute.class("aspect-2/3 w-full object-cover"),
+            ..picture.attributes(
+              site,
+              image,
+              sizes: "(min-width: 1024px) 240px, (min-width: 768px) 25vw, 50vw",
+            )
           ])
         None -> element.none()
       },

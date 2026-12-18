@@ -20,6 +20,7 @@ import ubs_website/view/concert as concert_view
 import ubs_website/view/document.{type Meta, Meta}
 import ubs_website/view/icon
 import ubs_website/view/news as news_view
+import ubs_website/view/picture
 import ubs_website/view/quote as quote_view
 
 // VIEW ------------------------------------------------------------------------
@@ -126,10 +127,14 @@ pub fn press_section(
           ]),
           html.figure([attribute.class("flex flex-col gap-2")], [
             html.img([
-              attribute.src(route.asset(site, press.image)),
               attribute.alt(press.image_alt),
               attribute.attribute("loading", "lazy"),
               attribute.class("h-auto w-full rounded-md"),
+              ..picture.attributes(
+                site,
+                press.image,
+                sizes: "(min-width: 768px) 580px, 100vw",
+              )
             ]),
             html.figcaption([attribute.class("text-small text-muted")], [
               html.text(press.caption),

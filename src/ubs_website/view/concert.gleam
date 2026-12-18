@@ -17,6 +17,7 @@ import ubs_website/site.{type Site}
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
 import ubs_website/view/icon
+import ubs_website/view/picture
 
 // PAGES -----------------------------------------------------------------------
 
@@ -333,7 +334,14 @@ pub fn detail_view(
           ),
         ],
         [
-          image(site, concert.image, text.title, Eager, Whole),
+          image(
+            site,
+            concert.image,
+            text.title,
+            Eager,
+            Whole,
+            "(min-width: 768px) 580px, 100vw",
+          ),
           html.aside(
             [
               attribute.class(
@@ -379,7 +387,14 @@ pub fn featured(
       ),
     ],
     [
-      image(site, concert.image, text.title, Eager, Whole),
+      image(
+        site,
+        concert.image,
+        text.title,
+        Eager,
+        Whole,
+        "(min-width: 1024px) 550px, (min-width: 768px) 55vw, 100vw",
+      ),
       html.div([attribute.class("flex flex-col gap-4")], [
         case text_language == language {
           True -> element.none()
@@ -490,7 +505,14 @@ fn card(
       ),
     ],
     [
-      image(site, concert.image, "", Lazy, Framed),
+      image(
+        site,
+        concert.image,
+        "",
+        Lazy,
+        Framed,
+        "(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw",
+      ),
       html.div([attribute.class("flex flex-1 flex-col gap-2 p-4")], [
         first_performance(concert.performances, language),
         title(
@@ -643,11 +665,11 @@ fn image(
   alt: String,
   loading: Loading,
   fit: Fit,
+  sizes: String,
 ) -> Element(a) {
   case path {
     Some(path) ->
       html.img([
-        attribute.src(route.asset(site, path)),
         attribute.alt(alt),
         attribute.attribute("loading", case loading {
           Eager -> "eager"
@@ -657,6 +679,7 @@ fn image(
           Whole -> "h-auto max-h-160 w-auto max-w-full rounded-md"
           Framed -> "aspect-video w-full bg-neutral object-contain"
         }),
+        ..picture.attributes(site, path, sizes:)
       ])
     // A card without an image keeps the frame, with a music icon in it, so
     // its text lines up with the cards beside it.
@@ -676,6 +699,7 @@ fn image(
   }
 }
 
+/// How wide the image is shown, for the browser to pick a copy.
 fn by_year(concerts: List(Concert)) -> List(#(Int, List(Concert))) {
   list.chunk(concerts, concert.year)
   |> list.filter_map(fn(group) {

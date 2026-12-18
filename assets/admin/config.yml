@@ -43,8 +43,9 @@ media_libraries:
         raster_image:
           format: webp
           quality: 85
-          width: 2000
-          height: 2000
+          # The build makes smaller copies for phones (src/ubs_website/image.gleam).
+          width: 1600
+          height: 1600
 
 i18n:
   structure: multiple_files

@@ -32,6 +32,8 @@ pub type Error {
   /// A line in `assets/_redirects` whose old address is now a page of its
   /// own, which the redirect would hide.
   RedirectHidesPage(line: Int, source: String)
+  /// libvips could not read or resize an image (`ubs_website/image`).
+  ImageCouldNotBeRead(path: String, message: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
   AssetsCouldNotBeCopied(reason: simplifile.FileError)
@@ -94,6 +96,10 @@ pub fn to_string(error: Error) -> String {
       <> ": "
       <> source
       <> " is a page on the site now, so it must not be redirected."
+    ImageCouldNotBeRead(path:, message:) ->
+      path
+      <> " could not be read or resized with libvips (brew install vips, or apt install libvips-tools): "
+      <> string.trim(message)
     OutputCouldNotBeCleared(path:, reason:) ->
       "Could not remove the previous build in "
       <> path
