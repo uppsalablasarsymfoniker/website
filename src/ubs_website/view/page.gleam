@@ -10,7 +10,6 @@ import lustre/element/html
 import ubs_website/data/concert.{type Concert}
 import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
-import ubs_website/data/musician.{type Musician}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/data/page.{type Home, type Invitation, type Press}
 import ubs_website/data/quote.{type Quote}
@@ -20,7 +19,6 @@ import ubs_website/site.{type Site}
 import ubs_website/view/concert as concert_view
 import ubs_website/view/document.{type Meta, Meta}
 import ubs_website/view/icon
-import ubs_website/view/musician as musician_view
 import ubs_website/view/news as news_view
 import ubs_website/view/quote as quote_view
 
@@ -250,7 +248,6 @@ pub fn home_sections(
   home: Home,
   concerts: List(Concert),
   news: List(NewsItem),
-  musicians: List(Musician),
   quotes: List(Quote),
 ) -> List(Element(a)) {
   let upcoming = concert.upcoming(concerts, site.today)
@@ -318,22 +315,6 @@ pub fn home_sections(
             ),
           ),
         ])
-    },
-    case musician_view.of_the_day(site, musicians) {
-      Ok(musician) ->
-        html.section([attribute.class("mt-16")], [
-          section_heading(musician_view.title(language)),
-          musician_view.featured(site, language, musician),
-          more_link(
-            route.href(site, route.Musicians, language),
-            language.pick(
-              language,
-              swedish: "Alla musiker",
-              english: "All musicians",
-            ),
-          ),
-        ])
-      Error(Nil) -> element.none()
     },
     html.section([attribute.class("mt-16 grid gap-6 md:grid-cols-2")], [
       invitation(route.href(site, route.Join, language), home.join),

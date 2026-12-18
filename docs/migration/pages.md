@@ -56,7 +56,7 @@ Not linked from the menu: `/nyheter/`, `/sponsorer/`, `/repertoar/`,
 | Nästa framträdande | Next concert (Januarikalaset 2027), generated from posts | Generated from `content/concerts/` |
 | Kommande framträdanden | Upcoming list, generated | Generated |
 | Conductor search | "Uppsala Blåsarsymfoniker söker ny dirigent", links to a Google Form | Already migrated: `content/news/2026-11-01-vi-soker-ny-dirigent.*.md` |
-| Möt våra musiker | One member Q&A profile (a 2018 post) and a link to the member list | Rework: "Möt våra musiker" at `/musiker/`, with a musician on the home page (decision 0020, #38) |
+| Möt våra musiker | One member Q&A profile (a 2018 post) and a link to the member list | Rework: "Möt våra musiker" on the about page, each presentation at `/musiker/<slug>/` (decision 0020, #38) |
 | Om oss | Long history text. Says SM wins "fyra gånger" and EM "Våren 2022 … Amiens" as upcoming (stale) | Already reworked into `content/pages/about.sv.md` |
 | Spela med oss / Sponsorer | Two short calls to action, "Kontakta oss" | Covered by `/bli-medlem/` and `/kontakt/` |
 | Counters | 5 SM wins, 1 VM gold, 97/100 at SM 2023, 91 points at EM Oslo 2024 | Rework: facts belong in `/om-oss/` (they already conflict with the "fyra gånger" text and the 2025 win in about.sv.md) |
@@ -98,7 +98,7 @@ Author archives: `/author/<name>/` (4 authors).
 | `/filmklipp/` | Filmklipp | 2019-02-09 | Video page | rework | Waiting on #12 (likely a section on `/om-oss/` or the home page) | 6 YouTube videos, all from SM 2017 and EM 2018 (Asphalt Cocktail, Mutations, Brudmarsch, The Unknown Journey, Spartacus, Wine-Dark Sea mvt 2). IDs below |
 | `/english/` | English | 2026-02-17 | English landing page | rework | `/en/` and `/en/about/` | Welcome, a Johan de Meij quote, About, Join, Support, counters, conductor bio (says he works for "Västra Götaland", which contradicts the Swedish bio), photo teaser, 3 videos, contact with phone. Already covered by the `*.en.md` pages; carry over the quote if quotes are kept |
 | `/sponsorer/` | Sponsorer | 2018-02-04 | Sponsors page (not in menu) | rework | Sponsor strip in the footer, or a section on `/om-oss/` | Logos of Uppsala kommun, Kulturens bildningsverksamhet and Sveriges Orkesterförbund, plus "Uppsala kulturskola" (text only). The footer shows the same three logos |
-| `/orkestermedlemmar/` | Orkestermedlemmar ("Medlemmar i UBS 2022") | 2022-02-23 | Member list | drop | `/musiker/` | About 54 names grouped by instrument (dirigent through harpa), 2022. Stale and published without consent; there is no member list (decision 0020) |
+| `/orkestermedlemmar/` | Orkestermedlemmar ("Medlemmar i UBS 2022") | 2022-02-23 | Member list | drop | `/om-oss/#musiker` | About 54 names grouped by instrument (dirigent through harpa), 2022. Stale and published without consent; there is no member list (decision 0020) |
 | `/styrelse/` | Styrelse ("Styrelse för verksamhetsåret 2022") | 2024-05-18 | Board list | drop | — (or a board section on `/om-oss/` if the board wants one) | 7 roles with names, no contact details, headed 2022. Not in the menu |
 | `/repertoar/` | Repertoar | 2018-04-28 | Repertoire index | drop | — | Lists 2 repertoire posts (Mutations; Mont Ferrutx) and 5 tags. Never grew |
 | `/membership-join/` | Join Us | 2018-02-25 | Plugin stub (Simple Membership) | drop | — | The plugin's own English placeholder text and "Insert Payment Button" |

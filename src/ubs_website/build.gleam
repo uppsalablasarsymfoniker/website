@@ -115,7 +115,6 @@ fn pages(
             home,
             content.concerts,
             content.news,
-            content.musicians,
             content.quotes,
           ),
         ),
@@ -155,13 +154,6 @@ fn pages(
       render(
         page.meta(text, route.Competitions),
         competition_view.list_view(site, language, text, content.news),
-      )
-    },
-    {
-      let text = language.get(pages.musicians, language)
-      render(
-        page.meta(text, route.Musicians),
-        musician_view.list_view(site, language, text, content.musicians),
       )
     },
     ..list.flatten([

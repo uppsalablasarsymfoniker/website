@@ -24,8 +24,8 @@ pub type Route {
   News
   NewsItem(slug: String)
   Competitions
-  /// "Möt våra musiker": the members' presentations.
-  Musicians
+  /// One member's presentation, listed under "Möt våra musiker" on the about
+  /// page.
   Musician(slug: String)
 }
 
@@ -60,8 +60,6 @@ pub fn path(route: Route, language: Language) -> String {
     NewsItem(slug), English -> "news/" <> slug <> "/"
     Competitions, Swedish -> "tavlingar/"
     Competitions, English -> "competitions/"
-    Musicians, Swedish -> "musiker/"
-    Musicians, English -> "musicians/"
     Musician(slug), Swedish -> "musiker/" <> slug <> "/"
     Musician(slug), English -> "musicians/" <> slug <> "/"
   }

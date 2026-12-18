@@ -2,11 +2,9 @@
 
 import gleam/list
 import gleam/option.{None, Some}
-import gleam/time/calendar
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
-import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/data/musician.{type Musician}
 import ubs_website/route
@@ -14,18 +12,6 @@ import ubs_website/site.{type Site}
 import ubs_website/view/document.{type Meta, Meta}
 
 // PAGES -----------------------------------------------------------------------
-
-pub fn list_view(
-  site: Site,
-  language: Language,
-  text: Text,
-  musicians: List(Musician),
-) -> List(Element(a)) {
-  [
-    document.page_intro(text),
-    cards(site, language, musicians),
-  ]
-}
 
 pub fn detail_view(
   site: Site,
@@ -44,7 +30,9 @@ pub fn detail_view(
       html.p([attribute.class("mb-4")], [
         html.a(
           [
-            attribute.href(route.href(site, route.Musicians, language)),
+            attribute.href(
+              route.href(site, route.About, language) <> "#" <> section_id,
+            ),
             attribute.class("text-small text-primary hover:underline"),
           ],
           [
@@ -118,21 +106,39 @@ pub fn title(language: Language) -> String {
 
 // COMPONENTS ------------------------------------------------------------------
 
-/// A card per musician: photo, name and instrument, linking to their page.
+/// The about page section's id, which the presentations link back to.
 ///
-pub fn cards(
+const section_id = "musiker"
+
+/// A section on the about page with a card per musician.
+///
+pub fn about_section(
   site: Site,
   language: Language,
   musicians: List(Musician),
 ) -> Element(a) {
-  html.ul(
-    [attribute.class("grid grid-cols-2 gap-6 md:grid-cols-4")],
-    list.map(musicians, fn(musician) {
-      html.li([], [card(site, language, musician)])
-    }),
-  )
+  case musicians {
+    [] -> element.none()
+    _ ->
+      html.section([attribute.class("mt-16")], [
+        html.h2(
+          [attribute.id(section_id), attribute.class("mb-6 text-h2 font-bold")],
+          [html.text(title(language))],
+        ),
+        html.ul(
+          [attribute.class("grid grid-cols-2 gap-6 md:grid-cols-4")],
+          list.map(musicians, fn(musician) {
+            html.li([], [card(site, language, musician)])
+          }),
+        ),
+      ])
+  }
 }
 
+/// A musician's photo, name and instrument, with a visible "read more" line,
+/// since a tap target is not obvious from a photo alone on a phone. The whole
+/// card links to the presentation.
+///
 fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
   let #(presentation, text_language) =
     language.with_fallback(
@@ -144,102 +150,8 @@ fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
   html.a(
     [
       attribute.href(route.href(site, route.Musician(musician.slug), language)),
-      attribute.class("group flex flex-col gap-2"),
-    ],
-    [
-      case musician.image {
-        Some(image) ->
-          html.img([
-            attribute.src(route.asset(site, image)),
-            attribute.alt(""),
-            attribute.width(400),
-            attribute.height(600),
-            attribute.attribute("loading", "lazy"),
-            attribute.class("aspect-2/3 w-full rounded-lg object-cover"),
-          ])
-        None -> element.none()
-      },
-      html.span(
-        [
-          attribute.class(
-            "font-display text-h3 font-bold group-hover:text-primary",
-          ),
-        ],
-        [html.text(musician.name)],
-      ),
-      html.span(
-        [
-          attribute.class("text-small text-muted"),
-          document.lang_if_different(language, text_language),
-        ],
-        [html.text(presentation.instrument)],
-      ),
-    ],
-  )
-}
-
-/// One musician for the home page, a different one on each day the site is
-/// built, so the home page shows them in turn without a script.
-///
-pub fn of_the_day(
-  site: Site,
-  musicians: List(Musician),
-) -> Result(Musician, Nil) {
-  case musicians {
-    [] -> Error(Nil)
-    _ -> {
-      // Not a true day count, but it grows by one each day within a month,
-      // which is all the rotation needs.
-      let day =
-        site.today.year
-        * 372
-        + calendar.month_to_int(site.today.month)
-        * 31
-        + site.today.day
-      list.drop(musicians, day % list.length(musicians)) |> list.first
-    }
-  }
-}
-
-/// A section on the about page with every musician's card.
-///
-pub fn about_section(
-  site: Site,
-  language: Language,
-  musicians: List(Musician),
-) -> Element(a) {
-  case musicians {
-    [] -> element.none()
-    _ ->
-      html.section([attribute.class("mt-16")], [
-        html.h2([attribute.class("mb-6 text-h2 font-bold")], [
-          html.text(title(language)),
-        ]),
-        cards(site, language, musicians),
-      ])
-  }
-}
-
-/// One musician on the home page: photo beside their name and instrument,
-/// linking to the whole presentation.
-///
-pub fn featured(
-  site: Site,
-  language: Language,
-  musician: Musician,
-) -> Element(a) {
-  let #(presentation, text_language) =
-    language.with_fallback(
-      language,
-      swedish: musician.swedish,
-      english: musician.english,
-    )
-
-  html.a(
-    [
-      attribute.href(route.href(site, route.Musician(musician.slug), language)),
       attribute.class(
-        "group flex max-w-xl gap-6 rounded-lg border border-base-300 bg-card p-4",
+        "group flex h-full flex-col overflow-hidden rounded-lg border border-base-300 bg-card hover:border-primary",
       ),
     ],
     [
@@ -251,13 +163,11 @@ pub fn featured(
             attribute.width(400),
             attribute.height(600),
             attribute.attribute("loading", "lazy"),
-            attribute.class(
-              "aspect-2/3 w-24 shrink-0 rounded-md object-cover md:w-32",
-            ),
+            attribute.class("aspect-2/3 w-full object-cover"),
           ])
         None -> element.none()
       },
-      html.span([attribute.class("flex flex-col justify-center gap-2")], [
+      html.span([attribute.class("flex flex-1 flex-col gap-1 p-4")], [
         html.span(
           [
             attribute.class(
@@ -268,13 +178,17 @@ pub fn featured(
         ),
         html.span(
           [
-            attribute.class("text-small text-muted"),
+            attribute.class("mb-2 text-small text-muted"),
             document.lang_if_different(language, text_language),
           ],
           [html.text(presentation.instrument)],
         ),
         html.span(
-          [attribute.class("font-semibold text-primary group-hover:underline")],
+          [
+            attribute.class(
+              "mt-auto text-small font-semibold text-primary group-hover:underline",
+            ),
+          ],
           [
             html.text(language.pick(
               language,
