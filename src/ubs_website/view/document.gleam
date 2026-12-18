@@ -8,7 +8,7 @@ import lustre/element.{type Element}
 import lustre/element/html
 import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language, English, Swedish}
-import ubs_website/data/settings.{type Settings}
+import ubs_website/data/settings.{type Settings, type Sponsor}
 import ubs_website/route.{type Route}
 import ubs_website/site.{type Site}
 import ubs_website/view/icon
@@ -66,7 +66,12 @@ pub fn view(
       footer(
         site,
         settings,
-        language.pick(language, swedish: "Kontakt", english: "Contact"),
+        contact: language.pick(language, swedish: "Kontakt", english: "Contact"),
+        support: language.pick(
+          language,
+          swedish: "Med stöd av",
+          english: "Supported by",
+        ),
       ),
     ]),
   ])
@@ -176,7 +181,12 @@ pub fn not_found(site: Site, settings: Settings) -> Element(a) {
           ),
         ],
       ),
-      footer(site, settings, "Kontakt · Contact"),
+      footer(
+        site,
+        settings,
+        contact: "Kontakt · Contact",
+        support: "Med stöd av · Supported by",
+      ),
     ]),
   ])
 }
@@ -572,10 +582,16 @@ fn language_switch(
 
 // FOOTER ----------------------------------------------------------------------
 
-/// The site footer. `heading` names the contact column in the page's language,
-/// or in both on the bilingual 404 page.
+/// The site footer. `contact` heads the contact column and `support` the
+/// sponsor strip, in the page's language, or in both on the bilingual 404
+/// page.
 ///
-fn footer(site: Site, settings: Settings, heading: String) -> Element(a) {
+fn footer(
+  site: Site,
+  settings: Settings,
+  contact contact: String,
+  support support: String,
+) -> Element(a) {
   html.footer([attribute.class("bg-neutral text-neutral-content")], [
     html.div(
       [
@@ -592,7 +608,7 @@ fn footer(site: Site, settings: Settings, heading: String) -> Element(a) {
         ]),
         html.div([attribute.class("flex flex-col gap-2")], [
           html.h2([attribute.class("label-type font-body text-muted-inverse")], [
-            html.text(heading),
+            html.text(contact),
           ]),
           html.a(
             [
@@ -614,7 +630,72 @@ fn footer(site: Site, settings: Settings, heading: String) -> Element(a) {
         ]),
       ],
     ),
+    sponsors(site, settings.sponsors, support),
   ])
+}
+
+/// The supporters below the contact details, as white logos on the dark
+/// footer, each linking to its site; a supporter without a logo by name.
+/// Uppsala kommun's brand rules ask for clear space around its logo, and for
+/// its services' names to stand apart from it: hence the wide gaps.
+///
+fn sponsors(
+  site: Site,
+  sponsors: List(Sponsor),
+  heading: String,
+) -> Element(a) {
+  case sponsors {
+    [] -> element.none()
+    _ ->
+      html.div([attribute.class("border-t border-muted-inverse/30")], [
+        html.div(
+          [
+            attribute.class(
+              "mx-auto flex max-w-5xl flex-col gap-4 px-4 py-8 md:flex-row md:items-center md:gap-12",
+            ),
+          ],
+          [
+            html.h2(
+              [attribute.class("label-type font-body text-muted-inverse")],
+              [html.text(heading)],
+            ),
+            html.ul(
+              [
+                attribute.class("flex flex-wrap items-center gap-x-12 gap-y-6"),
+              ],
+              list.map(sponsors, fn(sponsor) {
+                let content = case sponsor.logo {
+                  Some(logo) ->
+                    html.img([
+                      attribute.src(route.asset(site, logo)),
+                      attribute.alt(sponsor.name),
+                      attribute.attribute("loading", "lazy"),
+                      attribute.class("h-10 w-auto"),
+                    ])
+                  None ->
+                    html.span([attribute.class("font-semibold")], [
+                      html.text(sponsor.name),
+                    ])
+                }
+                html.li([], [
+                  case sponsor.url {
+                    Some(url) ->
+                      html.a(
+                        [
+                          attribute.href(url),
+                          attribute.class("block hover:opacity-80"),
+                        ],
+                        [content],
+                      )
+                    None -> content
+                  },
+                ])
+              }),
+            ),
+          ],
+        ),
+      ])
+  }
 }
 
 fn social_link(

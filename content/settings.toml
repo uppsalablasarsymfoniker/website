@@ -2,3 +2,17 @@ email = "info@uppsalablasarsymfoniker.se"
 facebook = "https://www.facebook.com/uppsalablasarsymfoniker/"
 instagram = "https://www.instagram.com/ubsymfoniker/"
 press_folder = "https://drive.google.com/drive/folders/1H-gnVn7DXgWxsjcAKp0fqpumXOgLVAqq"
+
+[[sponsors]]
+name = "Uppsala kommun"
+url = "https://www.uppsala.se/"
+logo = "/images/sponsors/uppsala-kommun.svg"
+
+[[sponsors]]
+name = "Uppsala kulturskola"
+url = "https://kulturskola.uppsala.se/"
+
+[[sponsors]]
+name = "Sveriges Orkesterförbund"
+url = "https://orkesterforbundet.se/"
+logo = "/images/sponsors/sveriges-orkesterforbund.svg"

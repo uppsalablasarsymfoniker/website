@@ -43,6 +43,7 @@ fn press(folder: Option(String)) -> String {
       facebook: None,
       instagram: None,
       press_folder: folder,
+      sponsors: [],
     )
 
   let press =
@@ -76,4 +77,38 @@ pub fn list_page_intro_is_optional_test() -> Nil {
 
   assert render("") == "<h1 class=\"mb-8 text-h1 font-bold\">Tävlingar</h1>"
   assert string.contains(render("<p>Resultat</p>"), "<p>Resultat</p>")
+}
+
+pub fn sponsors_show_as_logo_or_name_test() -> Nil {
+  let site =
+    site.new(
+      url: "https://example.org/ubs",
+      analytics_token: None,
+      today: calendar.Date(2026, calendar.December, 18),
+    )
+  let settings =
+    Settings(
+      email: "info@example.org",
+      phone: None,
+      postal_address: None,
+      facebook: None,
+      instagram: None,
+      press_folder: None,
+      sponsors: [
+        settings.Sponsor(
+          name: "Uppsala kommun",
+          url: Some("https://www.uppsala.se/"),
+          logo: Some("/images/sponsors/uppsala-kommun.svg"),
+        ),
+        settings.Sponsor(name: "Uppsala kulturskola", url: None, logo: None),
+      ],
+    )
+  let html = document.not_found(site, settings) |> element.to_string
+
+  assert string.contains(html, "Med stöd av · Supported by")
+  assert string.contains(
+    html,
+    "alt=\"Uppsala kommun\" class=\"h-10 w-auto\" loading=\"lazy\" src=\"/ubs/images/sponsors/uppsala-kommun.svg\"",
+  )
+  assert string.contains(html, ">Uppsala kulturskola</span>")
 }

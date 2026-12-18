@@ -416,7 +416,7 @@ collections:
   - name: data
     label: Inställningar
     description: >-
-      Föreningens kontaktuppgifter och pressmapp.
+      Föreningens kontaktuppgifter, pressmapp och sponsorer.
     format: toml
     files:
       - name: settings
@@ -439,3 +439,21 @@ collections:
             hint: >-
               Länk till mappen med pressbilder och logotyper (Google Drive,
               "Pressmaterial"). Visas under Press på kontaktsidan.
+          - name: sponsors
+            label: Sponsorer
+            label_singular: Sponsor
+            widget: list
+            required: false
+            hint: >-
+              Visas i sidfoten under "Med stöd av", i den här ordningen. Logotypen
+              ska vara vit (sidfoten är mörk), helst SVG. Utan logotyp visas namnet.
+            summary: "{{fields.name}}"
+            fields:
+              - { name: name, label: Namn, widget: string }
+              - { name: url, label: Webbplats, widget: string, required: false }
+              - name: logo
+                label: Logotyp
+                widget: image
+                required: false
+                media_folder: /assets/images/sponsors
+                public_folder: /images/sponsors

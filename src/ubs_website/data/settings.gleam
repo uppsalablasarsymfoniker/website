@@ -1,5 +1,6 @@
 // IMPORTS ---------------------------------------------------------------------
 
+import gleam/list
 import gleam/option.{type Option}
 import gleam/result
 import ubs_website/data/entry
@@ -19,7 +20,16 @@ pub type Settings {
     /// A shared folder with press photos and logos at full size. The contact
     /// page shows a press section while it is set.
     press_folder: Option(String),
+    /// Who supports the orchestra, shown in the footer in this order.
+    sponsors: List(Sponsor),
   )
+}
+
+/// A supporter: its name, a link to its site, and a white logo for the dark
+/// footer. Without a logo the name is shown as text.
+///
+pub type Sponsor {
+  Sponsor(name: String, url: Option(String), logo: Option(String))
 }
 
 // CONSTRUCTORS ----------------------------------------------------------------
@@ -32,6 +42,15 @@ pub fn load(path: String) -> Result(Settings, Error) {
   use facebook <- result.try(entry.optional_string(data, "facebook"))
   use instagram <- result.try(entry.optional_string(data, "instagram"))
   use press_folder <- result.try(entry.optional_string(data, "press_folder"))
+  use sponsors <- result.try(entry.tables(data, "sponsors"))
+  use sponsors <- result.try(
+    list.try_map(sponsors, fn(sponsor) {
+      use name <- result.try(entry.string(sponsor, "name"))
+      use url <- result.try(entry.optional_string(sponsor, "url"))
+      use logo <- result.try(entry.optional_string(sponsor, "logo"))
+      Ok(Sponsor(name:, url:, logo:))
+    }),
+  )
 
   Ok(Settings(
     email:,
@@ -40,5 +59,6 @@ pub fn load(path: String) -> Result(Settings, Error) {
     facebook:,
     instagram:,
     press_folder:,
+    sponsors:,
   ))
 }
