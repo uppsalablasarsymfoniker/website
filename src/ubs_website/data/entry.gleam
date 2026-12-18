@@ -246,16 +246,22 @@ fn numbered(
   })
 }
 
-/// A local date-time, such as a performance's start.
+/// A date with an optional time: a TOML date-time, or a bare date when the
+/// time isn't known, such as for an old concert.
 ///
-pub fn date_time(
+pub fn date_with_optional_time(
   entry: Entry,
   field: String,
-) -> Result(#(Date, TimeOfDay), Error) {
+) -> Result(#(Date, Option(TimeOfDay)), Error) {
   case tom.get(entry.fields, [field]) {
-    Ok(tom.DateTime(date:, time:, ..)) -> Ok(#(date, time))
+    Ok(tom.DateTime(date:, time:, ..)) -> Ok(#(date, Some(time)))
+    Ok(tom.Date(date)) -> Ok(#(date, None))
     Ok(_) ->
-      Error(error.ContentInvalidField(entry.path, field, "a date with a time"))
+      Error(error.ContentInvalidField(
+        entry.path,
+        field,
+        "a date, with or without a time",
+      ))
     Error(_) -> Error(error.ContentMissingField(entry.path, field))
   }
 }

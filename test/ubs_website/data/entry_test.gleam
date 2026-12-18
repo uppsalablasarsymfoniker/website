@@ -44,8 +44,10 @@ pub fn empty_string_counts_as_missing_test() -> Nil {
 pub fn date_time_accepts_cms_milliseconds_test() -> Nil {
   let assert Ok(concert) = entry.parse("concert.sv.md", concert)
   let assert Ok([first, second]) = entry.tables(concert, "performances")
-  let assert Ok(#(date, first)) = entry.date_time(first, "start")
-  let assert Ok(#(_, second)) = entry.date_time(second, "start")
+  let assert Ok(#(date, Some(first))) =
+    entry.date_with_optional_time(first, "start")
+  let assert Ok(#(_, Some(second))) =
+    entry.date_with_optional_time(second, "start")
 
   assert date == calendar.Date(2027, calendar.January, 30)
   assert first.hours == 15

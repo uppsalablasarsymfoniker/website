@@ -1,5 +1,5 @@
 import gleam/list
-import gleam/option.{None}
+import gleam/option.{None, Some}
 import gleam/string
 import gleam/time/calendar
 import lustre/element
@@ -17,7 +17,7 @@ fn render(venues: List(String)) -> String {
     |> list.index_map(fn(venue, index) {
       Performance(
         calendar.Date(2022, calendar.May, 14 + index),
-        calendar.TimeOfDay(19, 0, 0, 0),
+        Some(calendar.TimeOfDay(19, 0, 0, 0)),
         venue,
       )
     })
@@ -61,7 +61,7 @@ fn in_year(slug: String, year: Int) -> Concert {
     performances: Performances(
       first: Performance(
         calendar.Date(year, calendar.May, 1),
-        calendar.TimeOfDay(19, 0, 0, 0),
+        Some(calendar.TimeOfDay(19, 0, 0, 0)),
         "UKK",
       ),
       rest: [],
@@ -125,4 +125,38 @@ pub fn list_shows_whole_recent_years_and_links_every_year_test() -> Nil {
   assert string.contains(html, ">b25</a>")
   assert !string.contains(html, ">a19</a>")
   assert string.contains(html, "href=\"/konserter/2019/\"")
+}
+
+pub fn performance_without_time_shows_only_the_date_test() -> Nil {
+  let concert =
+    Concert(
+      slug: "gavle",
+      performances: Performances(
+        first: Performance(
+          calendar.Date(2019, calendar.June, 13),
+          None,
+          "Regementsparken, Gävle",
+        ),
+        rest: [],
+      ),
+      ticket_url: None,
+      image: None,
+      swedish: entry.Text(title: "Gävle", summary: None, body: ""),
+      english: None,
+    )
+  let site =
+    site.new(
+      url: "https://example.org",
+      analytics_token: None,
+      today: calendar.Date(2026, calendar.December, 4),
+    )
+  let html =
+    concert_view.detail_view(site, Swedish, concert)
+    |> element.fragment
+    |> element.to_string
+
+  assert string.contains(
+    html,
+    "<time datetime=\"2019-06-13\">13 juni 2019</time>",
+  )
 }

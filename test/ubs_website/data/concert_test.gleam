@@ -1,5 +1,5 @@
 import gleam/list
-import gleam/option.{None}
+import gleam/option.{None, Some}
 import gleam/time/calendar
 import simplifile
 import ubs_website/data/concert.{
@@ -13,7 +13,7 @@ fn concert(slug: String, days: List(Int)) -> Concert {
     list.map(days, fn(day) {
       Performance(
         calendar.Date(2026, calendar.November, day),
-        calendar.TimeOfDay(19, 0, 0, 0),
+        Some(calendar.TimeOfDay(19, 0, 0, 0)),
         "UKK",
       )
     })
@@ -85,7 +85,7 @@ pub fn venues_are_listed_once_in_order_test() -> Nil {
   let at = fn(day, venue) {
     Performance(
       calendar.Date(2022, calendar.May, day),
-      calendar.TimeOfDay(19, 0, 0, 0),
+      Some(calendar.TimeOfDay(19, 0, 0, 0)),
       venue,
     )
   }
@@ -114,4 +114,19 @@ pub fn past_years_are_newest_first_and_unique_test() -> Nil {
   let concerts = [on("a", 2019), on("b", 2024), on("c", 2019), on("d", 2027)]
 
   assert concert.past_years(concerts, today) == [2024, 2019]
+}
+
+pub fn performance_time_may_be_left_out_test() -> Nil {
+  let directory = "build/test-content/concerts-without-time"
+  let _ = simplifile.delete(directory)
+  let assert Ok(_) = simplifile.create_directory_all(directory)
+  let assert Ok(_) =
+    simplifile.write(
+      directory <> "/2019-06-13-gavle.sv.md",
+      "+++\ntitle = \"Gävle\"\n\n[[performances]]\nstart = 2019-06-13\nvenue = \"Regementsparken, Gävle\"\n+++\nText",
+    )
+
+  let assert Ok([gavle]) = concert.load(directory)
+  assert gavle.performances.first.time == None
+  assert gavle.performances.first.date == calendar.Date(2019, calendar.June, 13)
 }

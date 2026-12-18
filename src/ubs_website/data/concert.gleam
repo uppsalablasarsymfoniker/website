@@ -3,7 +3,7 @@
 import gleam/bool
 import gleam/int
 import gleam/list
-import gleam/option.{type Option}
+import gleam/option.{type Option, None, Some}
 import gleam/order
 import gleam/result
 import gleam/string
@@ -31,7 +31,12 @@ pub type Concert {
 /// one evening and Uppsala the next, so each has its own venue.
 ///
 pub type Performance {
-  Performance(date: Date, time: TimeOfDay, venue: String)
+  Performance(
+    date: Date,
+    /// Missing for a few old concerts whose time was never published.
+    time: Option(TimeOfDay),
+    venue: String,
+  )
 }
 
 /// A concert's performances in time order. Split into the first and the rest
@@ -61,7 +66,10 @@ pub fn load(directory: String) -> Result(List(Concert), Error) {
   use tables <- result.try(entry.tables(source, "performances"))
   use performances <- result.try(
     list.try_map(tables, fn(table) {
-      use #(date, time) <- result.try(entry.date_time(table, "start"))
+      use #(date, time) <- result.try(entry.date_with_optional_time(
+        table,
+        "start",
+      ))
       use venue <- result.try(entry.string(table, "venue"))
       Ok(Performance(date:, time:, venue:))
     }),
@@ -166,8 +174,15 @@ fn compare_first_performance(a: Concert, b: Concert) -> order.Order {
 
 fn compare_performances(a: Performance, b: Performance) -> order.Order {
   use <- order.lazy_break_tie(calendar.naive_date_compare(a.date, b.date))
-  order.break_tie(
-    int.compare(a.time.hours, b.time.hours),
-    int.compare(a.time.minutes, b.time.minutes),
-  )
+  // On the same day, a performance without a known time comes first.
+  case a.time, b.time {
+    None, None -> order.Eq
+    None, Some(_) -> order.Lt
+    Some(_), None -> order.Gt
+    Some(a_time), Some(b_time) ->
+      order.break_tie(
+        int.compare(a_time.hours, b_time.hours),
+        int.compare(a_time.minutes, b_time.minutes),
+      )
+  }
 }

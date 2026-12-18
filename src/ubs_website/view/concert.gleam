@@ -7,7 +7,9 @@ import gleam/string
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
-import ubs_website/data/concert.{type Concert, type Performances}
+import ubs_website/data/concert.{
+  type Concert, type Performance, type Performances,
+}
 import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/route
@@ -535,7 +537,7 @@ fn facts(site: Site, language: Language, concert: Concert) -> Element(a) {
           fact(language.pick(language, swedish: "När", english: "When"), {
             use performance <- list.map(concert.performance_list(concert))
             html.p([], [
-              date.date_time_view(performance.date, performance.time, language),
+              performance_time(performance, language),
             ])
           }),
           fact(language.pick(language, swedish: "Var", english: "Where"), [
@@ -553,11 +555,7 @@ fn facts(site: Site, language: Language, concert: Concert) -> Element(a) {
             {
               use performance <- list.map(concert.performance_list(concert))
               html.p([], [
-                date.date_time_view(
-                  performance.date,
-                  performance.time,
-                  language,
-                ),
+                performance_time(performance, language),
                 html.br([]),
                 html.span([attribute.class("text-muted")], [
                   html.text(performance.venue),
@@ -671,4 +669,17 @@ fn by_year(concerts: List(Concert)) -> List(#(Int, List(Concert))) {
       [] -> Error(Nil)
     }
   })
+}
+
+/// The performance's date and time, or only the date when the time isn't
+/// known.
+///
+fn performance_time(
+  performance: Performance,
+  language: Language,
+) -> Element(a) {
+  case performance.time {
+    Some(time) -> date.date_time_view(performance.date, time, language)
+    None -> date.view(performance.date, language)
+  }
 }
