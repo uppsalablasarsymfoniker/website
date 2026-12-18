@@ -16,6 +16,7 @@ import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
+import ubs_website/view/icon
 
 // PAGES -----------------------------------------------------------------------
 
@@ -657,7 +658,21 @@ fn image(
           Framed -> "aspect-video w-full bg-neutral object-contain"
         }),
       ])
-    None -> element.none()
+    // A card without an image keeps the frame, with a music icon in it, so
+    // its text lines up with the cards beside it.
+    None ->
+      case fit {
+        Framed ->
+          html.div(
+            [
+              attribute.class(
+                "flex aspect-video w-full items-center justify-center bg-base-200 text-muted",
+              ),
+            ],
+            [icon.music("size-12")],
+          )
+        Whole -> element.none()
+      }
   }
 }
 
