@@ -55,7 +55,9 @@ gleam run build   # writes dist/, runs Tailwind
 `gleam dev` (`dev/`) watches `content/`, `src/` and `assets/`, reloads open
 pages after each build, and shows a failed build over the page. Its
 dependencies are dev-only. It serves `dist/` like Cloudflare does: `/x`
-redirects to `/x/`, missing pages get `404.html`.
+redirects to `/x/`, missing pages get `404.html`. It doesn't apply `assets/_redirects`,
+which only Cloudflare reads; the build checks that every redirect lands on a
+page.
 
 `SITE_URL` sets the public address and base path; unset, the build targets
 `http://localhost:8000`. To check that links survive a base path, build with

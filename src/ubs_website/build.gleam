@@ -9,6 +9,7 @@ import ubs_website/data/concert
 import ubs_website/data/content.{type Content}
 import ubs_website/data/language.{type Language}
 import ubs_website/error.{type Error}
+import ubs_website/meta/redirects
 import ubs_website/meta/sitemap
 import ubs_website/route.{type Route}
 import ubs_website/site.{type Site}
@@ -49,6 +50,7 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     filepath.join(out, "404.html"),
     document.not_found(site, content.settings),
   ))
+  use _ <- result.try(redirects.check(out))
   let routes =
     pages
     |> list.map(fn(page) { page.0 })

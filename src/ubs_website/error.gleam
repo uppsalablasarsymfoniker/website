@@ -1,5 +1,6 @@
 // IMPORTS ---------------------------------------------------------------------
 
+import gleam/int
 import gleam/string
 import simplifile
 import tom
@@ -21,6 +22,16 @@ pub type Error {
   ContentMissingTranslation(path: String)
   ContentMissingSwedish(path: String)
   ContentConcertNameWithoutDate(path: String)
+  /// A line in `assets/_redirects` that isn't `<old> <new> [status]`.
+  RedirectMalformed(line: Int)
+  /// An old address listed twice; Cloudflare would only use the first.
+  RedirectDuplicate(line: Int, source: String)
+  /// A line in `assets/_redirects` that points at a page the build didn't
+  /// write.
+  RedirectToMissingPage(line: Int, target: String)
+  /// A line in `assets/_redirects` whose old address is now a page of its
+  /// own, which the redirect would hide.
+  RedirectHidesPage(line: Int, source: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
   AssetsCouldNotBeCopied(reason: simplifile.FileError)
@@ -61,6 +72,28 @@ pub fn to_string(error: Error) -> String {
     ContentConcertNameWithoutDate(path:) ->
       path
       <> " must be named after its first date, like 2027-01-30-januarikalaset.sv.md."
+    RedirectMalformed(line:) ->
+      "assets/_redirects, line "
+      <> int.to_string(line)
+      <> " should be `<old path> <new path> <status>`, with status 301, 302, 303, 307, 308 or 200."
+    RedirectDuplicate(line:, source:) ->
+      "assets/_redirects, line "
+      <> int.to_string(line)
+      <> ": "
+      <> source
+      <> " is already redirected on an earlier line."
+    RedirectToMissingPage(line:, target:) ->
+      "assets/_redirects, line "
+      <> int.to_string(line)
+      <> ": "
+      <> target
+      <> " is not a page on the site."
+    RedirectHidesPage(line:, source:) ->
+      "assets/_redirects, line "
+      <> int.to_string(line)
+      <> ": "
+      <> source
+      <> " is a page on the site now, so it must not be redirected."
     OutputCouldNotBeCleared(path:, reason:) ->
       "Could not remove the previous build in "
       <> path
