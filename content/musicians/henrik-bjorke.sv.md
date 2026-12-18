@@ -18,7 +18,7 @@ Det är en fantastisk orkester att spela med och jag har många favoritminnen. O
 
 ## Vilken musik tycker du är roligast att spela?
 
-Modern blåsmusik, gärna lite utmanade för både musiker och publik.
+Modern blåsmusik, gärna lite utmanande för både musiker och publik.
 
 ## Vad gör du annars?
 

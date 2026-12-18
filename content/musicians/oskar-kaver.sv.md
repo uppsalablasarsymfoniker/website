@@ -10,7 +10,7 @@ image = "/images/musicians/oskar-kaver.webp"
 
 ## Berätta om din musikaliska bakgrund!
 
-Spelade och sjöng i alla orkestar och körer jag hittade och hann med från mellanstadiet och framåt. Är egentligen trombonist och gjorde lumpen i Arméns Musikkår 2001. Har även varit sångare i OD i 10 år.
+Spelade och sjöng i alla orkestrar och körer jag hittade och hann med från mellanstadiet och framåt. Är egentligen trombonist och gjorde lumpen i Arméns Musikkår 2001. Har även varit sångare i OD i 10 år.
 
 ## Vilket är ditt bästa minne med UBS?
 

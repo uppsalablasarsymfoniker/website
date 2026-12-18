@@ -280,6 +280,10 @@ pub fn home_sections(
         ])
       [] -> element.none()
     },
+    html.section([attribute.class("mt-16 grid gap-6 md:grid-cols-2")], [
+      invitation(route.href(site, route.Join, language), home.join),
+      invitation(route.href(site, route.Booking, language), home.booking),
+    ]),
     case list.take(news, 3) {
       [] -> element.none()
       latest ->
@@ -316,10 +320,6 @@ pub fn home_sections(
           ),
         ])
     },
-    html.section([attribute.class("mt-16 grid gap-6 md:grid-cols-2")], [
-      invitation(route.href(site, route.Join, language), home.join),
-      invitation(route.href(site, route.Booking, language), home.booking),
-    ]),
   ]
 }
 

@@ -10,7 +10,7 @@ Sedan våren 2016.
 
 ## Berätta om din musikaliska bakgrund!
 
-Jag började spela klarinett på Lindesbergs kulturskola. Efter att ha växt upp med kultorskolans orkestrar och Guldsmedshyttans musikkår gjorde jag 2004 militärtjänstgöring som musiksoldat och konsertmästare i Arméns Musikkår. Under de efterföljande studieåren i Linköping spelade jag regelbundet i olika blåsorkestrar och universitetets egen symfoniorkester. I samband med flytt 2016 ifrån Linköping började jag i UBS.
+Jag började spela klarinett på Lindesbergs kulturskola. Efter att ha växt upp med kulturskolans orkestrar och Guldsmedshyttans musikkår gjorde jag 2004 militärtjänstgöring som musiksoldat och konsertmästare i Arméns Musikkår. Under de efterföljande studieåren i Linköping spelade jag regelbundet i olika blåsorkestrar och universitetets egen symfoniorkester. I samband med flytt 2016 ifrån Linköping började jag i UBS.
 
 ## Vilket är ditt bästa minne med UBS?
 

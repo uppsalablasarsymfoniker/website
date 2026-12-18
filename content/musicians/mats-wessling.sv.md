@@ -14,7 +14,7 @@ Ursprungligen klassiskt skolad klarinettist. Spelat i ett antal blåsorkestrar o
 
 ## Vilket är ditt bästa minne med UBS?
 
-Så mycket som varit bra, men konserterna med Anders Pålsson, Nils Landgren och Rigmor Gustavsson har varit enastående.
+Så mycket som varit bra, men konserterna med Anders Paulsson, Nils Landgren och Rigmor Gustafsson har varit enastående.
 
 ## Vilken musik tycker du är roligast att spela?
 
