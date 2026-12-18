@@ -186,7 +186,7 @@ migration, once it is decided what to keep.
 | Collection | Storage | Fields | Notes |
 |---|---|---|---|
 | `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the join and booking boxes (title, text, link text) · contact also: the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, booking, contact, and concerts and competitions, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
-| `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a date-time and a venue, so one concert can play in several places), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
+| `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a start and a venue, so one concert can play in several places; the start is a date-time, or a bare date for an old concert whose time was never published), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `musicians` | `content/musicians/<slug>.<locale>.md` | instrument, body (the questions as headings, answers below) · *Swedish only:* name, photo | "Möt våra musiker": current members' own presentations ([0020](decisions/0020-no-member-list.md)) |
 | `quotes` | `content/quotes/<year>-<name>.toml` | name, role, role in English (optional), text, the text's language, year, portrait, featured | "Sagt om oss". Shown newest first, then by name. Each quote stays in the language it was said in. Featured ones show on the home page. |
@@ -358,7 +358,11 @@ service or serverless function
 ### Hosting
 
 Cloudflare Workers static assets ([0016](decisions/0016-cloudflare-hosting-now.md)),
-which allow real redirects of the old WordPress URLs and custom headers.
+which allow real redirects of the old WordPress URLs and custom headers. The
+redirects are `assets/_redirects`: every old address from the WordPress
+sitemap, 301 to its new page, except former members' profiles, which hold
+names and get the not-found page. The build checks the file: each target must
+be a page it wrote, and no old address may be a page now.
 
 ## Analytics
 
@@ -444,8 +448,8 @@ Then:
 1. Export the kept content from WordPress (WP export XML, or scrape
    with Playwright) into Markdown files in the content model above.
 2. Download images, press photos, and posters into the repo.
-3. Keep URLs that are linked from elsewhere (`/konserter/`, `/sm-2019/` …)
-   or add redirects.
+3. Redirect every old URL to its new page (`assets/_redirects`, see
+   *Hosting*).
 4. Switch DNS for uppsalablasarsymfoniker.se and `ubs.nu` (domain at One.com)
    once the new site is live.
 

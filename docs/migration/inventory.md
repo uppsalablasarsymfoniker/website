@@ -25,7 +25,7 @@ uncertain ones.
 |---|---|---|---|
 | Fixed pages (home, about, join, booking, contact, English) | 7 | rework, mostly done | `content/pages/` already holds the rewritten text |
 | Concerts 2025–2027 | 8 | keep, done | `content/concerts/` |
-| Concerts 2015–2024 | 21 events | keep all; thin ones as short entries for now; the archive gets pages | `content/concerts/<date>-<slug>.sv.md` |
+| Concerts 2015–2024 | 27 concerts | keep all; thin ones as short entries; done (#7) | `content/concerts/<date>-<slug>.sv.md`, by year at `/konserter/<year>/` |
 | Concert notices, duplicates, placeholders | 14 posts | drop, fold dates and ticket links into their concerts | redirect to the concert or `/konserter/` |
 | Competition results (SM 2001 – EM 2024) | 11 competitions, ~20 posts and pages | rework: one news item per competition, dated on competition day, with a `[competition]` result, merging its result post, announcement and duplicates | `content/news/`, listed on `/tavlingar/` ([0017](../decisions/0017-competitions-as-news-with-results.md)); SM 2023 is done |
 | `/tavlingar/` pages | 4 pages | drop; the results page replaces them at the same address | `/tavlingar/` |
