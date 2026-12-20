@@ -1,6 +1,7 @@
 // IMPORTS ---------------------------------------------------------------------
 
 import filepath
+import gleam/dict
 import gleam/list
 import gleam/result
 import lustre/element.{type Element}
@@ -8,6 +9,7 @@ import simplifile
 import ubs_website/data/concert
 import ubs_website/data/content.{type Content}
 import ubs_website/data/language.{type Language}
+import ubs_website/data/video
 import ubs_website/error.{type Error}
 import ubs_website/image
 import ubs_website/meta/redirects
@@ -47,7 +49,12 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     cache: "build/images",
     out:,
   ))
-  let site = site.with_images(site, images)
+  use thumbnails <- result.try(image.process_youtube(
+    video.without_image(content.videos),
+    cache: "build/images",
+    out:,
+  ))
+  let site = site.with_images(site, dict.merge(images, thumbnails))
   let pages = pages(site, content)
   use _ <- result.try(
     list.try_each(pages, fn(page) {

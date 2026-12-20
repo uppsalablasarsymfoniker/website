@@ -493,8 +493,9 @@ collections:
         widget: image
         required: false
         hint: >-
-          En stillbild ur klippet, liggande 16:9. Den visas tills klippet
-          startas, så inget laddas från YouTube innan dess.
+          Behövs oftast inte: YouTubes egen miniatyrbild hämtas automatiskt.
+          Ladda upp en egen stillbild ur klippet, liggande 16:9, om YouTubes
+          är en titelskylt eller ser fel ut.
       - name: featured
         label: Visa på startsidan
         widget: boolean

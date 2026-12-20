@@ -132,3 +132,15 @@ pub fn youtube_address_is_an_error_naming_the_file_test() -> Nil {
       "a YouTube video ID or address",
     ))
 }
+
+pub fn without_image_lists_clips_needing_a_thumbnail_test() -> Nil {
+  let assert Ok(videos) =
+    load([
+      #("a.toml", source("A", "2018-05-26", "")),
+      #(
+        "b.toml",
+        source("B", "2018-05-26", "image = \"/images/videos/b.webp\""),
+      ),
+    ])
+  assert video.without_image(videos) == ["P5ZY_G49oSc"]
+}

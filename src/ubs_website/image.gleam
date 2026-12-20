@@ -13,7 +13,9 @@ import gleam/bit_array
 import gleam/crypto
 import gleam/dict.{type Dict}
 import gleam/int
+import gleam/io
 import gleam/list
+import gleam/option.{type Option, None, Some}
 import gleam/result
 import gleam/set
 import gleam/string
@@ -46,6 +48,12 @@ const folders = ["concerts", "news", "musicians", "press", "videos"]
 ///
 pub const widths = [480, 800, 1200]
 
+/// YouTube's thumbnails, largest first. Not every clip has the larger ones.
+/// `sddefault` and `hqdefault` are 4:3, with black bars above and below the
+/// 16:9 picture.
+///
+const youtube_qualities = ["maxresdefault", "sddefault", "hqdefault"]
+
 // BUILD -----------------------------------------------------------------------
 
 /// Read every image under `<assets>/images/<folder>/`, make its copies in
@@ -67,10 +75,10 @@ pub fn process(
           use _ <- result.try(unique_names(source, files))
           files
           |> list.try_map(fn(file) {
-            one(
+            process_file(
               filepath.join(source, file),
-              filepath.join(cache, folder),
-              filepath.join(out, "images/" <> folder),
+              cache: filepath.join(cache, folder),
+              out: filepath.join(out, "images/" <> folder),
             )
             |> result.map(fn(image) {
               #("/images/" <> folder <> "/" <> file, image)
@@ -109,11 +117,16 @@ fn is_raster(file: String) -> Bool {
   })
 }
 
-/// The copies and the size are cached under a hash of the image's bytes, so
-/// a changed image gets new copies whatever its file time, which a fresh
-/// checkout in CI resets.
+/// Measure one image and write its copies into `out`. The copies and the
+/// size are cached in `cache` under a hash of the image's bytes, so a changed
+/// image gets new copies whatever its file time, which a fresh checkout in CI
+/// resets.
 ///
-fn one(path: String, cache: String, out: String) -> Result(Image, Error) {
+pub fn process_file(
+  path: String,
+  cache cache: String,
+  out out: String,
+) -> Result(Image, Error) {
   use bytes <- result.try(
     simplifile.read_bits(path)
     |> result.map_error(error.ContentCouldNotBeRead(path, _)),
@@ -124,6 +137,10 @@ fn one(path: String, cache: String, out: String) -> Result(Image, Error) {
     |> string.lowercase
     |> string.slice(0, 16)
   use #(width, height) <- result.try(size(path, filepath.join(cache, key)))
+  use _ <- result.try(
+    simplifile.create_directory_all(out)
+    |> result.map_error(error.OutputCouldNotBeWritten(out, _)),
+  )
   let copies = list.filter(widths, fn(copy) { copy < width })
   use _ <- result.try(
     list.try_each(copies, fn(copy) {
@@ -226,4 +243,148 @@ fn run(
     let #(_, message) = failure
     error.ImageCouldNotBeRead(path, message)
   })
+}
+
+// YOUTUBE THUMBNAILS ----------------------------------------------------------
+
+/// Where a clip's downloaded thumbnail is published, from the site root.
+///
+pub fn youtube_path(youtube: String) -> String {
+  "/images/videos/youtube/" <> youtube <> ".webp"
+}
+
+/// Thumbnails for video clips without one of their own, downloaded from
+/// YouTube so editors only paste the clip's address (decision 0022).
+/// Visitors get our copy, so they contact YouTube only when they press play.
+///
+/// Each thumbnail is fetched once into `<cache>/youtube/`, cropped to 16:9,
+/// and published with its smaller copies under
+/// `<out>/images/videos/youtube/`. A thumbnail that can't be downloaded or
+/// read is left out with a message rather than failing the build: the clip
+/// shows its play button without a picture until a later build gets it.
+///
+pub fn process_youtube(
+  ids: List(String),
+  cache cache: String,
+  out out: String,
+) -> Result(Images, Error) {
+  let folder = filepath.join(cache, "youtube")
+  use _ <- result.map(
+    simplifile.create_directory_all(folder)
+    |> result.map_error(error.OutputCouldNotBeWritten(folder, _)),
+  )
+  ids
+  |> list.unique
+  |> list.filter_map(fn(youtube) {
+    case youtube_thumbnail(youtube, folder, cache, out) {
+      Some(image) -> Ok(#(youtube_path(youtube), image))
+      None -> {
+        io.println(
+          "Could not get the thumbnail of YouTube clip "
+          <> youtube
+          <> "; it is shown without one.",
+        )
+        Error(Nil)
+      }
+    }
+  })
+  |> dict.from_list
+}
+
+fn youtube_thumbnail(
+  youtube: String,
+  folder: String,
+  cache: String,
+  out: String,
+) -> Option(Image) {
+  let thumbnail = filepath.join(folder, youtube <> ".webp")
+  let published = filepath.join(out, "images/videos/youtube")
+  let made = {
+    use _ <- result.try(case simplifile.is_file(thumbnail) {
+      Ok(True) -> Ok(Nil)
+      Ok(False) | Error(_) -> download(youtube, folder, thumbnail)
+    })
+    use measured <- result.try(
+      process_file(
+        thumbnail,
+        cache: filepath.join(cache, "youtube-copies"),
+        out: published,
+      )
+      |> result.replace_error(Nil),
+    )
+    let target = filepath.join(published, youtube <> ".webp")
+    simplifile.copy_file(thumbnail, target)
+    |> result.replace(measured)
+    |> result.replace_error(Nil)
+  }
+  case made {
+    Ok(image) -> Some(image)
+    // A broken file in the cache would otherwise be used again next build.
+    Error(Nil) -> {
+      let _ = simplifile.delete(thumbnail)
+      None
+    }
+  }
+}
+
+/// Download the largest thumbnail YouTube has and save it as `thumbnail`,
+/// cropped to 16:9.
+///
+fn download(
+  youtube: String,
+  folder: String,
+  thumbnail: String,
+) -> Result(Nil, Nil) {
+  let downloaded = filepath.join(folder, youtube <> ".jpg")
+  use _ <- result.try(
+    list.find(youtube_qualities, fn(quality) {
+      shellout.command(
+        run: "curl",
+        with: [
+          "--silent",
+          "--fail",
+          "--location",
+          "--max-time",
+          "20",
+          "--output",
+          downloaded,
+          "https://i.ytimg.com/vi/" <> youtube <> "/" <> quality <> ".jpg",
+        ],
+        in: ".",
+        opt: [],
+      )
+      |> result.is_ok
+    }),
+  )
+  let cropped = {
+    use width <- result.try(header(downloaded, "width"))
+    use height <- result.try(header(downloaded, "height"))
+    let #(top, rows) = widescreen(width:, height:)
+    run(
+      "vips",
+      [
+        "crop",
+        downloaded,
+        thumbnail <> "[Q=80]",
+        "0",
+        int.to_string(top),
+        int.to_string(width),
+        int.to_string(rows),
+      ],
+      downloaded,
+    )
+  }
+  let _ = simplifile.delete(downloaded)
+  cropped |> result.replace(Nil) |> result.replace_error(Nil)
+}
+
+/// The first row and the number of rows of the 16:9 middle of an image, which
+/// is all of it when it isn't taller than 16:9.
+///
+pub fn widescreen(width width: Int, height height: Int) -> #(Int, Int) {
+  let wanted = width * 9 / 16
+  case height > wanted {
+    True -> #({ height - wanted } / 2, wanted)
+    False -> #(0, height)
+  }
 }

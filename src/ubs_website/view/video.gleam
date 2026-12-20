@@ -1,13 +1,14 @@
 //// Clips from YouTube. Each shows our own thumbnail with a play button; the
 //// link opens the clip on YouTube, and `assets/js/video.js` plays it in the
 //// page instead, from youtube-nocookie.com, so YouTube is only contacted
-//// once a visitor presses play (decision 0021).
+//// once a visitor presses play (decisions 0021 and 0022).
 
 // IMPORTS ---------------------------------------------------------------------
 
+import gleam/dict
 import gleam/int
 import gleam/list
-import gleam/option.{None, Some}
+import gleam/option.{type Option, None, Some}
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
@@ -15,6 +16,7 @@ import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/data/video.{type Video, Sinfonietta, Symphony}
+import ubs_website/image
 import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/document
@@ -186,7 +188,7 @@ fn card(
         ),
       ],
       [
-        case video.image {
+        case thumbnail(site, video) {
           Some(image) ->
             html.img([
               attribute.alt(""),
@@ -248,4 +250,20 @@ fn card(
       },
     ]),
   ])
+}
+
+/// The clip's own image, or else the thumbnail the build downloaded from
+/// YouTube, if it got one.
+///
+pub fn thumbnail(site: Site, video: Video) -> Option(String) {
+  case video.image {
+    Some(image) -> Some(image)
+    None -> {
+      let downloaded = image.youtube_path(video.youtube)
+      case dict.has_key(site.images, downloaded) {
+        True -> Some(downloaded)
+        False -> None
+      }
+    }
+  }
 }

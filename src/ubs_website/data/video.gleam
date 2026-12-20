@@ -7,14 +7,15 @@
 //// youtube = "P5ZY_G49oSc"
 //// date = 2018-05-26
 //// news = "2018-05-26-em-2018-bryssel"
-//// image = "/images/videos/2018-05-26-asphalt-cocktail.webp"
 //// featured = true
 //// ```
 ////
 //// `youtube` is the clip's ID, or its address as copied from YouTube.
 //// `ensemble = "ubsi"` marks a clip by Uppsala Blåsarsinfonietta. `news`
 //// names the news item the clip belongs to, by its file name without
-//// `.sv.md`; the clip is then shown on that item too.
+//// `.sv.md`; the clip is then shown on that item too. `image` replaces the
+//// thumbnail the build downloads from YouTube, for a clip whose own one is a
+//// title card or otherwise unsuitable.
 
 // IMPORTS ---------------------------------------------------------------------
 
@@ -42,6 +43,7 @@ pub type Video {
     ensemble: Ensemble,
     /// The slug of the news item the clip belongs to.
     news: Option(String),
+    /// Our own thumbnail, in place of YouTube's.
     image: Option(String),
     /// Shown on the home page; the newest featured clip is.
     featured: Bool,
@@ -188,6 +190,17 @@ fn is_separator(rest: String) -> Bool {
 ///
 pub fn for_news(videos: List(Video), slug: String) -> List(Video) {
   list.filter(videos, fn(video) { video.news == Some(slug) })
+}
+
+/// The YouTube IDs of the clips without an image of their own.
+///
+pub fn without_image(videos: List(Video)) -> List(String) {
+  list.filter_map(videos, fn(video) {
+    case video.image {
+      Some(_) -> Error(Nil)
+      None -> Ok(video.youtube)
+    }
+  })
 }
 
 /// The newest featured clip.

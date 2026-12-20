@@ -47,12 +47,14 @@ jobs:
       - name: Install libvips
         run: sudo apt-get update && sudo apt-get install -y --no-install-recommends libvips-tools
 
-      # Resized copies are only remade when their image changes.
+      # Resized copies are only remade when their image changes, and YouTube
+      # thumbnails are only downloaded once. A cache is never updated under
+      # its own key, so each run saves a new one and restores the latest.
       - name: Restore resized images
         uses: actions/cache@v6
         with:
           path: build/images
-          key: images-${{ hashFiles('assets/images/**') }}
+          key: images-${{ github.run_id }}
           restore-keys: images-
 
       - name: Test
