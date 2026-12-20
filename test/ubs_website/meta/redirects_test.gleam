@@ -55,3 +55,8 @@ pub fn source_without_slash_hiding_a_page_fails_test() -> Nil {
   assert redirects.check(out)
     == Error(error.RedirectHidesPage(1, "/konserter/a"))
 }
+
+pub fn splat_targets_are_not_checked_test() -> Nil {
+  setup("/en/konserter/* /en/concerts/:splat 301\n")
+  assert redirects.check(out) == Ok(Nil)
+}

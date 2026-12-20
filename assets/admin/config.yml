@@ -27,6 +27,12 @@ slug:
   encoding: ascii
   clean_accents: true
 
+# The live site, for the "View on Live Site" links. Each collection and page
+# names its path with preview_path; the English version gets /en/ in front of
+# the Swedish path, which assets/_redirects sends on to the English page.
+# Change to https://uppsalablasarsymfoniker.se when the domain moves (#15).
+site_url: https://website.uppsalablasarsymfoniker.workers.dev
+
 # Shown on the login page and in the header. The guide for new editors is
 # docs/editors.md.
 app_title: Innehållshanteringssystem
@@ -55,6 +61,7 @@ i18n:
   # from the editor's menu to translate. A locale that is off writes no file,
   # and one that is on must have its title, summary, and text.
   initial_locales: default
+  omit_default_locale_from_preview_path: true
 
 collections:
   - name: pages
@@ -69,6 +76,7 @@ collections:
       - name: home
         label: Hem
         file: content/pages/home.{{locale}}.md
+        preview_path: "/{{locale}}/"
         i18n: true
         fields:
           - { name: title, label: Titel, widget: string, i18n: true }
@@ -99,6 +107,7 @@ collections:
       - name: about
         label: Om oss
         file: content/pages/about.{{locale}}.md
+        preview_path: "/{{locale}}/om-oss/"
         i18n: true
         fields: &page_fields
           - { name: title, label: Titel, widget: string, i18n: true }
@@ -107,16 +116,19 @@ collections:
       - name: join
         label: Bli medlem
         file: content/pages/join.{{locale}}.md
+        preview_path: "/{{locale}}/bli-medlem/"
         i18n: true
         fields: *page_fields
       - name: booking
         label: Boka oss
         file: content/pages/booking.{{locale}}.md
+        preview_path: "/{{locale}}/boka-oss/"
         i18n: true
         fields: *page_fields
       - name: contact
         label: Kontakt
         file: content/pages/contact.{{locale}}.md
+        preview_path: "/{{locale}}/kontakt/"
         i18n: true
         fields:
           - { name: title, label: Titel, widget: string, i18n: true }
@@ -156,6 +168,7 @@ collections:
       - name: concerts
         label: Konserter
         file: content/pages/concerts.{{locale}}.md
+        preview_path: "/{{locale}}/konserter/"
         i18n: true
         fields: &list_page_fields
           - { name: title, label: Titel, widget: string, i18n: true }
@@ -169,6 +182,7 @@ collections:
       - name: competitions
         label: Tävlingar
         file: content/pages/competitions.{{locale}}.md
+        preview_path: "/{{locale}}/tavlingar/"
         i18n: true
         fields: *list_page_fields
 
@@ -180,6 +194,7 @@ collections:
       flyttas automatiskt till Tidigare konserter. Skriv på svenska; slå på engelska i
       redigerarens meny när du vill översätta.
     folder: content/concerts
+    preview_path: "/{{locale}}/konserter/{{slug}}/"
     slug: "{{performances.0.start | date('YYYY-MM-DD')}}-{{title}}"
     media_folder: /assets/images/concerts
     public_folder: /images/concerts
@@ -232,6 +247,7 @@ collections:
       Nyheter visas med den senaste först. Skriv på svenska; slå på engelska i
       redigerarens meny när du vill översätta.
     folder: content/news
+    preview_path: "/{{locale}}/nyheter/{{slug}}/"
     slug: "{{fields.date}}-{{title}}"
     media_folder: /assets/images/news
     public_folder: /images/news
@@ -329,6 +345,7 @@ collections:
       Presentationer som medlemmar har skrivit om sig själva. Bara nuvarande
       medlemmar, och bara med deras ja. Ta bort presentationen när någon slutar.
     folder: content/musicians
+    preview_path: "/{{locale}}/musiker/{{slug}}/"
     slug: "{{fields.name}}"
     identifier_field: name
     media_folder: /assets/images/musicians
@@ -369,6 +386,7 @@ collections:
       på Om oss med det senaste först; de som är märkta "Visa på startsidan"
       syns även där.
     folder: content/quotes
+    preview_path: "/om-oss/#sagt-om-oss"
     extension: toml
     format: toml
     slug: "{{fields.year}}-{{fields.name}}"

@@ -209,7 +209,7 @@ i18n:
 
 - **pages** — a file collection, one entry per page, file path
   `content/pages/about.{{locale}}.md`. Fields `i18n: true`, which makes every
-  locale required. The home page's boxes and the contact page's press section
+  locale required, and each page's `preview_path` links it to the live site. The home page's boxes and the contact page's press section
   are object fields; the press photo is `i18n: duplicate`, so it is chosen
   once for both languages.
 - **concerts**, **news** — folder collections, `format: toml-frontmatter`.
@@ -223,6 +223,12 @@ i18n:
 - **quotes** — a folder collection of plain TOML files (`format: toml`), no
   i18n: one entry per quote.
 - **settings** — a file collection with `format: toml`, no i18n.
+- **Live-site links** — `site_url` (the preview address until the domain
+  moves, #15) and a `preview_path` on every collection and page give each
+  entry a "View on Live Site" button (#17). The English version gets `/en/`
+  in front of the Swedish path (`/en/konserter/…`), which `assets/_redirects`
+  sends on to the English page (`/en/concerts/…`), since Sveltia can only add
+  the language code, not translate the path.
 - **Media** — `media_folder: assets/images/uploads`, `public_folder:
   /images/uploads`, with the WebP transformation from *Technology*. Concerts
   and news have their own folders, `assets/images/concerts` and

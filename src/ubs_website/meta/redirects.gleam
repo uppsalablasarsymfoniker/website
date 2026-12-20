@@ -64,8 +64,8 @@ pub fn parse(source: String) -> Result(List(Redirect), Error) {
 
 /// Every redirect in `<out>/_redirects` must lead to a page or file in `out`,
 /// none may start from a page that exists, and no old address may be listed
-/// twice. Targets on other sites, and sources with a `*`, are not checked
-/// against the pages.
+/// twice. Targets on other sites, sources with a `*`, and targets with a
+/// placeholder such as `:splat` are not checked against the pages.
 ///
 pub fn check(out: String) -> Result(Nil, Error) {
   use source <- result.try(
@@ -87,7 +87,11 @@ pub fn check(out: String) -> Result(Nil, Error) {
         False -> Error(error.RedirectHidesPage(redirect.line, redirect.source))
       },
     )
-    case external(redirect.target) || exists(out, redirect.target) {
+    case
+      external(redirect.target)
+      || string.contains(redirect.target, ":")
+      || exists(out, redirect.target)
+    {
       True -> Ok(Nil)
       False ->
         Error(error.RedirectToMissingPage(redirect.line, redirect.target))
