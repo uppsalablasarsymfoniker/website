@@ -197,9 +197,13 @@
     font-size: var(--text-small);
     line-height: 1.5;
     color: var(--warm-gray);
-    margin-top: calc(var(--space-4) * -1);
+    margin-top: var(--space-4);
     margin-bottom: var(--space-5);
   }
+  /* A note right under a section's heading tucks up towards it, and one under
+     a subheading follows it closely; one after a table or grid keeps clear. */
+  .section-header + .section-note { margin-top: calc(var(--space-4) * -1); }
+  h3 + .section-note { margin-top: 0; }
 
   .card-surface {
     background: var(--card);
@@ -821,7 +825,7 @@
     </div>
 
     <h3>Variants</h3>
-    <p class="section-note" style="margin-top:0">
+    <p class="section-note">
       The full-color logo is a single UBS&nbsp;Red fill, which is only 2.69:1 on UBS&nbsp;Black &mdash;
       below even the 3:1 floor for graphics. Use it on light surfaces only; every dark or saturated
       background takes a knockout.
@@ -846,7 +850,7 @@
     </div>
 
     <h3 style="margin-top:var(--space-6)">With the name</h3>
-    <p class="section-note" style="margin-top:0">
+    <p class="section-note">
       The mark with the name: <strong>horizontal</strong> (liggande), the name in two lines beside the mark, for
       headers, footers, letterheads and other wide spaces; <strong>vertical</strong> (st&aring;ende), the name under the
       mark and parted by the B's descender, for posters, programmes and square formats. The name is set in
