@@ -123,9 +123,9 @@ pub fn about_section(
   case musicians {
     [] -> element.none()
     _ ->
-      html.section([], [
+      html.section([attribute.class("flex flex-col gap-6")], [
         html.h2(
-          [attribute.id(section_id), attribute.class("mb-6 text-h2 font-bold")],
+          [attribute.id(section_id), attribute.class("text-h2 font-bold")],
           [html.text(title(language))],
         ),
         html.ul(

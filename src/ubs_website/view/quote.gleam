@@ -139,11 +139,11 @@ pub fn all_view(
   case quotes {
     [] -> element.none()
     _ ->
-      html.section([], [
+      html.section([attribute.class("flex flex-col gap-6")], [
         html.h2(
           [
             attribute.id("sagt-om-oss"),
-            attribute.class("mb-6 text-h2 font-bold"),
+            attribute.class("text-h2 font-bold"),
           ],
           [html.text(title(language))],
         ),

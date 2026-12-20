@@ -13,7 +13,7 @@ import gleam/order
 import gleam/string
 import gleam/time/calendar.{type Date, type TimeOfDay}
 import ubs_website/data/concert.{type Concert, type Performance}
-import ubs_website/data/language.{type Language, English, Swedish}
+import ubs_website/data/language.{type Language}
 import ubs_website/route
 import ubs_website/site.{type Site}
 
@@ -46,10 +46,8 @@ const duration = "PT2H"
 /// Where the feed is published, from the site root.
 ///
 pub fn path(language: Language) -> String {
-  case language {
-    Swedish -> "/konserter/kalender.ics"
-    English -> "/en/concerts/calendar.ics"
-  }
+  route.path(route.Concerts, language)
+  <> language.pick(language, swedish: "kalender.ics", english: "calendar.ics")
 }
 
 /// The address calendar apps subscribe to: `webcal:` makes a click on it
@@ -73,14 +71,18 @@ pub fn feed(site: Site, language: Language, concerts: List(Concert)) -> String {
     concert.upcoming(concerts, site.today)
     |> list.flat_map(fn(concert) {
       concert.performance_list(concert)
+      |> numbered
       |> list.filter(fn(performance) {
-        calendar.naive_date_compare(performance.date, site.today) != order.Lt
+        calendar.naive_date_compare({ performance.0 }.date, site.today)
+        != order.Lt
       })
-      |> list.map(fn(performance) {
-        event(site, language, concert, performance)
-      })
+      |> list.map(fn(performance) { #(concert, performance.0, performance.1) })
     })
-    |> list.flatten
+    |> list.sort(fn(a, b) { compare_start(a.1, b.1) })
+    |> list.flat_map(fn(found) {
+      let #(concert, performance, number) = found
+      event(site, language, concert, performance, number)
+    })
 
   [
     "BEGIN:VCALENDAR",
@@ -104,11 +106,37 @@ pub fn feed(site: Site, language: Language, concerts: List(Concert)) -> String {
   |> string.append("\r\n")
 }
 
+/// Each performance with its number among the concert's performances on the
+/// same day, counting from 1.
+///
+fn numbered(performances: List(Performance)) -> List(#(Performance, Int)) {
+  list.index_map(performances, fn(performance, index) {
+    let earlier =
+      list.take(performances, index)
+      |> list.count(fn(other) { other.date == performance.date })
+    #(performance, earlier + 1)
+  })
+}
+
+/// By date, then by time; a performance without a time comes first on its day.
+///
+fn compare_start(a: Performance, b: Performance) -> order.Order {
+  use <- order.lazy_break_tie(calendar.naive_date_compare(a.date, b.date))
+  case a.time, b.time {
+    None, None -> order.Eq
+    None, Some(_) -> order.Lt
+    Some(_), None -> order.Gt
+    Some(a), Some(b) ->
+      int.compare(a.hours * 60 + a.minutes, b.hours * 60 + b.minutes)
+  }
+}
+
 fn event(
   site: Site,
   language: Language,
   concert: Concert,
   performance: Performance,
+  number: Int,
 ) -> List(String) {
   let #(text, _) =
     language.with_fallback(
@@ -128,7 +156,7 @@ fn event(
   list.flatten([
     [
       "BEGIN:VEVENT",
-      "UID:" <> uid(site, concert, performance),
+      "UID:" <> uid(site, concert, performance, number),
       "DTSTAMP:" <> date(site.today) <> "T000000Z",
     ],
     start,
@@ -146,38 +174,28 @@ fn event(
   ])
 }
 
-/// The same in every build and both languages, so a calendar updates the
-/// event rather than adding another when the concert changes.
+/// The concert, the day and the performance's number that day: the same in
+/// every build and both languages, and unchanged when an editor moves the
+/// time or the venue, so a calendar updates the event rather than adding
+/// another.
 ///
-fn uid(site: Site, concert: Concert, performance: Performance) -> String {
+fn uid(
+  site: Site,
+  concert: Concert,
+  performance: Performance,
+  number: Int,
+) -> String {
   let host = case site.url {
     "https://" <> rest | "http://" <> rest -> rest
     other -> other
   }
-  let start = case performance.time {
-    Some(time) -> date_time(performance.date, time)
-    None -> date(performance.date)
-  }
   concert.slug
   <> "-"
-  <> start
+  <> date(performance.date)
   <> "-"
-  <> slugify(performance.venue)
+  <> int.to_string(number)
   <> "@"
   <> host
-}
-
-fn slugify(text: String) -> String {
-  text
-  |> string.lowercase
-  |> string.to_graphemes
-  |> list.map(fn(character) {
-    case string.contains("abcdefghijklmnopqrstuvwxyz0123456789", character) {
-      True -> character
-      False -> "-"
-    }
-  })
-  |> string.concat
 }
 
 // FORMATTING ------------------------------------------------------------------
@@ -204,6 +222,7 @@ pub fn escape(text: String) -> String {
   |> string.replace(";", "\\;")
   |> string.replace(",", "\\,")
   |> string.replace("\r\n", "\\n")
+  |> string.replace("\r", "\\n")
   |> string.replace("\n", "\\n")
 }
 

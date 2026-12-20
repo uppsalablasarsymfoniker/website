@@ -29,8 +29,8 @@ import ubs_website/view/video as video_view
 
 // VIEW ------------------------------------------------------------------------
 
-/// A general page: its title, its Markdown body, and anything the page adds
-/// after the body.
+/// A general page: its title, its Markdown body, what belongs with the body
+/// (`lead`, such as the contact details), and the sections after it.
 ///
 pub fn view(
   text: Text,

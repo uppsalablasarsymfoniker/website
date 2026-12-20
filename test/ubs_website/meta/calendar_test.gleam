@@ -79,10 +79,7 @@ pub fn each_performance_has_its_own_uid_test() -> Nil {
     |> list.filter(fn(line) { string.starts_with(line, "UID:") })
   assert list.length(uids) == 3
   assert list.unique(uids) == uids
-  assert list.contains(
-    uids,
-    "UID:2027-01-29-kalaset-20270130T150000-uppsala-konsert---kongress@example.org",
-  )
+  assert list.contains(uids, "UID:2027-01-29-kalaset-20270130-1@example.org")
 }
 
 pub fn feed_is_the_same_in_both_languages_apart_from_names_test() -> Nil {
@@ -114,4 +111,43 @@ pub fn long_lines_fold_at_75_bytes_test() -> Nil {
 pub fn subscribe_url_uses_webcal_test() -> Nil {
   assert feed.subscribe_url(site(), Swedish)
     == "webcal://example.org/konserter/kalender.ics"
+}
+
+pub fn uid_survives_a_new_time_or_venue_test() -> Nil {
+  let uids = fn(concert) {
+    feed.feed(site(), Swedish, [concert])
+    |> lines
+    |> list.filter(fn(line) { string.starts_with(line, "UID:") })
+  }
+  let base = concert()
+  let assert Performances(first:, rest: [second, ..later]) = base.performances
+  let moved =
+    Concert(
+      ..base,
+      performances: Performances(first:, rest: [
+        Performance(
+          ..second,
+          time: Some(calendar.TimeOfDay(16, 0, 0, 0)),
+          venue: "Missionskyrkan",
+        ),
+        ..later
+      ]),
+    )
+  assert uids(moved) == uids(base)
+}
+
+pub fn events_are_soonest_first_test() -> Nil {
+  let starts =
+    feed.feed(site(), Swedish, [concert()])
+    |> lines
+    |> list.filter(fn(line) {
+      string.starts_with(line, "DTSTART;TZID=")
+      || string.starts_with(line, "DTSTART;VALUE=")
+    })
+  assert starts
+    == [
+      "DTSTART;TZID=Europe/Stockholm:20270130T150000",
+      "DTSTART;TZID=Europe/Stockholm:20270130T190000",
+      "DTSTART;VALUE=DATE:20270202",
+    ]
 }
