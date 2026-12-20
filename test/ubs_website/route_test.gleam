@@ -45,5 +45,5 @@ pub fn domain_root_has_no_base_path_test() -> Nil {
 
 pub fn output_files_test() -> Nil {
   assert route.file(route.Home, Swedish) == "index.html"
-  assert route.file(route.Booking, English) == "en/book-us/index.html"
+  assert route.file(route.Contact, English) == "en/contact/index.html"
 }

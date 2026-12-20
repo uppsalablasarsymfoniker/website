@@ -241,6 +241,12 @@
 /membership-login/* / 301
 /membership-join/* / 301
 
+# The booking page became a section of the contact page.
+/boka-oss/ /kontakt/#boka-oss 301
+/boka-oss /kontakt/#boka-oss 301
+/en/book-us/ /en/contact/#book-us 301
+/en/book-us /en/contact/#book-us 301
+
 # The CMS's "View on live site" links put /en/ in front of the Swedish path
 # (site_url and preview_path in assets/admin/config.yml); these send them on
 # to the English pages.
@@ -251,5 +257,5 @@
 /en/filmklipp/ /en/videos/ 301
 /en/om-oss/ /en/about/ 301
 /en/bli-medlem/ /en/join/ 301
-/en/boka-oss/ /en/book-us/ 301
+/en/boka-oss/ /en/contact/#book-us 301
 /en/kontakt/ /en/contact/ 301

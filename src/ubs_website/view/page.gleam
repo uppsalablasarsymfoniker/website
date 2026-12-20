@@ -11,7 +11,9 @@ import ubs_website/data/concert.{type Concert}
 import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/data/news.{type NewsItem}
-import ubs_website/data/page.{type Home, type Invitation, type Press}
+import ubs_website/data/page.{
+  type Booking, type Home, type Invitation, type Press,
+}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/data/settings.{type Settings}
 import ubs_website/data/video.{type Video}
@@ -67,12 +69,14 @@ pub fn meta(text: Text, route: Route) -> Meta {
 /// A button that opens an email to the orchestra.
 ///
 pub fn email_button(settings: Settings, language: Language) -> Element(a) {
-  html.p([attribute.class("mt-8")], [
-    button_link(
-      "mailto:" <> settings.email,
-      language.pick(language, swedish: "Mejla oss", english: "Email us"),
-    ),
-  ])
+  html.p([attribute.class("mt-8")], [email_link(settings, language)])
+}
+
+fn email_link(settings: Settings, language: Language) -> Element(a) {
+  button_link(
+    "mailto:" <> settings.email,
+    language.pick(language, swedish: "Mejla oss", english: "Email us"),
+  )
 }
 
 /// A link styled as the site's primary button.
@@ -87,6 +91,39 @@ fn button_link(href: String, label: String) -> Element(a) {
     ],
     [html.text(label)],
   )
+}
+
+/// The booking section on the contact page, which the home page's booking
+/// box links to: the editors' text and a button to email the orchestra.
+///
+pub fn booking_section(
+  settings: Settings,
+  language: Language,
+  booking: Booking,
+) -> Element(a) {
+  html.section(
+    [
+      attribute.id(booking_id(language)),
+      attribute.class(
+        "mt-16 flex max-w-(--container-prose) scroll-mt-8 flex-col gap-6",
+      ),
+    ],
+    [
+      html.h2([attribute.class("text-h2 font-bold")], [
+        html.text(booking.title),
+      ]),
+      document.prose([], booking.text),
+      html.p([], [email_link(settings, language)]),
+    ],
+  )
+}
+
+/// The booking section's id. `assets/_redirects` sends `/boka-oss/` to
+/// `/kontakt/#boka-oss` and `/en/book-us/` to `/en/contact/#book-us`, so the
+/// two must match.
+///
+fn booking_id(language: Language) -> String {
+  language.pick(language, swedish: "boka-oss", english: "book-us")
 }
 
 /// The press section on the contact page, shown while the settings name a
@@ -105,7 +142,9 @@ pub fn press_section(
       html.section(
         [
           attribute.id("press"),
-          attribute.class("mt-16 flex max-w-(--container-prose) flex-col gap-6"),
+          attribute.class(
+            "mt-16 flex max-w-(--container-prose) scroll-mt-8 flex-col gap-6",
+          ),
         ],
         [
           html.h2([attribute.class("text-h2 font-bold")], [
@@ -291,7 +330,10 @@ pub fn home_sections(
     },
     html.section([attribute.class("mt-16 grid gap-6 md:grid-cols-2")], [
       invitation(route.href(site, route.Join, language), home.join),
-      invitation(route.href(site, route.Booking, language), home.booking),
+      invitation(
+        route.href(site, route.Contact, language) <> "#" <> booking_id(language),
+        home.booking,
+      ),
     ]),
     case video.featured(videos) {
       Error(Nil) -> element.none()

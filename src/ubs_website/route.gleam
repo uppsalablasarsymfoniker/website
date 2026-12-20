@@ -14,7 +14,6 @@ pub type Route {
   Home
   About
   Join
-  Booking
   Contact
   Concerts
   Concert(slug: String)
@@ -45,8 +44,6 @@ pub fn path(route: Route, language: Language) -> String {
     About, English -> "about/"
     Join, Swedish -> "bli-medlem/"
     Join, English -> "join/"
-    Booking, Swedish -> "boka-oss/"
-    Booking, English -> "book-us/"
     Contact, Swedish -> "kontakt/"
     Contact, English -> "contact/"
     Concerts, Swedish -> "konserter/"

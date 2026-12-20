@@ -18,7 +18,6 @@ pub type Pages {
     home: Translated(Home),
     about: Translated(Text),
     join: Translated(Text),
-    booking: Translated(Text),
     contact: Translated(Contact),
     concerts: Translated(Text),
     competitions: Translated(Text),
@@ -37,10 +36,18 @@ pub type Invitation {
   Invitation(title: String, text: String, action: String)
 }
 
-/// The contact page, with its press section.
+/// The contact page, with its sections on booking the orchestra and for the
+/// press.
 ///
 pub type Contact {
-  Contact(text: Text, press: Press)
+  Contact(text: Text, booking: Booking, press: Press)
+}
+
+/// The booking section's heading and text (HTML from Markdown). The email
+/// address comes from the settings.
+///
+pub type Booking {
+  Booking(title: String, text: String)
 }
 
 /// The press section's text (HTML from Markdown), the words that lead into
@@ -65,22 +72,12 @@ pub fn load(directory: String) -> Result(Pages, Error) {
   use home <- result.try(read(directory, "home", home))
   use about <- result.try(read(directory, "about", entry.text))
   use join <- result.try(read(directory, "join", entry.text))
-  use booking <- result.try(read(directory, "booking", entry.text))
   use contact <- result.try(read(directory, "contact", contact))
   use concerts <- result.try(read(directory, "concerts", entry.text))
   use competitions <- result.try(read(directory, "competitions", entry.text))
   use videos <- result.try(read(directory, "videos", entry.text))
 
-  Ok(Pages(
-    home:,
-    about:,
-    join:,
-    booking:,
-    contact:,
-    concerts:,
-    competitions:,
-    videos:,
-  ))
+  Ok(Pages(home:, about:, join:, contact:, concerts:, competitions:, videos:))
 }
 
 fn read(
@@ -111,8 +108,15 @@ fn invitation(source: Entry) -> Result(Invitation, Error) {
 
 fn contact(source: Entry) -> Result(Contact, Error) {
   use text <- result.try(entry.text(source))
+  use booking <- result.try(table(source, "booking", booking))
   use press <- result.try(table(source, "press", press))
-  Ok(Contact(text:, press:))
+  Ok(Contact(text:, booking:, press:))
+}
+
+fn booking(source: Entry) -> Result(Booking, Error) {
+  use title <- result.try(entry.string(source, "title"))
+  use text <- result.try(entry.string(source, "text"))
+  Ok(Booking(title:, text: entry.markdown_to_html(text)))
 }
 
 fn press(source: Entry) -> Result(Press, Error) {

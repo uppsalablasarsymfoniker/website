@@ -13,8 +13,10 @@ pub fn page_without_english_fails_test() -> Nil {
     == Error(error.ContentMissingTranslation(directory <> "/home.en.md"))
 }
 
-pub fn contact_page_needs_its_press_section_test() -> Nil {
-  let directory = "build/test-content/pages-press"
+fn load_with_contact(
+  contact: String,
+) -> #(String, Result(page.Pages, error.Error)) {
+  let directory = "build/test-content/pages-contact"
   let _ = simplifile.delete(directory)
   let assert Ok(_) = simplifile.create_directory_all(directory)
   let plain = "+++\ntitle = \"Sida\"\n+++\nText"
@@ -30,9 +32,22 @@ pub fn contact_page_needs_its_press_section_test() -> Nil {
   write("home", home)
   write("about", plain)
   write("join", plain)
-  write("booking", plain)
-  write("contact", plain)
+  write("contact", contact)
+  #(directory, page.load(directory))
+}
 
-  assert page.load(directory)
+pub fn contact_page_needs_its_booking_section_test() -> Nil {
+  let #(directory, loaded) =
+    load_with_contact("+++\ntitle = \"Kontakt\"\n+++\nText")
+  assert loaded
+    == Error(error.ContentMissingField(directory <> "/contact.sv.md", "booking"))
+}
+
+pub fn contact_page_needs_its_press_section_test() -> Nil {
+  let #(directory, loaded) =
+    load_with_contact(
+      "+++\ntitle = \"Kontakt\"\n\n[booking]\ntitle = \"Boka oss\"\ntext = \"Hör av dig.\"\n+++\nText",
+    )
+  assert loaded
     == Error(error.ContentMissingField(directory <> "/contact.sv.md", "press"))
 }

@@ -3,7 +3,7 @@ import gleam/string
 import gleam/time/calendar
 import lustre/element
 import ubs_website/data/entry
-import ubs_website/data/language.{Swedish}
+import ubs_website/data/language.{English, Swedish}
 import ubs_website/data/page as page_data
 import ubs_website/data/settings.{Settings}
 import ubs_website/site
@@ -111,4 +111,26 @@ pub fn sponsors_show_as_logo_or_name_test() -> Nil {
     "alt=\"Uppsala kommun\" class=\"h-10 w-auto\" loading=\"lazy\" src=\"/ubs/images/sponsors/uppsala-kommun.svg\"",
   )
   assert string.contains(html, ">Uppsala kulturskola</span>")
+}
+
+pub fn booking_section_ids_match_the_redirects_test() -> Nil {
+  let settings =
+    Settings(
+      email: "info@example.org",
+      phone: None,
+      postal_address: None,
+      facebook: None,
+      instagram: None,
+      press_folder: None,
+      sponsors: [],
+    )
+  let booking = page_data.Booking(title: "Boka oss", text: "<p>Hör av dig.</p>")
+  let render = fn(language) {
+    page.booking_section(settings, language, booking) |> element.to_string
+  }
+
+  // assets/_redirects: /boka-oss/ and /en/book-us/ point at these.
+  assert string.contains(render(Swedish), "id=\"boka-oss\"")
+  assert string.contains(render(English), "id=\"book-us\"")
+  assert string.contains(render(Swedish), "href=\"mailto:info@example.org\"")
 }

@@ -102,7 +102,7 @@ collections:
             label: Rutan "Boka oss"
             widget: object
             i18n: true
-            hint: Rutan längst ner på startsidan som länkar till Boka oss.
+            hint: Rutan på startsidan som länkar till Boka oss på kontaktsidan.
             fields: *invitation_fields
       - name: about
         label: Om oss
@@ -119,12 +119,6 @@ collections:
         preview_path: "/{{locale}}/bli-medlem/"
         i18n: true
         fields: *page_fields
-      - name: booking
-        label: Boka oss
-        file: content/pages/booking.{{locale}}.md
-        preview_path: "/{{locale}}/boka-oss/"
-        i18n: true
-        fields: *page_fields
       - name: contact
         label: Kontakt
         file: content/pages/contact.{{locale}}.md
@@ -134,6 +128,16 @@ collections:
           - { name: title, label: Titel, widget: string, i18n: true }
           - *summary_field
           - { name: body, label: Text, widget: markdown, i18n: true }
+          - name: booking
+            label: Boka oss
+            widget: object
+            i18n: true
+            hint: >-
+              Avsnittet om att boka orkestern, som startsidans ruta "Boka oss"
+              länkar till. En knapp för att mejla läggs till efter texten.
+            fields:
+              - { name: title, label: Rubrik, widget: string, i18n: true }
+              - { name: text, label: Text, widget: markdown, i18n: true }
           - name: press
             label: Press
             widget: object

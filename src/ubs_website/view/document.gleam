@@ -37,7 +37,6 @@ const navigation = [
   route.Videos,
   route.About,
   route.Join,
-  route.Booking,
   route.Contact,
 ]
 
@@ -118,7 +117,6 @@ pub fn full_title(meta: Meta) -> String {
     route.Home -> site_name
     route.About
     | route.Join
-    | route.Booking
     | route.Contact
     | route.Concerts
     | route.Concert(_)
@@ -483,7 +481,7 @@ fn header(
             html.ul(
               [
                 attribute.class(
-                  "flex flex-wrap items-center gap-x-4 gap-y-1 lg:gap-x-6",
+                  "flex flex-wrap items-center gap-x-4 gap-y-1 lg:gap-x-5",
                 ),
               ],
               list.map(navigation, fn(target) {
@@ -537,7 +535,6 @@ fn section(route: Route) -> Route {
     route.Home
     | route.About
     | route.Join
-    | route.Booking
     | route.Contact
     | route.Concerts
     | route.News
@@ -556,8 +553,6 @@ fn nav_label(target: Route, language: Language) -> String {
     route.About -> language.pick(language, swedish: "Om oss", english: "About")
     route.Join ->
       language.pick(language, swedish: "Bli medlem", english: "Join")
-    route.Booking ->
-      language.pick(language, swedish: "Boka oss", english: "Book us")
     route.Contact ->
       language.pick(language, swedish: "Kontakt", english: "Contact")
     route.Competitions ->

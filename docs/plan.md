@@ -92,7 +92,7 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 
 | Content | Swedish | English |
 |---|---|---|
-| General pages (home, about, join, booking, contact) | required | **required** — the CMS won't save without it, and the build fails without it |
+| General pages (home, about, join, contact) | required | **required** — the CMS won't save without it, and the build fails without it |
 | Concerts, news | required | optional |
 | UI text (navigation, labels, dates) | in code | in code |
 
@@ -115,7 +115,6 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 | `/` | `/en/` |
 | `/om-oss/` | `/en/about/` |
 | `/bli-medlem/` | `/en/join/` |
-| `/boka-oss/` | `/en/book-us/` |
 | `/kontakt/` | `/en/contact/` |
 | `/konserter/`, `/konserter/<slug>/` | `/en/concerts/`, `/en/concerts/<slug>/` |
 | `/nyheter/`, `/nyheter/<slug>/` | `/en/news/`, `/en/news/<slug>/` |
@@ -187,7 +186,7 @@ migration, once it is decided what to keep.
 
 | Collection | Storage | Fields | Notes |
 |---|---|---|---|
-| `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the join and booking boxes (title, text, link text) · contact also: the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, booking, contact, and concerts, competitions and videos, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
+| `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the join and booking boxes (title, text, link text) · contact also: the booking section (heading, text) and the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, contact, and concerts, competitions and videos, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a start and a venue, so one concert can play in several places; the start is a date-time, or a bare date for an old concert whose time was never published), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `musicians` | `content/musicians/<slug>.<locale>.md` | instrument, body (the questions as headings, answers below) · *Swedish only:* name, photo | "Möt våra musiker": current members' own presentations ([0020](decisions/0020-no-member-list.md)) |
@@ -291,7 +290,7 @@ How it is set up:
 ## Pages
 
 Header: the logo with the name in two lines of capitals beside the mark (white in the footer), navigation (Konserter, Nyheter, Tävlingar, Filmklipp,
-Om oss, Bli medlem, Boka oss, Kontakt), language switch. On narrow screens the navigation wraps
+Om oss, Bli medlem, Kontakt), language switch. On narrow screens the navigation wraps
 below the logo; no JavaScript menu.
 Footer: contact details and social links from `settings`, and below them the sponsors ("Med stöd av") as white logos, or by name when there is no logo (`assets/images/sponsors/README.md` lists the sources).
 
@@ -308,8 +307,7 @@ Footer: contact details and social links from `settings`, and below them the spo
 | Om oss | Body from `pages/about`; "Möt våra musiker" (`#musiker`), a card per musician with photo, name, instrument and a "Läs presentationen" link; every "Sagt om oss" quote as its own card, dealt alternately into two columns so they read left to right while each column stacks without gaps, in a full-width panel that scrolls by itself (`#sagt-om-oss`) |
 | Musician | `/musiker/<slug>/`: photo, name, instrument and the whole presentation, with a link back to the about page's "Möt våra musiker" (`#musiker`). Not in the menu; highlights Om oss |
 | Bli medlem | Body from `pages/join`; contact link |
-| Boka oss | Body from `pages/booking`; contact link |
-| Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
+| Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Boka oss section (`#boka-oss`) with an email button, which the old booking page redirects to ([0024](decisions/0024-booking-on-contact-page.md)); a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
 | 404 | Both languages on one page, with links home |
 | Grafisk profil | `/grafisk-profil/`: `docs/ubs-profile.html` as it is, with its logos, for the board and designers. Not in the menu |
 

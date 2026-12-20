@@ -174,15 +174,13 @@ fn pages(
       quote_view.all_view(site, language, content.quotes),
     ]),
     general(route.Join, pages.join, [page.email_button(settings, language)]),
-    general(route.Booking, pages.booking, [
-      page.email_button(settings, language),
-    ]),
     {
       let contact = language.get(pages.contact, language)
       render(
         page.meta(contact.text, route.Contact),
         page.view(contact.text, [
           page.contact_details(settings, language),
+          page.booking_section(settings, language, contact.booking),
           page.press_section(site, settings, language, contact.press),
         ]),
       )
