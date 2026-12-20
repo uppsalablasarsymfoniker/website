@@ -289,7 +289,7 @@ How it is set up:
 
 ## Pages
 
-Header: logo and name, navigation (Konserter, Nyheter, Om oss, Bli medlem,
+Header: the logo with the name in two lines of capitals beside the mark (white in the footer), navigation (Konserter, Nyheter, Om oss, Bli medlem,
 Boka oss, Kontakt), language switch. On narrow screens the navigation wraps
 below the logo; no JavaScript menu.
 Footer: contact details and social links from `settings`, and below them the sponsors ("Med stöd av") as white logos, or by name when there is no logo (`assets/images/sponsors/README.md` lists the sources).

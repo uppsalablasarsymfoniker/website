@@ -337,16 +337,17 @@ fn font_preloads(site: Site) -> Element(a) {
   )
 }
 
-/// A decorative logo: the site name always sits beside it. The width and
-/// height are the SVG's proportions (viewBox 94.25 × 65.52), so the browser
-/// reserves the space before the file arrives; `class` sets the size.
+/// The logo with the name in two lines of capitals beside the mark, as one
+/// outlined image; the name is its alt text. The width and height are the
+/// SVG's proportions (viewBox 296.96 × 66.52), so the browser reserves the
+/// space before the file arrives; `class` sets the size.
 ///
 fn logo(site: Site, file: String, class: String) -> Element(a) {
   html.img([
     attribute.src(route.asset(site, "/images/" <> file)),
-    attribute.width(94),
-    attribute.height(66),
-    attribute.alt(""),
+    attribute.width(297),
+    attribute.height(67),
+    attribute.alt(site_name),
     attribute.class(class),
   ])
 }
@@ -441,18 +442,11 @@ fn header(
             attribute.class("flex flex-1 items-center"),
           ],
           [
-            // The logo with the name in two lines of capitals beside the mark;
-            // the name is the image's alt text.
-            html.img([
-              attribute.src(route.asset(
-                site,
-                "/images/ubs-logotyp-liggande-versaler.svg",
-              )),
-              attribute.alt(site_name),
-              attribute.width(297),
-              attribute.height(67),
-              attribute.class("h-14 w-auto md:h-18"),
-            ]),
+            logo(
+              site,
+              "ubs-logotyp-liggande-versaler.svg",
+              "h-14 w-auto md:h-18",
+            ),
           ],
         ),
         // On narrow screens the menu wraps onto its own rows below the logo
@@ -607,12 +601,11 @@ fn footer(
         ),
       ],
       [
-        html.div([attribute.class("flex items-center gap-3")], [
-          logo(site, "ubs-logo-white.svg", "h-10 w-auto"),
-          html.span([attribute.class("font-display text-h3")], [
-            html.text(site_name),
-          ]),
-        ]),
+        logo(
+          site,
+          "ubs-logotyp-liggande-versaler-vit.svg",
+          "h-14 w-auto self-start",
+        ),
         html.div([attribute.class("flex flex-col gap-2")], [
           html.h2([attribute.class("label-type font-body text-muted-inverse")], [
             html.text(contact),
