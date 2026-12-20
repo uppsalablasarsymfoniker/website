@@ -62,7 +62,7 @@ Never ship these four; each fails WCAG AA:
 
 Large-text-only (24px+, or 19px+ bold): brass ↔ dark red, 3.83:1.
 
-Safe at any size, on the two text surfaces `bg-base-100` and `bg-base-200`: `text-base-content` (16.42 / 15.03), `text-primary` (6.10 / 5.58), `text-muted` (5.48 / 5.01). Also `text-base-100` or `text-accent` on `bg-neutral` (16.4:1, 7.2:1).
+Safe at any size, on the two text surfaces `bg-base-100` and `bg-base-200`: `text-base-content` (16.42 / 15.03), `text-primary` (6.10 / 5.58), `text-muted` (5.48 / 5.01). Also `text-base-100` or `text-accent` on `bg-neutral` (16.4:1, 7.2:1). And `text-primary-content` on `bg-primary` (6.46) or `bg-primary-hover` (9.21).
 
 `bg-base-300` is a **border**, not a text surface — the profile assigns it to hairlines and input borders, and it is not rated for text. Dark text on it is dimmer than the figures above (`text-muted` is 4.29:1 there, below AA). If a design needs a filled panel, use `bg-base-200`.
 
@@ -110,11 +110,11 @@ Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon
 
 - `size-5` (20px) beside text, `aria-hidden`.
 - `size-6` (24px) when alone, inside a tap area of at least `size-10` (40px), and the link carries an `aria-label` naming where it leads.
-- **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video object-cover` thumbnail, holding a `size-6` play icon in `text-primary-content`; `group-hover:bg-primary-hover group-focus-visible:bg-primary-hover`. The whole thumbnail is the link. This is the site's only shadow. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
+- **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video` frame that the still fills (`size-full object-cover`), holding a `size-6 translate-x-0.5` play icon in `text-primary-content` (the nudge centres the triangle optically); `group-hover:bg-primary-hover group-focus-visible:bg-primary-hover`. The whole thumbnail is the link. It is the only shadow in the website's pages. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
 
 ## Radius
 
-Three steps, mapped onto Tailwind's radius utilities: `rounded-sm` 4px (buttons, inputs, tabs) · `rounded-md` 6px (badges, chips, insets) · `rounded-lg` 10px (cards, panels). `rounded-lg` is overridden from Tailwind's 8px default in `src/app.css`. `rounded-full` is for circular elements only (discs, dots, avatars). Other radius utilities are off-scale.
+Three steps, mapped onto Tailwind's radius utilities: `rounded-sm` 4px (buttons, inputs, tags) · `rounded-md` 6px (images, small panels, insets) · `rounded-lg` 10px (cards, panels, larger images). `rounded-lg` is overridden from Tailwind's 8px default in `src/app.css`. `rounded-full` is for circular elements only (discs, dots, avatars). Other radius utilities are off-scale.
 
 ## Language
 
