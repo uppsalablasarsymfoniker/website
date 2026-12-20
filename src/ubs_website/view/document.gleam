@@ -437,14 +437,21 @@ fn header(
         html.a(
           [
             attribute.href(route.href(site, route.Home, language)),
-            // Grows from nothing, so on narrow screens the name breaks onto two
-            // lines instead of pushing the language switch onto a row alone.
-            attribute.class("flex flex-1 items-center gap-3"),
+            // Grows to fill the row, keeping the language switch at its end.
+            attribute.class("flex flex-1 items-center"),
           ],
           [
-            logo(site, "ubs-logo.svg", "h-10 w-auto md:h-12"),
-            html.span([attribute.class("font-display text-h3 font-bold")], [
-              html.text(site_name),
+            // The logo with the name in two lines of capitals beside the mark;
+            // the name is the image's alt text.
+            html.img([
+              attribute.src(route.asset(
+                site,
+                "/images/ubs-logotyp-liggande-versaler.svg",
+              )),
+              attribute.alt(site_name),
+              attribute.width(297),
+              attribute.height(67),
+              attribute.class("h-14 w-auto md:h-18"),
             ]),
           ],
         ),
