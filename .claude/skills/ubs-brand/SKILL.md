@@ -113,6 +113,14 @@ Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon
 - `size-6` (24px) when alone, inside a tap area of at least `size-10` (40px), and the link carries an `aria-label` naming where it leads.
 - **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video` frame that the still fills (`size-full object-cover`), holding a `size-6 translate-x-0.5` play icon in `text-primary-content` (the nudge centres the triangle optically); `group-hover:bg-primary-hover group-focus-visible:bg-primary-hover`. The whole thumbnail is the link. It is the only shadow in the website's pages. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
 
+## Buttons and text on photos (profile §09)
+
+- **Primary button:** `bg-primary text-primary-content rounded-sm px-5 py-2 font-semibold hover:bg-primary-hover`.
+- **Secondary button** (beside a primary): same size, `text-primary ring-2 ring-inset ring-primary`, and on hover `hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content`.
+- **Card links:** every hover change (border, title colour) also on `focus-visible` / `group-focus-visible`.
+- **Text on a photo:** `text-neutral-content` on a `neutral` overlay at least 65% opaque wherever the text sits (opacity on `neutral` is for overlays only). If the text would cover the photo's subject, put it on a `bg-neutral` band under the photo instead.
+- **Banner photos** fill their frame with `object-cover` and may set a focal point with `object-[x_y]`, the one allowed arbitrary value.
+
 ## Radius
 
 Three steps, mapped onto Tailwind's radius utilities: `rounded-sm` 4px (buttons, inputs, tags) · `rounded-md` 6px (images, small panels, insets) · `rounded-lg` 10px (cards, panels, larger images). `rounded-lg` is overridden from Tailwind's 8px default in `src/app.css`. `rounded-full` is for circular elements only (discs, dots, avatars). Other radius utilities are off-scale.

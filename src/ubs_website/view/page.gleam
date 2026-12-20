@@ -109,7 +109,7 @@ pub fn banner(site: Site, banner: Banner) -> Element(a) {
         html.div(
           [
             attribute.class(
-              "absolute inset-0 hidden bg-linear-to-tl from-neutral/90 via-neutral/40 to-transparent xl:block",
+              "absolute inset-0 hidden bg-linear-to-tl from-neutral/90 via-neutral/65 via-45% to-transparent xl:block",
             ),
             attribute.aria_hidden(True),
           ],
@@ -190,15 +190,16 @@ fn button_link(href: String, label: String) -> Element(a) {
   )
 }
 
-/// The secondary button beside a primary one: outlined in UBS Red, filled on
-/// hover. The outline is an inset ring, so it is as tall as the primary.
+/// The secondary button beside a primary one: outlined in UBS Red, filled
+/// with Dark Red on hover, as hover is Dark Red everywhere. The outline is an
+/// inset ring, so the button is as tall as the primary.
 ///
 fn outline_button_link(href: String, label: String) -> Element(a) {
   html.a(
     [
       attribute.href(href),
       attribute.class(
-        "inline-block rounded-sm px-5 py-2 font-semibold text-primary ring-2 ring-primary ring-inset hover:bg-primary hover:text-primary-content",
+        "inline-block rounded-sm px-5 py-2 font-semibold text-primary ring-2 ring-primary ring-inset hover:bg-primary-hover hover:text-primary-content hover:ring-primary-hover",
       ),
     ],
     [html.text(label)],
