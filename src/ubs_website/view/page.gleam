@@ -118,9 +118,7 @@ pub fn booking_section(
   )
 }
 
-/// The booking section's id. `assets/_redirects` sends `/boka-oss/` to
-/// `/kontakt/#boka-oss` and `/en/book-us/` to `/en/contact/#book-us`, so the
-/// two must match.
+/// The booking section's id, which the home page's booking box links to.
 ///
 fn booking_id(language: Language) -> String {
   language.pick(language, swedish: "boka-oss", english: "book-us")

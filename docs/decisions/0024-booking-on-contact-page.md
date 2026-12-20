@@ -12,8 +12,8 @@ header shrank the logo from 72px to about 54px high.
 
 Booking the orchestra is a kind of contact. The booking text becomes a
 section (`#boka-oss`, `#book-us`) on the contact page, with its own email
-button. The home page's booking box links to that section, and the old
-`/boka-oss/` and `/en/book-us/` addresses redirect to it. The menu has
+button. The home page's booking box links to that section. Nothing else linked
+the booking page yet, so its old address is not redirected. The menu has
 seven items: Konserter, Nyheter, Tävlingar, Filmklipp, Om oss, Bli medlem,
 Kontakt.
 

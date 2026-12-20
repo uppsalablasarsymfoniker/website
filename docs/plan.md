@@ -307,7 +307,7 @@ Footer: contact details and social links from `settings`, and below them the spo
 | Om oss | Body from `pages/about`; "Möt våra musiker" (`#musiker`), a card per musician with photo, name, instrument and a "Läs presentationen" link; every "Sagt om oss" quote as its own card, dealt alternately into two columns so they read left to right while each column stacks without gaps, in a full-width panel that scrolls by itself (`#sagt-om-oss`) |
 | Musician | `/musiker/<slug>/`: photo, name, instrument and the whole presentation, with a link back to the about page's "Möt våra musiker" (`#musiker`). Not in the menu; highlights Om oss |
 | Bli medlem | Body from `pages/join`; contact link |
-| Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Boka oss section (`#boka-oss`) with an email button, which the old booking page redirects to ([0024](decisions/0024-booking-on-contact-page.md)); a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
+| Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Boka oss section (`#boka-oss`) with an email button, which the home page's booking box links to ([0024](decisions/0024-booking-on-contact-page.md)); a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
 | 404 | Both languages on one page, with links home |
 | Grafisk profil | `/grafisk-profil/`: `docs/ubs-profile.html` as it is, with its logos, for the board and designers. Not in the menu |
 

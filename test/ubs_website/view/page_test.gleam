@@ -113,7 +113,7 @@ pub fn sponsors_show_as_logo_or_name_test() -> Nil {
   assert string.contains(html, ">Uppsala kulturskola</span>")
 }
 
-pub fn booking_section_ids_match_the_redirects_test() -> Nil {
+pub fn booking_section_has_an_id_per_language_test() -> Nil {
   let settings =
     Settings(
       email: "info@example.org",
@@ -129,7 +129,6 @@ pub fn booking_section_ids_match_the_redirects_test() -> Nil {
     page.booking_section(settings, language, booking) |> element.to_string
   }
 
-  // assets/_redirects: /boka-oss/ and /en/book-us/ point at these.
   assert string.contains(render(Swedish), "id=\"boka-oss\"")
   assert string.contains(render(English), "id=\"book-us\"")
   assert string.contains(render(Swedish), "href=\"mailto:info@example.org\"")
