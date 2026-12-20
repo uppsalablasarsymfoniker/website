@@ -38,7 +38,7 @@ uncertain ones.
 | Member presentations (2018), current members | 4 posts with text | keep, with photos: Henrik Björke, Oskar Kåver, Mats Wessling, Niklas Wahlström | "Möt våra musiker" ([0020](../decisions/0020-no-member-list.md)), done in #38 |
 | Other member profiles (2018) | 46 posts, ~75 images | drop: former members, or no text | redirect to `/om-oss/` |
 | Photo gallery (2018) | 1 page, 20 photos | drop the page; maybe reuse a few photos with consent | — |
-| Videos | 8 YouTube videos, 1 playlist, all on the orchestra's channel | kept: 19 clips from the newer site, in `content/videos/` ([0021](../decisions/0021-video-clips.md)) | `/filmklipp/` and the competition news items |
+| Videos | 8 YouTube videos, 1 playlist, all on the orchestra's channel | kept: 19 clips from the newer site, in `content/videos/` ([0022](../decisions/0022-youtube-thumbnails-at-build.md)) | `/filmklipp/` and the competition news items |
 | Leftovers (membership plugin, `test`, home drafts, repertoire) | 10 pages | drop | redirect to `/` or let them 404 |
 
 The concert and competitions files were written before decision 0017 and
@@ -116,4 +116,4 @@ press photos); check their licences before reuse.
 
 - #7 migrates what is kept, using these tables.
 - #14 builds the redirects from the *Redirects* sections.
-- Videos are shown as decided in [0021](../decisions/0021-video-clips.md).
+- Videos are shown as decided in [0022](../decisions/0022-youtube-thumbnails-at-build.md).

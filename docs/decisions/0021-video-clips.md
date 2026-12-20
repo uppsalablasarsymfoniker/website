@@ -1,6 +1,6 @@
 # 0021. Video clips as a collection, played on request
 
-Status: Accepted · 2026-12-20 · Supersedes [0014](0014-video-embeds.md)
+Status: Superseded by [0022](0022-youtube-thumbnails-at-build.md) · 2026-12-20
 
 ## Context
 
