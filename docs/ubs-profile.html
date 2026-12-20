@@ -216,8 +216,13 @@
     gap: var(--space-3);
   }
 
+  /* A <button> centres its content vertically, so a swatch stretched to its
+     row's height would show a gap above the colour; a column from the top
+     keeps the colour at the top edge. */
   .swatch {
-    display: block;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
     width: 100%;
     text-align: left;
     font: inherit;
@@ -240,8 +245,10 @@
     outline-offset: 2px;
   }
 
+  /* The hairline keeps the white swatches apart from the white card. */
   .swatch-color {
     height: 88px;
+    border-bottom: 1px solid var(--border);
     display: flex;
     align-items: flex-end;
     justify-content: flex-end;
@@ -252,19 +259,20 @@
   .swatch-hex {
     font-family: var(--font-mono);
     font-size: var(--text-label);
-    background: rgba(0,0,0,0.32);
-    color: #fff;
     padding: var(--space-1) var(--space-2);
     border-radius: var(--radius-sm);
     letter-spacing: 0.5px;
   }
+  /* The label takes whichever of white or black reads better on its colour. */
+  .swatch-hex.on-dark { background: rgba(0,0,0,0.32); color: #fff; }
+  .swatch-hex.on-light { background: rgba(255,255,255,0.45); color: var(--black); }
 
-  /* The swatch is a <button>, so its internals are spans — force block flow. */
-  .swatch-info { display: block; padding: var(--space-3) var(--space-4); }
-  .swatch-name { display: block; font-size: var(--text-small); font-weight: 600; color: var(--black); line-height: 1.5; }
-  .swatch-role { display: block; color: var(--warm-gray); margin-top: var(--space-1); }
-  .swatch-usage { display: block; font-size: var(--text-label); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--warm-gray); margin-top: var(--space-1); line-height: 1.4; }
-  .swatch-cmyk { display: block; font-family: var(--font-mono); font-size: var(--text-label); color: var(--warm-gray); margin-top: var(--space-2); letter-spacing: 0; }
+  /* A column, so its spans stack without each needing display: block. */
+  .swatch-info { display: flex; flex-direction: column; gap: var(--space-1); padding: var(--space-3) var(--space-4); }
+  .swatch-name { font-size: var(--text-small); font-weight: 600; color: var(--black); line-height: 1.5; }
+  .swatch-role { color: var(--warm-gray); }
+  .swatch-usage { font-size: var(--text-label); font-weight: 400; letter-spacing: 0; text-transform: none; color: var(--warm-gray); line-height: 1.4; }
+  .swatch-cmyk { font-family: var(--font-mono); font-size: var(--text-label); color: var(--warm-gray); margin-top: var(--space-1); letter-spacing: 0; }
 
   .swatch-status {
     position: absolute;
@@ -1021,14 +1029,11 @@
     el.className = "swatch";
     el.type = "button";
     el.setAttribute("aria-label", `Copy ${c.name}, hex ${c.hex}`);
-    /* Pick whichever of black/white reads better on this swatch. */
-    const chipBg = contrast("#FFFFFF", c.hex) >= contrast("#1A1A1A", c.hex)
-      ? "rgba(0,0,0,0.32)" : "rgba(255,255,255,0.45)";
-    const chipFg = contrast("#FFFFFF", c.hex) >= contrast("#1A1A1A", c.hex)
-      ? "#FFFFFF" : "#1A1A1A";
+    const tone = contrast("#FFFFFF", c.hex) >= contrast("#1A1A1A", c.hex)
+      ? "on-dark" : "on-light";
     el.innerHTML = `
       <span class="swatch-color" style="background:${c.hex}">
-        <span class="swatch-hex mono" style="background:${chipBg}; color:${chipFg}">${c.hex}</span>
+        <span class="swatch-hex ${tone}">${c.hex}</span>
         <span class="swatch-status"></span>
       </span>
       <span class="swatch-info">
