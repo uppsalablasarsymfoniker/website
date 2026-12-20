@@ -294,8 +294,9 @@ pub fn process_youtube(
 }
 
 /// The outer error fails the build: the output couldn't be written. The inner
-/// one is a thumbnail that couldn't be downloaded or read, which only leaves
-/// it out; it is deleted from the cache so the next build tries again.
+/// one is a thumbnail that couldn't be downloaded, read or saved to the
+/// cache, which only leaves it out; it is deleted from the cache so the next
+/// build tries again.
 ///
 fn youtube_thumbnail(
   youtube: String,
@@ -339,6 +340,9 @@ fn download(
   thumbnail: String,
 ) -> Result(Nil, Error) {
   let downloaded = filepath.join(folder, youtube <> ".jpg")
+  // Written under another name and renamed when complete, so a build that
+  // stops halfway never leaves a broken thumbnail under the cached name.
+  let partial = filepath.join(folder, youtube <> ".partial.webp")
   use _ <- result.try(
     list.find(youtube_qualities, fn(quality) {
       shellout.command(
@@ -364,22 +368,25 @@ fn download(
     use width <- result.try(header(downloaded, "width"))
     use height <- result.try(header(downloaded, "height"))
     let #(top, rows) = widescreen(width:, height:)
-    run(
+    use _ <- result.try(run(
       "vips",
       [
         "crop",
         downloaded,
-        thumbnail <> "[Q=80]",
+        partial <> "[Q=80]",
         "0",
         int.to_string(top),
         int.to_string(width),
         int.to_string(rows),
       ],
       downloaded,
-    )
+    ))
+    simplifile.rename(at: partial, to: thumbnail)
+    |> result.map_error(error.OutputCouldNotBeWritten(thumbnail, _))
   }
   let _ = simplifile.delete(downloaded)
-  cropped |> result.replace(Nil)
+  let _ = simplifile.delete(partial)
+  cropped
 }
 
 /// The first row and the number of rows of the 16:9 middle of an image, which

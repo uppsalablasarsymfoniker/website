@@ -34,6 +34,8 @@ pub type Error {
   RedirectHidesPage(line: Int, source: String)
   /// libvips could not read or resize an image (`ubs_website/image`).
   ImageCouldNotBeRead(path: String, message: String)
+  /// No size of a YouTube clip's thumbnail could be downloaded
+  /// (`ubs_website/image`).
   ThumbnailCouldNotBeDownloaded(youtube: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
