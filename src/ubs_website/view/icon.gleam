@@ -122,6 +122,16 @@ pub fn music(class: String) -> Element(a) {
   ])
 }
 
+/// A filled triangle, on a video that plays when pressed. From Lucide (ISC).
+///
+pub fn play(class: String) -> Element(a) {
+  filled(class, [
+    path(
+      "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z",
+    ),
+  ])
+}
+
 fn outlined(class: String, children: List(Element(a))) -> Element(a) {
   svg.svg(
     [

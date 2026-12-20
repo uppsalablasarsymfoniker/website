@@ -27,6 +27,7 @@ pub type Route {
   /// One member's presentation, listed under "Möt våra musiker" on the about
   /// page.
   Musician(slug: String)
+  Videos
 }
 
 // QUERIES ---------------------------------------------------------------------
@@ -62,6 +63,8 @@ pub fn path(route: Route, language: Language) -> String {
     Competitions, English -> "competitions/"
     Musician(slug), Swedish -> "musiker/" <> slug <> "/"
     Musician(slug), English -> "musicians/" <> slug <> "/"
+    Videos, Swedish -> "filmklipp/"
+    Videos, English -> "videos/"
   }
 
   prefix <> segments

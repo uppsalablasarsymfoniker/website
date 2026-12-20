@@ -40,7 +40,7 @@ pub type Images =
 /// The folders under `assets/images/` whose images get copies. The logos are
 /// SVG, and the quote portraits are already tiny.
 ///
-const folders = ["concerts", "news", "musicians", "press"]
+const folders = ["concerts", "news", "musicians", "press", "videos"]
 
 /// The copies' widths. A copy is only made when the image is wider.
 ///

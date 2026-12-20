@@ -9,8 +9,8 @@ import ubs_website/error.{type Error}
 // TYPES -----------------------------------------------------------------------
 
 /// The fixed pages. Each exists in both languages, as
-/// `content/pages/<name>.sv.md` and `<name>.en.md`. The concert and
-/// competition pages hold the title, description and intro of a list the
+/// `content/pages/<name>.sv.md` and `<name>.en.md`. The concert,
+/// competition and video pages hold the title, description and intro of a list the
 /// site builds from other content.
 ///
 pub type Pages {
@@ -22,6 +22,7 @@ pub type Pages {
     contact: Translated(Contact),
     concerts: Translated(Text),
     competitions: Translated(Text),
+    videos: Translated(Text),
   )
 }
 
@@ -68,8 +69,18 @@ pub fn load(directory: String) -> Result(Pages, Error) {
   use contact <- result.try(read(directory, "contact", contact))
   use concerts <- result.try(read(directory, "concerts", entry.text))
   use competitions <- result.try(read(directory, "competitions", entry.text))
+  use videos <- result.try(read(directory, "videos", entry.text))
 
-  Ok(Pages(home:, about:, join:, booking:, contact:, concerts:, competitions:))
+  Ok(Pages(
+    home:,
+    about:,
+    join:,
+    booking:,
+    contact:,
+    concerts:,
+    competitions:,
+    videos:,
+  ))
 }
 
 fn read(

@@ -185,6 +185,12 @@ collections:
         preview_path: "/{{locale}}/tavlingar/"
         i18n: true
         fields: *list_page_fields
+      - name: videos
+        label: Filmklipp
+        file: content/pages/videos.{{locale}}.md
+        preview_path: "/{{locale}}/filmklipp/"
+        i18n: true
+        fields: *list_page_fields
 
   - name: concerts
     label: Konserter
@@ -425,6 +431,70 @@ collections:
         label: Porträtt
         widget: image
         required: false
+      - name: featured
+        label: Visa på startsidan
+        widget: boolean
+        required: false
+        default: false
+
+  - name: videos
+    label: Filmklipp
+    label_singular: Filmklipp
+    description: >-
+      Orkesterns inspelningar på YouTube, ett klipp per post. De visas under
+      Filmklipp med det senaste först, och på den nyhet de hör till. Det
+      senaste klippet som är märkt "Visa på startsidan" syns även där.
+    folder: content/videos
+    preview_path: "/filmklipp/"
+    extension: toml
+    format: toml
+    slug: "{{fields.date | date('YYYY-MM-DD')}}-{{fields.title}}"
+    identifier_field: title
+    summary: "{{fields.title}} ({{fields.date | date('YYYY')}})"
+    sortable_fields: [date, title]
+    media_folder: /assets/images/videos
+    public_folder: /images/videos
+    create: true
+    fields:
+      - { name: title, label: Titel, widget: string, hint: Styckets namn. }
+      - name: composer
+        label: Kompositör
+        widget: string
+        required: false
+      - name: youtube
+        label: YouTube-länk
+        widget: string
+        hint: >-
+          Klistra in klippets adress från YouTube, till exempel
+          https://www.youtube.com/watch?v=P5ZY_G49oSc, eller bara dess id.
+      - name: date
+        label: Datum
+        widget: datetime
+        type: date
+        hint: När klippet spelades in, eller lades upp om det inte är känt.
+      - name: ensemble
+        label: Orkester
+        widget: select
+        default: ubs
+        options:
+          - { value: ubs, label: Uppsala Blåsarsymfoniker }
+          - { value: ubsi, label: Uppsala Blåsarsinfonietta }
+      - name: news
+        label: Hör till nyheten
+        widget: relation
+        collection: news
+        value_field: "{{slug}}"
+        search_fields: [title]
+        display_fields: ["{{title}} ({{date}})"]
+        required: false
+        hint: Klippet visas då även på nyheten, till exempel en tävling.
+      - name: image
+        label: Miniatyrbild
+        widget: image
+        required: false
+        hint: >-
+          En stillbild ur klippet, liggande 16:9. Den visas tills klippet
+          startas, så inget laddas från YouTube innan dess.
       - name: featured
         label: Visa på startsidan
         widget: boolean

@@ -7,12 +7,14 @@ import lustre/element.{type Element}
 import lustre/element/html
 import ubs_website/data/language.{type Language, Swedish}
 import ubs_website/data/news.{type NewsItem}
+import ubs_website/data/video.{type Video}
 import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/competition as competition_view
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
 import ubs_website/view/picture as picture_view
+import ubs_website/view/video as video_view
 
 // PAGES -----------------------------------------------------------------------
 
@@ -51,6 +53,7 @@ pub fn detail_view(
   site: Site,
   language: Language,
   item: NewsItem,
+  videos: List(Video),
 ) -> List(Element(a)) {
   let #(text, text_language) =
     language.with_fallback(
@@ -114,6 +117,7 @@ pub fn detail_view(
         text.body,
       ),
       gallery_view(site, language, item.gallery),
+      video_view.news_section(site, language, video.for_news(videos, item.slug)),
     ]),
   ]
 }

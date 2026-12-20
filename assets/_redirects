@@ -175,8 +175,6 @@
 /bilder /om-oss/ 301
 /project/narbilder/ /om-oss/ 301
 /project/narbilder /om-oss/ 301
-/filmklipp/ /om-oss/ 301
-/filmklipp /om-oss/ 301
 /english/ /en/ 301
 /english /en/ 301
 /sponsorer/ /om-oss/ 301
@@ -250,6 +248,7 @@
 /en/nyheter/* /en/news/:splat 301
 /en/musiker/* /en/musicians/:splat 301
 /en/tavlingar/ /en/competitions/ 301
+/en/filmklipp/ /en/videos/ 301
 /en/om-oss/ /en/about/ 301
 /en/bli-medlem/ /en/join/ 301
 /en/boka-oss/ /en/book-us/ 301

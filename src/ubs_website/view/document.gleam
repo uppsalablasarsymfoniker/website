@@ -125,7 +125,8 @@ pub fn full_title(meta: Meta) -> String {
     | route.News
     | route.NewsItem(_)
     | route.Competitions
-    | route.Musician(_) -> meta.title <> " – " <> site_name
+    | route.Musician(_)
+    | route.Videos -> meta.title <> " – " <> site_name
   }
 }
 
@@ -313,6 +314,7 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
     analytics(site.analytics_token),
     carousel(site),
     expandable(site),
+    video_player(site),
   ])
 }
 
@@ -397,6 +399,19 @@ fn expandable(site: Site) -> Element(a) {
     [
       attribute.attribute("defer", ""),
       attribute.src(route.asset(site, "/js/expand.js")),
+    ],
+    "",
+  )
+}
+
+/// Videos that start playing in the page when pressed, rather than opening
+/// YouTube (`assets/js/video.js`).
+///
+fn video_player(site: Site) -> Element(a) {
+  html.script(
+    [
+      attribute.attribute("defer", ""),
+      attribute.src(route.asset(site, "/js/video.js")),
     ],
     "",
   )
@@ -525,7 +540,8 @@ fn section(route: Route) -> Route {
     | route.Contact
     | route.Concerts
     | route.News
-    | route.Competitions -> route
+    | route.Competitions
+    | route.Videos -> route
   }
 }
 
@@ -551,6 +567,8 @@ fn nav_label(target: Route, language: Language) -> String {
         swedish: "Möt våra musiker",
         english: "Meet our musicians",
       )
+    route.Videos ->
+      language.pick(language, swedish: "Filmklipp", english: "Videos")
   }
 }
 

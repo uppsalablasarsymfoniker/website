@@ -14,6 +14,7 @@ import ubs_website/data/news.{type NewsItem}
 import ubs_website/data/page.{type Home, type Invitation, type Press}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/data/settings.{type Settings}
+import ubs_website/data/video.{type Video}
 import ubs_website/route.{type Route}
 import ubs_website/site.{type Site}
 import ubs_website/view/concert as concert_view
@@ -22,6 +23,7 @@ import ubs_website/view/icon
 import ubs_website/view/news as news_view
 import ubs_website/view/picture
 import ubs_website/view/quote as quote_view
+import ubs_website/view/video as video_view
 
 // VIEW ------------------------------------------------------------------------
 
@@ -244,8 +246,9 @@ pub fn account_name(url: String, prefix: String) -> String {
 
 // HOME ------------------------------------------------------------------------
 
-/// What the home page shows after its introduction: the next concert, a few
-/// more upcoming ones, the latest news, and ways to get involved.
+/// What the home page shows after its introduction: the next concert and a
+/// few more upcoming ones, ways to get involved, a featured video, the latest
+/// news, and what people say about the orchestra.
 ///
 pub fn home_sections(
   site: Site,
@@ -254,6 +257,7 @@ pub fn home_sections(
   concerts: List(Concert),
   news: List(NewsItem),
   quotes: List(Quote),
+  videos: List(Video),
 ) -> List(Element(a)) {
   let upcoming = concert.upcoming(concerts, site.today)
 
@@ -289,6 +293,15 @@ pub fn home_sections(
       invitation(route.href(site, route.Join, language), home.join),
       invitation(route.href(site, route.Booking, language), home.booking),
     ]),
+    case video.featured(videos) {
+      Error(Nil) -> element.none()
+      Ok(featured) ->
+        html.section([attribute.class("mt-16")], [
+          section_heading(video_view.title(language)),
+          video_view.featured(site, language, featured),
+          video_view.all_link(site, language),
+        ])
+    },
     case list.take(news, 3) {
       [] -> element.none()
       latest ->

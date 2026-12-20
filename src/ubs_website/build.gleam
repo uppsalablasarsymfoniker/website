@@ -22,6 +22,7 @@ import ubs_website/view/musician as musician_view
 import ubs_website/view/news as news_view
 import ubs_website/view/page
 import ubs_website/view/quote as quote_view
+import ubs_website/view/video as video_view
 
 // MAIN ------------------------------------------------------------------------
 
@@ -156,6 +157,7 @@ fn pages(
             content.concerts,
             content.news,
             content.quotes,
+            content.videos,
           ),
         ),
       )
@@ -196,6 +198,13 @@ fn pages(
         competition_view.list_view(site, language, text, content.news),
       )
     },
+    {
+      let text = language.get(pages.videos, language)
+      render(
+        page.meta(text, route.Videos),
+        video_view.list_view(site, language, text, content.videos, content.news),
+      )
+    },
     ..list.flatten([
       list.map(concert.past_years(content.concerts, site.today), fn(year) {
         render(
@@ -212,7 +221,7 @@ fn pages(
       list.map(content.news, fn(item) {
         render(
           news_view.detail_meta(language, item),
-          news_view.detail_view(site, language, item),
+          news_view.detail_view(site, language, item, content.videos),
         )
       }),
       list.map(content.musicians, fn(musician) {

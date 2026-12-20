@@ -28,7 +28,7 @@ fn render() -> String {
       today: calendar.Date(2026, calendar.November, 26),
     )
 
-  news_view.detail_view(site, English, untranslated_item())
+  news_view.detail_view(site, English, untranslated_item(), [])
   |> element.fragment
   |> element.to_string
 }
@@ -61,7 +61,7 @@ pub fn gallery_pictures_carry_their_description_test() -> Nil {
       news.Picture(path: "/images/news/diplom.webp", description: "Diplom"),
     ])
   let html =
-    news_view.detail_view(site, English, item)
+    news_view.detail_view(site, English, item, [])
     |> element.fragment
     |> element.to_string
 
