@@ -34,6 +34,7 @@ const navigation = [
   route.Concerts,
   route.News,
   route.Competitions,
+  route.Videos,
   route.About,
   route.Join,
   route.Booking,

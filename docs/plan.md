@@ -83,7 +83,7 @@ see decisions [0001](decisions/0001-static-site-built-with-gleam.md),
 | CMS | Sveltia CMS, loaded from unpkg unversioned, as its docs recommend |
 | Hosting | Cloudflare Workers static assets, deployed from GitHub Actions ([0016](decisions/0016-cloudflare-hosting-now.md)). Rebuilt on push and daily, so a concert moves to "past" without an edit |
 | Images | Sveltia converts uploads to WebP in the browser; images are shown whole ([0010](decisions/0010-images-shown-whole.md)) |
-| Video | Thumbnail downloaded from YouTube by the build; a `youtube-nocookie.com` player only once play is pressed ([0022](decisions/0022-youtube-thumbnails-at-build.md)) |
+| Video | Thumbnail downloaded from YouTube by the build; a `youtube-nocookie.com` player only once play is pressed ([0022](decisions/0022-youtube-thumbnails-at-build.md), [0023](decisions/0023-videos-in-menu-and-play-control.md)) |
 
 ## Languages
 
@@ -187,12 +187,12 @@ migration, once it is decided what to keep.
 
 | Collection | Storage | Fields | Notes |
 |---|---|---|---|
-| `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the join and booking boxes (title, text, link text) · contact also: the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, booking, contact, and concerts and competitions, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
+| `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the join and booking boxes (title, text, link text) · contact also: the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, booking, contact, and concerts, competitions and videos, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a start and a venue, so one concert can play in several places; the start is a date-time, or a bare date for an old concert whose time was never published), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `musicians` | `content/musicians/<slug>.<locale>.md` | instrument, body (the questions as headings, answers below) · *Swedish only:* name, photo | "Möt våra musiker": current members' own presentations ([0020](decisions/0020-no-member-list.md)) |
 | `quotes` | `content/quotes/<year>-<name>.toml` | name, role, role in English (optional), text, the text's language, year, portrait, featured | "Sagt om oss". Shown newest first, then by name. Each quote stays in the language it was said in. Featured ones show on the home page. |
-| `videos` | `content/videos/<date>-<title>.toml` | title, composer, YouTube ID or address, date, ensemble (UBS or Blåsarsinfonietta), news item, thumbnail (optional, replaces YouTube's), featured | "Filmklipp" on `/filmklipp/`, by year; also on their news item, and the newest featured one on the home page ([0022](decisions/0022-youtube-thumbnails-at-build.md)) |
+| `videos` | `content/videos/<date>-<title>.toml` | title, composer, YouTube ID or address, date, ensemble (UBS or Blåsarsinfonietta), news item, thumbnail (optional, replaces YouTube's), featured | "Filmklipp" on `/filmklipp/`, by year; also on their news item, and the newest featured one on the home page ([0022](decisions/0022-youtube-thumbnails-at-build.md), [0023](decisions/0023-videos-in-menu-and-play-control.md)) |
 | `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram, press folder, sponsors (name, link, white logo) | Footer and contact page. The press folder is a public Google Drive folder ("Pressmaterial" on the UBS shared drive, owned by info@) with full-size group photos and the logo kit. |
 | `competitions` | later | competition (SM/EM/VM), year, result, repertoire, report, images | Replaces the per-year `sm-2019`-style pages. |
 | `galleries` | later | title, date, images | "Bilder". |
@@ -290,8 +290,8 @@ How it is set up:
 
 ## Pages
 
-Header: the logo with the name in two lines of capitals beside the mark (white in the footer), navigation (Konserter, Nyheter, Om oss, Bli medlem,
-Boka oss, Kontakt), language switch. On narrow screens the navigation wraps
+Header: the logo with the name in two lines of capitals beside the mark (white in the footer), navigation (Konserter, Nyheter, Tävlingar, Filmklipp,
+Om oss, Bli medlem, Boka oss, Kontakt), language switch. On narrow screens the navigation wraps
 below the logo; no JavaScript menu.
 Footer: contact details and social links from `settings`, and below them the sponsors ("Med stöd av") as white logos, or by name when there is no logo (`assets/images/sponsors/README.md` lists the sources).
 
@@ -304,6 +304,7 @@ Footer: contact details and social links from `settings`, and below them the spo
 | Nyheter | All news, newest first, with date and summary |
 | News item | Title, date, the competition result if any, image, body, then a gallery of further pictures (each links to the full size) |
 | Tävlingar | Every competition result as a vertical timeline, newest first: the year beside the line, a marker per competition (a trophy for a win, a brass medal for a gold rating), then the date, competition and city (linking to its news item), award, place of entrants, points, and the item's summary. In the menu, and linked from the news page |
+| Filmklipp | `/filmklipp/`: every clip by year, newest first, as a 16:9 thumbnail with a play control, its title, composer and orchestra, and a link to its news item. A clip plays in the page once pressed. In the menu ([0023](decisions/0023-videos-in-menu-and-play-control.md)) |
 | Om oss | Body from `pages/about`; "Möt våra musiker" (`#musiker`), a card per musician with photo, name, instrument and a "Läs presentationen" link; every "Sagt om oss" quote as its own card, dealt alternately into two columns so they read left to right while each column stacks without gaps, in a full-width panel that scrolls by itself (`#sagt-om-oss`) |
 | Musician | `/musiker/<slug>/`: photo, name, instrument and the whole presentation, with a link back to the about page's "Möt våra musiker" (`#musiker`). Not in the menu; highlights Om oss |
 | Bli medlem | Body from `pages/join`; contact link |

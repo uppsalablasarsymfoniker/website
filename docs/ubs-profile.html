@@ -789,6 +789,8 @@
         <strong>4px</strong> <span class="code-chip">rounded-sm</span> buttons, inputs, tags &middot;
         <strong>6px</strong> <span class="code-chip">rounded-md</span> images, small panels, insets &middot;
         <strong>10px</strong> <span class="code-chip">rounded-lg</span> cards, panels, larger images.
+        Circular elements &mdash; discs, dots, avatars &mdash; use <span class="code-chip">rounded-full</span>;
+        corners on rectangles always use the three steps.
       </p>
       <div class="radius-grid" id="radiusScale"></div>
     </div>
@@ -999,6 +1001,30 @@
         <span class="guideline-value">Inline SVG, so it inherits color; never an icon font</span>
       </div>
     </div>
+
+    <h3 style="margin-top:var(--space-8)">Play control on a thumbnail</h3>
+    <p class="section-note">
+      A video clip shows its thumbnail with a play control centred on it, and
+      the whole thumbnail is the tap target.
+    </p>
+    <div class="card-surface">
+      <div class="guideline-row">
+        <span class="guideline-label">Control</span>
+        <span class="guideline-value">A UBS&nbsp;Red disc (<span class="mono">bg-primary rounded-full size-14</span>, 56px) holding a 24px play icon in <span class="mono">text-primary-content</span>; Dark&nbsp;Red on hover and on keyboard focus (<span class="mono">group-hover</span>, <span class="mono">group-focus-visible</span>)</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Shadow</span>
+        <span class="guideline-value"><span class="mono">shadow-md</span> lifts the disc off the photo. This is the one shadow on the site; nothing else gets one</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Contrast</span>
+        <span class="guideline-value">The icon must clear 3:1 against its disc (white on UBS&nbsp;Red is 6.46:1, on Dark&nbsp;Red 9.21:1). The disc against the photo isn't rated, since the photo varies</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Thumbnail</span>
+        <span class="guideline-value">A 16:9 still that fills its frame (<span class="mono">aspect-video object-cover</span>). Thumbnails aren't posters, so the rule that images are shown whole doesn't apply. Choose one with no logo or text where the control sits</span>
+      </div>
+    </div>
   </section>
 
 </div>
@@ -1007,7 +1033,7 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.4 &middot; 2026-12-20</span>
+  <span>Version 1.5 &middot; 2026-12-20</span>
 </footer>
 
 <script>
@@ -1103,7 +1129,7 @@
     { bg: "Surface",    fgs: ["UBS Black", "Warm Gray", "UBS Red", "Dark Red"] },
     { bg: "UBS Black",  fgs: ["Warm White", "Warm Gray Lt.", "Warm Brass", "Warm Gray"] },
     { bg: "UBS Red",    fgs: ["Warm White", "Card", "UBS Black"] },
-    { bg: "Dark Red",   fgs: ["Warm White", "Warm Brass"] },
+    { bg: "Dark Red",   fgs: ["Warm White", "Card", "Warm Brass"] },
     { bg: "Warm Brass", fgs: ["UBS Black", "Dark Red", "Warm White"] },
     { bg: "Error",      fgs: ["Warm White", "Card"] },
     { bg: "Success",    fgs: ["Warm White", "Card"] },

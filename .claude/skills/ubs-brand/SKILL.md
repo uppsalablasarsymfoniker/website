@@ -110,10 +110,11 @@ Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon
 
 - `size-5` (20px) beside text, `aria-hidden`.
 - `size-6` (24px) when alone, inside a tap area of at least `size-10` (40px), and the link carries an `aria-label` naming where it leads.
+- **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video object-cover` thumbnail, holding a `size-6` play icon in `text-primary-content`; `group-hover:bg-primary-hover group-focus-visible:bg-primary-hover`. The whole thumbnail is the link. This is the site's only shadow. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
 
 ## Radius
 
-Three steps, mapped onto Tailwind's radius utilities: `rounded-sm` 4px (buttons, inputs, tabs) · `rounded-md` 6px (badges, chips, insets) · `rounded-lg` 10px (cards, panels). `rounded-lg` is overridden from Tailwind's 8px default in `src/app.css`. Other radius utilities are off-scale.
+Three steps, mapped onto Tailwind's radius utilities: `rounded-sm` 4px (buttons, inputs, tabs) · `rounded-md` 6px (badges, chips, insets) · `rounded-lg` 10px (cards, panels). `rounded-lg` is overridden from Tailwind's 8px default in `src/app.css`. `rounded-full` is for circular elements only (discs, dots, avatars). Other radius utilities are off-scale.
 
 ## Language
 

@@ -1,6 +1,6 @@
 # 0022. Clip thumbnails downloaded from YouTube by the build
 
-Status: Accepted · 2026-12-20 · Supersedes [0021](0021-video-clips.md)
+Status: Superseded by [0023](0023-videos-in-menu-and-play-control.md) · 2026-12-20
 
 ## Context
 
