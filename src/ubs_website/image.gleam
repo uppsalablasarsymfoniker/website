@@ -5,6 +5,9 @@
 //// few widths, and records every image's size so `<img>` can carry `width`,
 //// `height`, `srcset` and `sizes`. Copies are kept in `build/images/` under
 //// a hash of their image, and only remade when the image's bytes change.
+////
+//// Video clips without a thumbnail of their own get YouTube's, downloaded
+//// once with `curl` into the same cache (see `process_youtube`).
 
 // IMPORTS ---------------------------------------------------------------------
 
@@ -15,7 +18,7 @@ import gleam/dict.{type Dict}
 import gleam/int
 import gleam/io
 import gleam/list
-import gleam/option.{type Option, None, Some}
+import gleam/option.{None, Some}
 import gleam/result
 import gleam/set
 import gleam/string
@@ -269,72 +272,72 @@ pub fn process_youtube(
   out out: String,
 ) -> Result(Images, Error) {
   let folder = filepath.join(cache, "youtube")
-  use _ <- result.map(
+  use _ <- result.try(
     simplifile.create_directory_all(folder)
     |> result.map_error(error.OutputCouldNotBeWritten(folder, _)),
   )
-  ids
-  |> list.unique
-  |> list.filter_map(fn(youtube) {
-    case youtube_thumbnail(youtube, folder, cache, out) {
-      Some(image) -> Ok(#(youtube_path(youtube), image))
-      None -> {
-        io.println(
-          "Could not get the thumbnail of YouTube clip "
-          <> youtube
-          <> "; it is shown without one.",
-        )
-        Error(Nil)
+  use found <- result.map(
+    list.try_map(list.unique(ids), fn(youtube) {
+      use got <- result.map(youtube_thumbnail(youtube, folder, cache, out))
+      case got {
+        Ok(image) -> Some(#(youtube_path(youtube), image))
+        Error(reason) -> {
+          io.println(
+            "The clip is shown without a thumbnail: " <> error.to_string(reason),
+          )
+          None
+        }
       }
-    }
-  })
-  |> dict.from_list
+    }),
+  )
+  found |> option.values |> dict.from_list
 }
 
+/// The outer error fails the build: the output couldn't be written. The inner
+/// one is a thumbnail that couldn't be downloaded or read, which only leaves
+/// it out; it is deleted from the cache so the next build tries again.
+///
 fn youtube_thumbnail(
   youtube: String,
   folder: String,
   cache: String,
   out: String,
-) -> Option(Image) {
+) -> Result(Result(Image, Error), Error) {
   let thumbnail = filepath.join(folder, youtube <> ".webp")
-  let published = filepath.join(out, "images/videos/youtube")
-  let made = {
-    use _ <- result.try(case simplifile.is_file(thumbnail) {
-      Ok(True) -> Ok(Nil)
-      Ok(False) | Error(_) -> download(youtube, folder, thumbnail)
-    })
-    use measured <- result.try(
-      process_file(
+  let ready = case simplifile.is_file(thumbnail) {
+    Ok(True) -> header(thumbnail, "width") |> result.replace(Nil)
+    Ok(False) | Error(_) -> download(youtube, folder, thumbnail)
+  }
+  case ready {
+    Error(reason) -> {
+      let _ = simplifile.delete(thumbnail)
+      Ok(Error(reason))
+    }
+    Ok(Nil) -> {
+      let published = filepath.join(out, "images/videos/youtube")
+      use measured <- result.try(process_file(
         thumbnail,
         cache: filepath.join(cache, "youtube-copies"),
         out: published,
+      ))
+      let target = filepath.join(published, youtube <> ".webp")
+      use _ <- result.map(
+        simplifile.copy_file(thumbnail, target)
+        |> result.map_error(error.OutputCouldNotBeWritten(target, _)),
       )
-      |> result.replace_error(Nil),
-    )
-    let target = filepath.join(published, youtube <> ".webp")
-    simplifile.copy_file(thumbnail, target)
-    |> result.replace(measured)
-    |> result.replace_error(Nil)
-  }
-  case made {
-    Ok(image) -> Some(image)
-    // A broken file in the cache would otherwise be used again next build.
-    Error(Nil) -> {
-      let _ = simplifile.delete(thumbnail)
-      None
+      Ok(measured)
     }
   }
 }
 
-/// Download the largest thumbnail YouTube has and save it as `thumbnail`,
-/// cropped to 16:9.
+/// Download the largest thumbnail YouTube has with `curl` and save it as
+/// `thumbnail`, cropped to 16:9.
 ///
 fn download(
   youtube: String,
   folder: String,
   thumbnail: String,
-) -> Result(Nil, Nil) {
+) -> Result(Nil, Error) {
   let downloaded = filepath.join(folder, youtube <> ".jpg")
   use _ <- result.try(
     list.find(youtube_qualities, fn(quality) {
@@ -354,7 +357,8 @@ fn download(
         opt: [],
       )
       |> result.is_ok
-    }),
+    })
+    |> result.replace_error(error.ThumbnailCouldNotBeDownloaded(youtube)),
   )
   let cropped = {
     use width <- result.try(header(downloaded, "width"))
@@ -375,7 +379,7 @@ fn download(
     )
   }
   let _ = simplifile.delete(downloaded)
-  cropped |> result.replace(Nil) |> result.replace_error(Nil)
+  cropped |> result.replace(Nil)
 }
 
 /// The first row and the number of rows of the 16:9 middle of an image, which

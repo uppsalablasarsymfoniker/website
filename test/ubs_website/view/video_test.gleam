@@ -19,7 +19,7 @@ fn clip(image: option.Option(String)) -> Video {
   )
 }
 
-fn site(downloaded: Bool) {
+fn site(downloaded: Bool) -> site.Site {
   let images = case downloaded {
     True ->
       dict.from_list([

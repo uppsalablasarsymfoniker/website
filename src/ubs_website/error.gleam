@@ -34,6 +34,7 @@ pub type Error {
   RedirectHidesPage(line: Int, source: String)
   /// libvips could not read or resize an image (`ubs_website/image`).
   ImageCouldNotBeRead(path: String, message: String)
+  ThumbnailCouldNotBeDownloaded(youtube: String)
   OutputCouldNotBeCleared(path: String, reason: simplifile.FileError)
   OutputCouldNotBeWritten(path: String, reason: simplifile.FileError)
   AssetsCouldNotBeCopied(reason: simplifile.FileError)
@@ -96,6 +97,10 @@ pub fn to_string(error: Error) -> String {
       <> ": "
       <> source
       <> " is a page on the site now, so it must not be redirected."
+    ThumbnailCouldNotBeDownloaded(youtube:) ->
+      "no thumbnail of YouTube clip "
+      <> youtube
+      <> " could be downloaded from i.ytimg.com; check the clip is public"
     ImageCouldNotBeRead(path:, message:) ->
       path
       <> " could not be read or resized with libvips (brew install vips, or apt install libvips-tools): "
