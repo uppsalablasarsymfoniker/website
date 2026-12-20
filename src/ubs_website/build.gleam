@@ -90,6 +90,10 @@ fn copy_profile(out: String) -> Result(Nil, Error) {
     #("docs/ubs-logo.svg", "ubs-logo.svg"),
     #("docs/ubs-logo-black.svg", "ubs-logo-black.svg"),
     #("docs/ubs-logo-white.svg", "ubs-logo-white.svg"),
+    #("docs/ubs-logotyp-liggande.svg", "ubs-logotyp-liggande.svg"),
+    #("docs/ubs-logotyp-liggande-vit.svg", "ubs-logotyp-liggande-vit.svg"),
+    #("docs/ubs-logotyp-staende.svg", "ubs-logotyp-staende.svg"),
+    #("docs/ubs-logotyp-staende-vit.svg", "ubs-logotyp-staende-vit.svg"),
   ]
   |> list.try_each(fn(file) {
     let #(source, name) = file

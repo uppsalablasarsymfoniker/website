@@ -531,6 +531,8 @@
   }
 
   .logo-demo:hover img { transform: scale(1.05); }
+  /* The logos with the name are wide: sized by height, not by the mark's width. */
+  .logo-demo-wide img { max-width: 100%; height: 72px; width: auto; }
 
   .demo-caption {
     font-size: var(--text-label);
@@ -843,6 +845,32 @@
       </div>
     </div>
 
+    <h3 style="margin-top:var(--space-6)">With the name</h3>
+    <p class="section-note" style="margin-top:0">
+      The mark with the name: <strong>horizontal</strong> (liggande), the name in two lines beside the mark, for
+      headers, footers, letterheads and other wide spaces; <strong>vertical</strong> (st&aring;ende), the name under the
+      mark and parted by the B's descender, for posters, programmes and square formats. The name is set in
+      Playfair Display Bold, spaced capitals, and outlined in the files. The same colour rules apply as for the mark.
+    </p>
+    <div class="logo-grid">
+      <div class="logo-demo logo-demo-light logo-demo-wide">
+        <img src="ubs-logotyp-liggande.svg" alt="UBS logo with the name beside it, full color on light background">
+        <span class="demo-caption caption-on-light">Horizontal &mdash; <span class="mono">ubs-logotyp-liggande.svg</span></span>
+      </div>
+      <div class="logo-demo logo-demo-dark logo-demo-wide">
+        <img src="ubs-logotyp-liggande-vit.svg" alt="UBS logo with the name beside it, white on black">
+        <span class="demo-caption caption-on-dark">Horizontal, white &mdash; <span class="mono">ubs-logotyp-liggande-vit.svg</span></span>
+      </div>
+      <div class="logo-demo logo-demo-light logo-demo-wide">
+        <img src="ubs-logotyp-staende.svg" alt="UBS logo with the name below it, full color on light background">
+        <span class="demo-caption caption-on-light">Vertical &mdash; <span class="mono">ubs-logotyp-staende.svg</span></span>
+      </div>
+      <div class="logo-demo logo-demo-dark logo-demo-wide">
+        <img src="ubs-logotyp-staende-vit.svg" alt="UBS logo with the name below it, white on black">
+        <span class="demo-caption caption-on-dark">Vertical, white &mdash; <span class="mono">ubs-logotyp-staende-vit.svg</span></span>
+      </div>
+    </div>
+
     <h3 style="margin-top:var(--space-6)">Clear space</h3>
     <div class="clearspace">
       <div class="clearspace-figure">
@@ -850,7 +878,7 @@
       </div>
       <p class="font-desc" style="margin:0; max-width:340px">
         Keep a margin of at least <strong>25% of the logo's height</strong> free on all four sides.
-        At the 56px header size that is 14px; the hatched area shows the exclusion zone.
+        For the 72px-high logo in the website header that is 18px; the hatched area shows the exclusion zone.
         Nothing &mdash; type, rules, image edges &mdash; may enter it.
       </p>
     </div>
@@ -879,7 +907,11 @@
     <div class="card-surface">
       <div class="guideline-row">
         <span class="guideline-label">Minimum size</span>
-        <span class="guideline-value">32px height on screen, 10mm in print</span>
+        <span class="guideline-value">The mark: 32px height on screen, 10mm in print. With the name: 48px height on screen, 15mm in print, so the name stays legible; smaller than that, use the mark alone</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Which version</span>
+        <span class="guideline-value">Horizontal for wide spaces and the website; vertical for posters and square formats; the mark alone where the orchestra's name is already written nearby, or at small sizes (icons, favicons)</span>
       </div>
       <div class="guideline-row">
         <span class="guideline-label">Clear space</span>
@@ -973,7 +1005,7 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.3 &middot; 2026-11-28</span>
+  <span>Version 1.4 &middot; 2026-12-20</span>
 </footer>
 
 <script>
