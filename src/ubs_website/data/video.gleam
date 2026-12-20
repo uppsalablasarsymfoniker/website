@@ -45,7 +45,7 @@ pub type Video {
     news: Option(String),
     /// Our own thumbnail, in place of YouTube's.
     image: Option(String),
-    /// Shown on the home page; the newest featured clip is.
+    /// Shown on the home page before clips that aren't.
     featured: Bool,
   )
 }
@@ -203,8 +203,10 @@ pub fn without_image(videos: List(Video)) -> List(String) {
   })
 }
 
-/// The newest featured clip.
+/// The clips for the home page: the featured ones first, newest first, then
+/// the newest of the rest, `count` in all.
 ///
-pub fn featured(videos: List(Video)) -> Result(Video, Nil) {
-  list.find(videos, fn(video) { video.featured })
+pub fn for_home(videos: List(Video), count: Int) -> List(Video) {
+  let #(featured, rest) = list.partition(videos, fn(video) { video.featured })
+  list.take(list.append(featured, rest), count)
 }

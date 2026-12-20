@@ -43,13 +43,14 @@ pub type Images =
 // CONSTANTS -------------------------------------------------------------------
 
 /// The folders under `assets/images/` whose images get copies. The logos are
-/// SVG, and the quote portraits are already tiny.
+/// SVG, and the quote portraits are already tiny. `home` holds the home
+/// page's banner photo.
 ///
-const folders = ["concerts", "news", "musicians", "press", "videos"]
+const folders = ["concerts", "news", "musicians", "press", "videos", "home"]
 
 /// The copies' widths. A copy is only made when the image is wider.
 ///
-pub const widths = [480, 800, 1200]
+pub const widths = [480, 800, 1200, 1600]
 
 /// YouTube's thumbnails, largest first. Not every clip has the larger ones.
 /// `sddefault` and `hqdefault` are 4:3, with black bars above and below the

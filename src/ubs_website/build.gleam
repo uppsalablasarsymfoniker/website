@@ -163,18 +163,28 @@ fn pages(
   [
     {
       let home = language.get(pages.home, language)
-      render(
-        page.meta(home.text, route.Home),
-        page.home_view(
-          home.text,
-          page.home_sections(
+      let meta = page.meta(home.text, route.Home)
+      #(
+        route.Home,
+        language,
+        document.view_with_banner(
+          site,
+          settings,
+          language,
+          meta,
+          page.banner(site, home.banner),
+          page.home_view(
             site,
             language,
             home,
-            content.concerts,
-            content.news,
-            content.quotes,
-            content.videos,
+            page.home_sections(
+              site,
+              language,
+              content.concerts,
+              content.news,
+              content.quotes,
+              content.videos,
+            ),
           ),
         ),
       )

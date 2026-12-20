@@ -1,16 +1,14 @@
 +++
 title = "Uppsala Blåsarsymfoniker"
 summary = "En av Sveriges främsta amatörblåsorkestrar. Konserter i Uppsala sedan år 2000."
+join = "Spela med oss"
+booking = "Boka orkestern"
 
-[join]
-title = "Spela med oss"
-text = "Vi repeterar varje måndag i Uppsala. Berätta om dig själv och vad du spelar."
-action = "Så blir du medlem"
-
-[booking]
-title = "Boka oss"
-text = "Omkring 50 musiker till konserter, festivaler och evenemang."
-action = "Boka orkestern"
+[banner]
+eyebrow = "Symfonisk blåsorkester i Uppsala sedan 2000"
+slogan = "Spelglädje och hög ambition"
+image = "/images/home/ubs-grupp-2018.webp"
+image_alt = "Uppsala Blåsarsymfoniker uppställda längs Fyrisån, med Uppsala domkyrka i bakgrunden."
 +++
 
 Uppsala Blåsarsymfoniker är en av Sveriges främsta amatörblåsorkestrar och har sedan starten år 2000 verkat inom den rika svenska blåsmusiktraditionen. Vi lägger stor vikt vid originalverk med ett modernt sound, men trivs minst lika bra i den klassiska blåsmusikrepertoaren – och i samarbeten med artister från jazz, soul och pop.

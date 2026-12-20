@@ -186,7 +186,7 @@ migration, once it is decided what to keep.
 
 | Collection | Storage | Fields | Notes |
 |---|---|---|---|
-| `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the join and booking boxes (title, text, link text) · contact also: the booking section (heading, text) and the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, contact, and concerts, competitions and videos, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
+| `pages` | `content/pages/<page>.<locale>.md` | title, description (meta), body · home also: the banner (line, slogan, photo and its description) and the join and booking button labels · contact also: the booking section (heading, text) and the press section (text, group photo, its description and caption, button text) | Fixed set: home, about, join, contact, and concerts, competitions and videos, whose body is an optional intro above the list the site builds. Both languages required. Running text lives here or in another collection; navigation, section headings, labels and dates stay in the code. |
 | `concerts` | `content/concerts/<slug>.<locale>.md` | title, summary, body · *Swedish only:* performances (each a start and a venue, so one concert can play in several places; the start is a date-time, or a bare date for an old concert whose time was never published), ticket URL, image | Upcoming vs. past derived from the last performance. Program and collaborators go in the body. Tickets are always sold elsewhere; the site only links out. |
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `musicians` | `content/musicians/<slug>.<locale>.md` | instrument, body (the questions as headings, answers below) · *Swedish only:* name, photo | "Möt våra musiker": current members' own presentations ([0020](decisions/0020-no-member-list.md)) |
@@ -294,7 +294,7 @@ Footer: contact details and social links from `settings`, and below them the spo
 
 | Page | Content |
 |---|---|
-| Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the join and booking boxes; the three latest news items; the featured "Sagt om oss" quotes, two at a time in a row that scrolls sideways with previous and next buttons, long ones cut after six lines with a button that shows the whole quote |
+| Hem | A photo across the full width with a short line and the slogan ([0027](decisions/0027-home-page-banner.md)); intro from `pages/home` with a join button and a booking button; the next concert, prominently; up to three more upcoming concerts; two clips side by side, featured ones first; the three latest news items as cards; the featured "Sagt om oss" quotes, two at a time in a row that scrolls sideways with previous and next buttons, long ones cut after six lines with a button that shows the whole quote |
 | Konserter | Upcoming, soonest first, and a link that subscribes a calendar app to them (an iCalendar feed of every upcoming performance at `/konserter/kalender.ics`, `/en/concerts/calendar.ics`, written by the build); the most recent past years, whole, until at least six concerts show; links to every year |
 | Konserter <år> | `/konserter/2019/` (`/en/concerts/2019/`): one year's past concerts, with links to the years either side |
 | Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
@@ -309,10 +309,10 @@ Footer: contact details and social links from `settings`, and below them the spo
 | 404 | Both languages on one page, with links home |
 | Grafisk profil | `/grafisk-profil/`: `docs/ubs-profile.html` as it is, with its logos, for the board and designers. Not in the menu |
 
-There are no recent photos of the orchestra, so the design must not depend on
-one: a typographic home page ([0011](decisions/0011-typographic-design.md)). Link previews use the concert's or news item's
+The home page opens with the 2018 group photo, to be replaced when there is
+a newer one ([0027](decisions/0027-home-page-banner.md)). Link previews use the concert's or news item's
 image, otherwise the logo PNG; a designed Open Graph image with the logo and
-name is a later follow-up. A photo can be added later without a redesign.
+name is a later follow-up.
 
 Every page has a `<title>`, a meta description, and Open Graph tags; the build
 writes `sitemap.xml` with both languages. Dates are formatted per language

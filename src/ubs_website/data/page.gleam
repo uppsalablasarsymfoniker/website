@@ -25,15 +25,19 @@ pub type Pages {
   )
 }
 
-/// The home page: its introduction and the two boxes at the foot that invite
-/// visitors to join and to book the orchestra.
+/// The home page: the banner at its top, its introduction, and the labels
+/// of the two buttons under it that invite visitors to join and to book the
+/// orchestra.
 ///
 pub type Home {
-  Home(text: Text, join: Invitation, booking: Invitation)
+  Home(text: Text, banner: Banner, join: String, booking: String)
 }
 
-pub type Invitation {
-  Invitation(title: String, text: String, action: String)
+/// A photo across the top of the home page, with a short line above the
+/// slogan set on it.
+///
+pub type Banner {
+  Banner(eyebrow: String, slogan: String, image: String, image_alt: String)
 }
 
 /// The contact page, with its sections on booking the orchestra and for the
@@ -94,16 +98,18 @@ fn read(
 
 fn home(source: Entry) -> Result(Home, Error) {
   use text <- result.try(entry.text(source))
-  use join <- result.try(table(source, "join", invitation))
-  use booking <- result.try(table(source, "booking", invitation))
-  Ok(Home(text:, join:, booking:))
+  use banner <- result.try(table(source, "banner", banner))
+  use join <- result.try(entry.string(source, "join"))
+  use booking <- result.try(entry.string(source, "booking"))
+  Ok(Home(text:, banner:, join:, booking:))
 }
 
-fn invitation(source: Entry) -> Result(Invitation, Error) {
-  use title <- result.try(entry.string(source, "title"))
-  use text <- result.try(entry.string(source, "text"))
-  use action <- result.try(entry.string(source, "action"))
-  Ok(Invitation(title:, text:, action:))
+fn banner(source: Entry) -> Result(Banner, Error) {
+  use eyebrow <- result.try(entry.string(source, "eyebrow"))
+  use slogan <- result.try(entry.string(source, "slogan"))
+  use image <- result.try(entry.string(source, "image"))
+  use image_alt <- result.try(entry.string(source, "image_alt"))
+  Ok(Banner(eyebrow:, slogan:, image:, image_alt:))
 }
 
 fn contact(source: Entry) -> Result(Contact, Error) {

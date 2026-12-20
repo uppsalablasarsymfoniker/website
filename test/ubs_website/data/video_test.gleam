@@ -86,15 +86,18 @@ pub fn video_only_reads_toml_files_test() -> Nil {
     == Error(error.ContentUnexpectedFile(directory <> "/a.md"))
 }
 
-pub fn featured_is_the_newest_marked_test() -> Nil {
+pub fn home_clips_are_featured_first_test() -> Nil {
   let assert Ok(videos) =
     load([
       #("a.toml", source("Old", "2011-04-12", "featured = true")),
       #("b.toml", source("Unmarked", "2020-01-01", "")),
       #("c.toml", source("New", "2018-05-26", "featured = true")),
     ])
-  let assert Ok(featured) = video.featured(videos)
-  assert featured.title == "New"
+  assert list.map(video.for_home(videos, 2), fn(clip) { clip.title })
+    == ["New", "Old"]
+  assert list.map(video.for_home(videos, 3), fn(clip) { clip.title })
+    == ["New", "Old", "Unmarked"]
+  assert video.for_home([], 2) == []
 }
 
 pub fn youtube_id_from_id_or_address_test() -> Nil {

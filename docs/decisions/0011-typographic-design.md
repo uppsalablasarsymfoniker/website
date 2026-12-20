@@ -1,6 +1,6 @@
 # 0011. A typographic design that needs no photo
 
-Status: Accepted · 2026-11-26
+Status: Superseded by [0027](0027-home-page-banner.md) · 2026-12-20
 
 ## Context
 

@@ -21,7 +21,7 @@ fn load_with_contact(
   let assert Ok(_) = simplifile.create_directory_all(directory)
   let plain = "+++\ntitle = \"Sida\"\n+++\nText"
   let home =
-    "+++\ntitle = \"Hem\"\n\n[join]\ntitle = \"A\"\ntext = \"B\"\naction = \"C\"\n\n[booking]\ntitle = \"A\"\ntext = \"B\"\naction = \"C\"\n+++\nText"
+    "+++\ntitle = \"Hem\"\njoin = \"Spela med oss\"\nbooking = \"Boka oss\"\n\n[banner]\neyebrow = \"Sedan 2000\"\nslogan = \"Spelglädje\"\nimage = \"/images/home/a.webp\"\nimage_alt = \"Orkestern\"\n+++\nText"
   let write = fn(name, source) {
     let assert Ok(_) =
       simplifile.write(directory <> "/" <> name <> ".sv.md", source)
@@ -50,4 +50,16 @@ pub fn contact_page_needs_its_press_section_test() -> Nil {
     )
   assert loaded
     == Error(error.ContentMissingField(directory <> "/contact.sv.md", "press"))
+}
+
+pub fn home_page_needs_its_banner_test() -> Nil {
+  let directory = "build/test-content/pages-home"
+  let _ = simplifile.delete(directory)
+  let assert Ok(_) = simplifile.create_directory_all(directory)
+  let home =
+    "+++\ntitle = \"Hem\"\njoin = \"Spela med oss\"\nbooking = \"Boka oss\"\n+++\nText"
+  let assert Ok(_) = simplifile.write(directory <> "/home.sv.md", home)
+  let assert Ok(_) = simplifile.write(directory <> "/home.en.md", home)
+  assert page.load(directory)
+    == Error(error.ContentMissingField(directory <> "/home.sv.md", "banner"))
 }

@@ -51,18 +51,40 @@ pub fn view(
   meta: Meta,
   body: List(Element(a)),
 ) -> Element(a) {
+  page(site, settings, language, meta, element.none(), body)
+}
+
+/// A page with a `banner` across the full width of the window between the
+/// header and the body, as on the home page.
+///
+pub fn view_with_banner(
+  site: Site,
+  settings: Settings,
+  language: Language,
+  meta: Meta,
+  banner: Element(a),
+  body: List(Element(a)),
+) -> Element(a) {
+  page(site, settings, language, meta, banner, body)
+}
+
+fn page(
+  site: Site,
+  settings: Settings,
+  language: Language,
+  meta: Meta,
+  banner: Element(a),
+  body: List(Element(a)),
+) -> Element(a) {
   html.html([attribute.lang(language.code(language))], [
     head(site, language, meta),
     html.body([attribute.class("flex min-h-screen flex-col")], [
       skip_link(language),
       header(site, language, Some(meta.route)),
-      html.main(
-        [
-          attribute.id("main"),
-          attribute.class("mx-auto w-full max-w-5xl flex-1 px-4 py-12"),
-        ],
-        body,
-      ),
+      html.main([attribute.id("main"), attribute.class("flex-1")], [
+        banner,
+        html.div([attribute.class("mx-auto w-full max-w-5xl px-4 py-12")], body),
+      ]),
       footer(
         site,
         settings,

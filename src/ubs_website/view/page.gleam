@@ -11,9 +11,7 @@ import ubs_website/data/concert.{type Concert}
 import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
 import ubs_website/data/news.{type NewsItem}
-import ubs_website/data/page.{
-  type Booking, type Home, type Invitation, type Press,
-}
+import ubs_website/data/page.{type Banner, type Booking, type Home, type Press}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/data/settings.{type Settings}
 import ubs_website/data/video.{type Video}
@@ -57,20 +55,105 @@ fn body(
   ])
 }
 
-/// The home page: the orchestra's name set large, its introduction, and the
-/// sections after it. There is no photo, so the type carries the page.
+/// The home page below its banner: the introduction with buttons to join and
+/// to book the orchestra, then the sections.
 ///
-pub fn home_view(text: Text, after: List(Element(a))) -> List(Element(a)) {
+pub fn home_view(
+  site: Site,
+  language: Language,
+  home: Home,
+  sections: List(Element(a)),
+) -> List(Element(a)) {
   [
-    html.div(
-      [attribute.class("mb-6 h-1 w-12 bg-accent"), attribute.aria_hidden(True)],
-      [],
+    body(
+      document.prose([], home.text.body),
+      [
+        html.p([attribute.class("flex flex-wrap gap-4")], [
+          button_link(route.href(site, route.Join, language), home.join),
+          outline_button_link(
+            route.href(site, route.Contact, language)
+              <> "#"
+              <> booking_id(language),
+            home.booking,
+          ),
+        ]),
+      ],
+      sections,
     ),
-    html.h1([attribute.class("mb-8 text-h1 font-bold md:text-display")], [
-      html.text(text.title),
-    ]),
-    body(document.prose([], text.body), [], after),
   ]
+}
+
+/// The photo across the top of the home page, edge to edge, with the slogan.
+/// The orchestra stands at the photo's lower left and the cathedral in its
+/// middle, so on wide screens the slogan sits at the lower right, over the
+/// river, on a dark fade; narrower, where it would cover them, it sits on a
+/// dark band under the photo.
+///
+pub fn banner(site: Site, banner: Banner) -> Element(a) {
+  html.section([attribute.class("relative bg-neutral")], [
+    html.div(
+      [
+        attribute.class(
+          "relative aspect-4/3 max-h-160 w-full overflow-hidden md:aspect-21/9",
+        ),
+      ],
+      [
+        html.img([
+          attribute.alt(banner.image_alt),
+          attribute.attribute("fetchpriority", "high"),
+          attribute.class(
+            "absolute inset-0 size-full object-cover object-[50%_45%]",
+          ),
+          ..picture.attributes(site, banner.image, sizes: "100vw")
+        ]),
+        html.div(
+          [
+            attribute.class(
+              "absolute inset-0 hidden bg-linear-to-tl from-neutral/90 via-neutral/40 to-transparent xl:block",
+            ),
+            attribute.aria_hidden(True),
+          ],
+          [],
+        ),
+      ],
+    ),
+    html.div(
+      [
+        attribute.class(
+          "xl:pointer-events-none xl:absolute xl:inset-0 xl:flex xl:items-end",
+        ),
+      ],
+      [
+        html.div(
+          [
+            attribute.class(
+              "mx-auto flex w-full max-w-5xl flex-col gap-2 px-4 py-6 xl:items-end xl:pb-12 xl:text-right",
+            ),
+          ],
+          [
+            html.p(
+              [
+                attribute.class(
+                  "label-type text-accent xl:text-neutral-content",
+                ),
+              ],
+              [
+                html.text(banner.eyebrow),
+              ],
+            ),
+            html.h1(
+              [
+                attribute.class(
+                  "max-w-xl text-h1 font-bold text-neutral-content md:text-display",
+                ),
+              ],
+              [html.text(banner.slogan)],
+            ),
+          ],
+        ),
+      ],
+    ),
+  ])
 }
 
 pub fn meta(text: Text, route: Route) -> Meta {
@@ -103,6 +186,21 @@ fn button_link(href: String, label: String) -> Element(a) {
       attribute.href(href),
       attribute.class(
         "inline-block rounded-sm bg-primary px-5 py-2 font-semibold text-primary-content hover:bg-primary-hover",
+      ),
+    ],
+    [html.text(label)],
+  )
+}
+
+/// The secondary button beside a primary one: outlined in UBS Red, filled on
+/// hover. The outline is an inset ring, so it is as tall as the primary.
+///
+fn outline_button_link(href: String, label: String) -> Element(a) {
+  html.a(
+    [
+      attribute.href(href),
+      attribute.class(
+        "inline-block rounded-sm px-5 py-2 font-semibold text-primary ring-2 ring-primary ring-inset hover:bg-primary hover:text-primary-content",
       ),
     ],
     [html.text(label)],
@@ -306,7 +404,6 @@ pub fn account_name(url: String, prefix: String) -> String {
 pub fn home_sections(
   site: Site,
   language: Language,
-  home: Home,
   concerts: List(Concert),
   news: List(NewsItem),
   quotes: List(Quote),
@@ -339,19 +436,12 @@ pub fn home_sections(
         ])
       [] -> element.none()
     },
-    html.section([attribute.class("grid gap-6 md:grid-cols-2")], [
-      invitation(route.href(site, route.Join, language), home.join),
-      invitation(
-        route.href(site, route.Contact, language) <> "#" <> booking_id(language),
-        home.booking,
-      ),
-    ]),
-    case video.featured(videos) {
-      Error(Nil) -> element.none()
-      Ok(featured) ->
+    case video.for_home(videos, 2) {
+      [] -> element.none()
+      clips ->
         home_section([
           section_heading(video_view.title(language)),
-          video_view.featured(site, language, featured),
+          video_view.home(site, language, clips),
           video_view.all_link(site, language),
         ])
     },
@@ -364,7 +454,7 @@ pub fn home_sections(
             swedish: "Nyheter",
             english: "News",
           )),
-          news_view.items_view(site, language, latest),
+          news_view.cards_view(site, language, latest),
           more_link(
             route.href(site, route.News, language),
             language.pick(
@@ -410,33 +500,4 @@ fn more_link(href: String, label: String) -> Element(a) {
       html.text(label <> " →"),
     ]),
   ])
-}
-
-fn invitation(href: String, invitation: Invitation) -> Element(a) {
-  html.a(
-    [
-      attribute.href(href),
-      attribute.class(
-        "group flex flex-col gap-2 rounded-lg bg-neutral p-6 text-neutral-content",
-      ),
-    ],
-    [
-      html.span(
-        [
-          attribute.class("font-display text-h3 font-bold"),
-        ],
-        [html.text(invitation.title)],
-      ),
-      html.span([attribute.class("text-muted-inverse")], [
-        html.text(invitation.text),
-      ]),
-      html.span(
-        [attribute.class("font-semibold text-accent group-hover:underline")],
-        [
-          html.text(invitation.action <> " "),
-          html.span([attribute.aria_hidden(True)], [html.text("→")]),
-        ],
-      ),
-    ],
-  )
 }

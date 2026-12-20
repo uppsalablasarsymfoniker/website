@@ -92,12 +92,23 @@ pub fn news_section(
   }
 }
 
-/// One clip at a larger size, for the home page.
+/// A few clips side by side, for the home page.
 ///
-pub fn featured(site: Site, language: Language, video: Video) -> Element(a) {
-  html.div([attribute.class("max-w-(--container-prose)")], [
-    card(site, language, video, [], "(min-width: 768px) 580px, 100vw"),
-  ])
+pub fn home(site: Site, language: Language, videos: List(Video)) -> Element(a) {
+  html.ul(
+    [attribute.class("grid gap-8 sm:grid-cols-2")],
+    list.map(videos, fn(video) {
+      html.li([], [
+        card(
+          site,
+          language,
+          video,
+          [],
+          "(min-width: 1024px) 480px, (min-width: 640px) 50vw, 100vw",
+        ),
+      ])
+    }),
+  )
 }
 
 /// A link to every clip, after a selection of them.

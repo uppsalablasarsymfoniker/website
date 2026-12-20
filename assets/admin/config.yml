@@ -88,22 +88,43 @@ collections:
             hint: >-
               En eller två meningar som sökmotorer och länkförhandsvisningar
               visar. Syns inte på själva sidan.
+          - name: banner
+            label: Bild överst
+            widget: object
+            i18n: true
+            hint: >-
+              Fotot över hela bredden överst på startsidan, med en kort rad och
+              en slogan på. Välj en liggande bild med orkestern; den beskärs
+              till ungefär 21:9 på datorer och 4:3 på mobiler.
+            fields:
+              - name: eyebrow
+                label: Rad ovanför sloganen
+                widget: string
+                i18n: true
+                hint: Till exempel "Symfonisk blåsorkester i Uppsala sedan 2000".
+              - { name: slogan, label: Slogan, widget: string, i18n: true }
+              - name: image
+                label: Foto
+                widget: image
+                i18n: duplicate
+                media_folder: /assets/images/home
+                public_folder: /images/home
+              - name: image_alt
+                label: Bildbeskrivning
+                widget: string
+                i18n: true
+                hint: Vad bilden visar, för den som inte ser den.
           - { name: body, label: Text, widget: markdown, i18n: true }
           - name: join
-            label: Rutan "Spela med oss"
-            widget: object
+            label: Knapp "Spela med oss"
+            widget: string
             i18n: true
-            hint: Rutan längst ner på startsidan som länkar till Bli medlem.
-            fields: &invitation_fields
-              - { name: title, label: Rubrik, widget: string, i18n: true }
-              - { name: text, label: Text, widget: string, i18n: true }
-              - { name: action, label: Länktext, widget: string, i18n: true }
+            hint: Den röda knappen under texten, som leder till Bli medlem.
           - name: booking
-            label: Rutan "Boka oss"
-            widget: object
+            label: Knapp "Boka oss"
+            widget: string
             i18n: true
-            hint: Rutan på startsidan som länkar till Boka oss på kontaktsidan.
-            fields: *invitation_fields
+            hint: Knappen bredvid, som leder till Boka oss på kontaktsidan.
       - name: about
         label: Om oss
         file: content/pages/about.{{locale}}.md

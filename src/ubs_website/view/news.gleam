@@ -166,8 +166,63 @@ fn title(language: Language) -> String {
 
 // COMPONENTS ------------------------------------------------------------------
 
-/// News items with date, title, and summary, newest first. Used on the news
-/// page and the home page.
+/// The latest news items as cards side by side, each linking to its item,
+/// for the home page.
+///
+pub fn cards_view(
+  site: Site,
+  language: Language,
+  items: List(NewsItem),
+) -> Element(a) {
+  html.ul(
+    [attribute.class("grid gap-6 md:grid-cols-3")],
+    list.map(items, fn(item) {
+      let #(text, text_language) =
+        language.with_fallback(
+          language,
+          swedish: item.swedish,
+          english: item.english,
+        )
+      html.li([], [
+        html.a(
+          [
+            attribute.href(route.href(site, route.NewsItem(item.slug), language)),
+            attribute.class(
+              "group flex h-full flex-col gap-2 rounded-lg border border-base-300 bg-card p-6 hover:border-primary",
+            ),
+          ],
+          [
+            html.span([attribute.class("label-type text-primary")], [
+              date.view(item.date, language),
+            ]),
+            html.span(
+              [
+                attribute.class(
+                  "font-display text-h3 font-bold group-hover:text-primary",
+                ),
+                document.lang_if_different(language, text_language),
+              ],
+              [html.text(text.title)],
+            ),
+            case text.summary {
+              Some(summary) ->
+                html.span(
+                  [
+                    attribute.class("text-small text-muted"),
+                    document.lang_if_different(language, text_language),
+                  ],
+                  [html.text(summary)],
+                )
+              None -> element.none()
+            },
+          ],
+        ),
+      ])
+    }),
+  )
+}
+
+/// News items with date, title, and summary, newest first, on the news page.
 ///
 pub fn items_view(
   site: Site,
