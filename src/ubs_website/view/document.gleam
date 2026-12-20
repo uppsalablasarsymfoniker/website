@@ -146,7 +146,7 @@ pub fn not_found(site: Site, settings: Settings) -> Element(a) {
       html.link([
         attribute.rel("icon"),
         attribute.type_("image/svg+xml"),
-        attribute.href(route.asset(site, "/images/ubs-logo.svg")),
+        attribute.href(route.asset(site, "/images/favicon.svg")),
       ]),
       html.link([
         attribute.rel("stylesheet"),
@@ -302,7 +302,7 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
     html.link([
       attribute.rel("icon"),
       attribute.type_("image/svg+xml"),
-      attribute.href(route.asset(site, "/images/ubs-logo.svg")),
+      attribute.href(route.asset(site, "/images/favicon.svg")),
     ]),
     html.link([
       attribute.rel("stylesheet"),

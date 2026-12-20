@@ -97,6 +97,7 @@ Files live in `assets/images/` and are served from `images/` under the site's ba
 | `ubs-logo.svg` | Light surfaces only (`bg-base-*`, white cards) |
 | `ubs-logo-white.svg` | `bg-neutral`/`bg-secondary`, `bg-primary`, and other darks |
 | `ubs-logo-black.svg` | `bg-accent` (brass) and light accents |
+| `favicon.svg`, `/favicon.ico` | The browser-tab icon only: the mark on a Warm White tile, so it works on dark tabs |
 
 - Minimum `h-8` (32px) on screen. Always pair with `w-auto`.
 - Clear space: 25% of the rendered logo height on all four sides.
