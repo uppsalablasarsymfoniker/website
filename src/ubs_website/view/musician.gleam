@@ -123,7 +123,7 @@ pub fn about_section(
   case musicians {
     [] -> element.none()
     _ ->
-      html.section([attribute.class("mt-16")], [
+      html.section([], [
         html.h2(
           [attribute.id(section_id), attribute.class("mb-6 text-h2 font-bold")],
           [html.text(title(language))],

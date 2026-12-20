@@ -145,9 +145,9 @@ fn pages(
   let render = fn(meta: document.Meta, body) {
     #(meta.route, language, document.view(site, settings, language, meta, body))
   }
-  let general = fn(route, text, after) {
+  let general = fn(route, text, lead, sections) {
     let text = language.get(text, language)
-    render(page.meta(text, route), page.view(text, after))
+    render(page.meta(text, route), page.view(text, lead:, sections:))
   }
 
   [
@@ -169,20 +169,23 @@ fn pages(
         ),
       )
     },
-    general(route.About, pages.about, [
+    general(route.About, pages.about, [], [
       musician_view.about_section(site, language, content.musicians),
       quote_view.all_view(site, language, content.quotes),
     ]),
-    general(route.Join, pages.join, [page.email_button(settings, language)]),
+    general(route.Join, pages.join, [page.email_button(settings, language)], []),
     {
       let contact = language.get(pages.contact, language)
       render(
         page.meta(contact.text, route.Contact),
-        page.view(contact.text, [
-          page.contact_details(settings, language),
-          page.booking_section(settings, language, contact.booking),
-          page.press_section(site, settings, language, contact.press),
-        ]),
+        page.view(
+          contact.text,
+          lead: [page.contact_details(settings, language)],
+          sections: [
+            page.booking_section(settings, language, contact.booking),
+            page.press_section(site, settings, language, contact.press),
+          ],
+        ),
       )
     },
     {

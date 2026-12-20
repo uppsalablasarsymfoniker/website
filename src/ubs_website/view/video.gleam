@@ -82,8 +82,8 @@ pub fn news_section(
   case videos {
     [] -> element.none()
     _ ->
-      html.section([attribute.class("mt-12")], [
-        html.h2([attribute.class("mb-6 text-h3 font-bold")], [
+      html.section([attribute.class("flex flex-col gap-6")], [
+        html.h2([attribute.class("text-h3 font-bold")], [
           html.text(title(language)),
         ]),
         grid(site, language, videos, []),
@@ -103,7 +103,7 @@ pub fn featured(site: Site, language: Language, video: Video) -> Element(a) {
 /// A link to every clip, after a selection of them.
 ///
 pub fn all_link(site: Site, language: Language) -> Element(a) {
-  html.p([attribute.class("mt-6")], [
+  html.p([], [
     html.a(
       [
         attribute.href(route.href(site, route.Videos, language)),

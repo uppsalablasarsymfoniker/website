@@ -139,7 +139,7 @@ pub fn all_view(
   case quotes {
     [] -> element.none()
     _ ->
-      html.section([attribute.class("mt-16")], [
+      html.section([], [
         html.h2(
           [
             attribute.id("sagt-om-oss"),

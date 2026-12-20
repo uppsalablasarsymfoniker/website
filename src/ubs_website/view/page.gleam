@@ -32,12 +32,29 @@ import ubs_website/view/video as video_view
 /// A general page: its title, its Markdown body, and anything the page adds
 /// after the body.
 ///
-pub fn view(text: Text, after: List(Element(a))) -> List(Element(a)) {
+pub fn view(
+  text: Text,
+  lead lead: List(Element(a)),
+  sections sections: List(Element(a)),
+) -> List(Element(a)) {
   [
     html.h1([attribute.class("mb-8 text-h1 font-bold")], [html.text(text.title)]),
-    document.prose([], text.body),
-    ..after
+    body(document.prose([], text.body), lead, sections),
   ]
+}
+
+/// The page's text, what belongs with it (`lead`, such as a button), and the
+/// sections after it, further apart.
+///
+fn body(
+  prose: Element(a),
+  lead: List(Element(a)),
+  sections: List(Element(a)),
+) -> Element(a) {
+  html.div([attribute.class("flex flex-col gap-16")], [
+    html.div([attribute.class("flex flex-col gap-8")], [prose, ..lead]),
+    ..sections
+  ])
 }
 
 /// The home page: the orchestra's name set large, its introduction, and the
@@ -52,8 +69,7 @@ pub fn home_view(text: Text, after: List(Element(a))) -> List(Element(a)) {
     html.h1([attribute.class("mb-8 text-h1 font-bold md:text-display")], [
       html.text(text.title),
     ]),
-    document.prose([], text.body),
-    ..after
+    body(document.prose([], text.body), [], after),
   ]
 }
 
@@ -69,7 +85,7 @@ pub fn meta(text: Text, route: Route) -> Meta {
 /// A button that opens an email to the orchestra.
 ///
 pub fn email_button(settings: Settings, language: Language) -> Element(a) {
-  html.p([attribute.class("mt-8")], [email_link(settings, language)])
+  html.p([], [email_link(settings, language)])
 }
 
 fn email_link(settings: Settings, language: Language) -> Element(a) {
@@ -105,7 +121,7 @@ pub fn booking_section(
     [
       attribute.id(booking_id(language)),
       attribute.class(
-        "mt-16 flex max-w-(--container-prose) scroll-mt-8 flex-col gap-6",
+        "flex max-w-(--container-prose) scroll-mt-8 flex-col gap-6",
       ),
     ],
     [
@@ -141,7 +157,7 @@ pub fn press_section(
         [
           attribute.id("press"),
           attribute.class(
-            "mt-16 flex max-w-(--container-prose) scroll-mt-8 flex-col gap-6",
+            "flex max-w-(--container-prose) scroll-mt-8 flex-col gap-6",
           ),
         ],
         [
@@ -191,7 +207,7 @@ pub fn contact_details(settings: Settings, language: Language) -> Element(a) {
   html.dl(
     [
       attribute.class(
-        "mt-8 grid items-baseline gap-x-8 gap-y-2 sm:grid-cols-[auto_1fr]",
+        "grid items-baseline gap-x-8 gap-y-2 sm:grid-cols-[auto_1fr]",
       ),
     ],
     [
@@ -301,7 +317,7 @@ pub fn home_sections(
   [
     case upcoming {
       [next, ..rest] ->
-        html.section([attribute.class("mt-16")], [
+        home_section([
           section_heading(language.pick(
             language,
             swedish: "Nästa konsert",
@@ -310,10 +326,7 @@ pub fn home_sections(
           concert_view.featured(site, language, next),
           case list.take(rest, 3) {
             [] -> element.none()
-            more ->
-              html.div([attribute.class("mt-6")], [
-                concert_view.cards(site, language, more, concert_view.H3),
-              ])
+            more -> concert_view.cards(site, language, more, concert_view.H3)
           },
           more_link(
             route.href(site, route.Concerts, language),
@@ -326,7 +339,7 @@ pub fn home_sections(
         ])
       [] -> element.none()
     },
-    html.section([attribute.class("mt-16 grid gap-6 md:grid-cols-2")], [
+    html.section([attribute.class("grid gap-6 md:grid-cols-2")], [
       invitation(route.href(site, route.Join, language), home.join),
       invitation(
         route.href(site, route.Contact, language) <> "#" <> booking_id(language),
@@ -336,7 +349,7 @@ pub fn home_sections(
     case video.featured(videos) {
       Error(Nil) -> element.none()
       Ok(featured) ->
-        html.section([attribute.class("mt-16")], [
+        home_section([
           section_heading(video_view.title(language)),
           video_view.featured(site, language, featured),
           video_view.all_link(site, language),
@@ -345,7 +358,7 @@ pub fn home_sections(
     case list.take(news, 3) {
       [] -> element.none()
       latest ->
-        html.section([attribute.class("mt-16")], [
+        home_section([
           section_heading(language.pick(
             language,
             swedish: "Nyheter",
@@ -365,7 +378,7 @@ pub fn home_sections(
     case quote_view.featured_view(site, language, quotes) {
       Error(Nil) -> element.none()
       Ok(featured) ->
-        html.section([attribute.class("mt-16")], [
+        home_section([
           section_heading(quote_view.title(language)),
           featured,
           more_link(
@@ -381,12 +394,18 @@ pub fn home_sections(
   ]
 }
 
+/// A home page section: its heading, content and link onward, evenly spaced.
+///
+fn home_section(children: List(Element(a))) -> Element(a) {
+  html.section([attribute.class("flex flex-col gap-6")], children)
+}
+
 fn section_heading(title: String) -> Element(a) {
-  html.h2([attribute.class("mb-6 text-h2 font-bold")], [html.text(title)])
+  html.h2([attribute.class("text-h2 font-bold")], [html.text(title)])
 }
 
 fn more_link(href: String, label: String) -> Element(a) {
-  html.p([attribute.class("mt-6")], [
+  html.p([], [
     html.a([attribute.href(href), attribute.class("text-primary underline")], [
       html.text(label <> " →"),
     ]),

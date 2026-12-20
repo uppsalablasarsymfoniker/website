@@ -112,12 +112,21 @@ pub fn detail_view(
           ])
         None -> element.none()
       },
-      document.prose(
-        [document.lang_if_different(language, text_language)],
-        text.body,
-      ),
-      gallery_view(site, language, item.gallery),
-      video_view.news_section(site, language, video.for_news(videos, item.slug)),
+      // The clips stand further apart from the text and its pictures.
+      html.div([attribute.class("flex flex-col gap-12")], [
+        html.div([attribute.class("flex flex-col gap-8")], [
+          document.prose(
+            [document.lang_if_different(language, text_language)],
+            text.body,
+          ),
+          gallery_view(site, language, item.gallery),
+        ]),
+        video_view.news_section(
+          site,
+          language,
+          video.for_news(videos, item.slug),
+        ),
+      ]),
     ]),
   ]
 }
@@ -227,7 +236,7 @@ fn gallery_view(
     _ ->
       html.ul(
         [
-          attribute.class("mt-8 flex max-w-(--container-prose) flex-wrap gap-4"),
+          attribute.class("flex max-w-(--container-prose) flex-wrap gap-4"),
           // The descriptions come from the Swedish file only.
           document.lang_if_different(language, Swedish),
         ],
