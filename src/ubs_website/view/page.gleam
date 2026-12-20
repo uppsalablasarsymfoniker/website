@@ -119,9 +119,7 @@ pub fn banner(site: Site, banner: Banner) -> Element(a) {
     ),
     html.div(
       [
-        attribute.class(
-          "xl:pointer-events-none xl:absolute xl:inset-0 xl:flex xl:items-end",
-        ),
+        attribute.class("xl:absolute xl:inset-0 xl:flex xl:items-end"),
       ],
       [
         html.div(
@@ -134,7 +132,7 @@ pub fn banner(site: Site, banner: Banner) -> Element(a) {
             html.p(
               [
                 attribute.class(
-                  "label-type text-accent xl:text-neutral-content",
+                  "max-w-xl label-type text-accent xl:text-neutral-content",
                 ),
               ],
               [
@@ -232,7 +230,7 @@ pub fn booking_section(
   )
 }
 
-/// The booking section's id, which the home page's booking box links to.
+/// The booking section's id, which the home page's booking button links to.
 ///
 fn booking_id(language: Language) -> String {
   language.pick(language, swedish: "boka-oss", english: "book-us")
@@ -398,8 +396,8 @@ pub fn account_name(url: String, prefix: String) -> String {
 // HOME ------------------------------------------------------------------------
 
 /// What the home page shows after its introduction: the next concert and a
-/// few more upcoming ones, ways to get involved, a featured video, the latest
-/// news, and what people say about the orchestra.
+/// few more upcoming ones, up to two clips, the latest news, and what people
+/// say about the orchestra.
 ///
 pub fn home_sections(
   site: Site,

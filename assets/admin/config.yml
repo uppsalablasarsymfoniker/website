@@ -101,7 +101,9 @@ collections:
                 label: Rad ovanför sloganen
                 widget: string
                 i18n: true
-                hint: Till exempel "Symfonisk blåsorkester i Uppsala sedan 2000".
+                hint: >-
+                  Till exempel "Symfonisk blåsorkester i Uppsala sedan 2000".
+                  Håll den kort, högst ungefär 50 tecken.
               - { name: slogan, label: Slogan, widget: string, i18n: true }
               - name: image
                 label: Foto

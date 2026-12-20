@@ -188,17 +188,17 @@ pub fn cards_view(
           [
             attribute.href(route.href(site, route.NewsItem(item.slug), language)),
             attribute.class(
-              "group flex h-full flex-col gap-2 rounded-lg border border-base-300 bg-card p-6 hover:border-primary",
+              "group flex h-full flex-col gap-2 rounded-lg border border-base-300 bg-card p-6 hover:border-primary focus-visible:border-primary",
             ),
           ],
           [
             html.span([attribute.class("label-type text-primary")], [
               date.view(item.date, language),
             ]),
-            html.span(
+            html.h3(
               [
                 attribute.class(
-                  "font-display text-h3 font-bold group-hover:text-primary",
+                  "font-display text-h3 font-bold group-hover:text-primary group-focus-visible:text-primary",
                 ),
                 document.lang_if_different(language, text_language),
               ],
@@ -214,6 +214,10 @@ pub fn cards_view(
                   [html.text(summary)],
                 )
               None -> element.none()
+            },
+            case text_language == language {
+              True -> element.none()
+              False -> document.in_swedish_label()
             },
           ],
         ),
