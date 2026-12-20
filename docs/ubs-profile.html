@@ -471,8 +471,12 @@
 
   .scale-row:last-child { border-bottom: none; }
 
-  /* A sample wider than a phone scrolls within its row at its real size. */
-  .scale-sample { min-width: 0; max-width: 100%; overflow-x: auto; white-space: nowrap; }
+  /* Samples wrap like text; a single word wider than the row (Display's
+     "Blåsarsymfoniker" on a phone) scrolls within it at its real size. The
+     padding leaves room for ascenders and descenders, which the tight line
+     heights would otherwise clip into a vertical scroll. */
+  .scale-sample { min-width: 0; max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: var(--space-2); }
+  .scale-row-stacked { flex-direction: column; align-items: flex-start; gap: var(--space-1); }
 
   .scale-label {
     color: var(--warm-gray);
@@ -1269,7 +1273,9 @@
 
   typeScale.forEach(t => {
     const row = document.createElement("div");
-    row.className = "scale-row";
+    // Display is wider than the column beside the labels, so its sample
+    // takes the whole row under them.
+    row.className = t.size >= 56 ? "scale-row scale-row-stacked" : "scale-row";
     row.innerHTML = `
       <span class="scale-label label-type">${t.label}</span>
       <span class="scale-spec">${t.size}px / ${t.lh} / ${t.tracking}</span>
