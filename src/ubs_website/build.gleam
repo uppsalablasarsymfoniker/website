@@ -40,6 +40,7 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     simplifile.copy_directory("assets", out)
     |> result.map_error(error.AssetsCouldNotBeCopied),
   )
+  use _ <- result.try(copy_profile(out))
   use images <- result.try(image.process(
     assets: "assets",
     cache: "build/images",
@@ -72,6 +73,32 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
   ))
 
   tailwind.run(input: "src/app.css", output: filepath.join(out, "css/site.css"))
+}
+
+/// The graphical profile, `docs/ubs-profile.html`, is published as it is at
+/// `/grafisk-profil/`, with the logos it shows beside it, so the board and
+/// designers can open it without the repository.
+///
+fn copy_profile(out: String) -> Result(Nil, Error) {
+  let folder = filepath.join(out, "grafisk-profil")
+  use _ <- result.try(
+    simplifile.create_directory_all(folder)
+    |> result.map_error(error.OutputCouldNotBeWritten(folder, _)),
+  )
+  [
+    #("docs/ubs-profile.html", "index.html"),
+    #("docs/ubs-logo.svg", "ubs-logo.svg"),
+    #("docs/ubs-logo-black.svg", "ubs-logo-black.svg"),
+    #("docs/ubs-logo-white.svg", "ubs-logo-white.svg"),
+  ]
+  |> list.try_each(fn(file) {
+    let #(source, name) = file
+    simplifile.copy_file(source, filepath.join(folder, name))
+    |> result.map_error(error.OutputCouldNotBeWritten(
+      filepath.join(folder, name),
+      _,
+    ))
+  })
 }
 
 /// Remove the previous build, so a page whose content was deleted is not

@@ -14,7 +14,7 @@ deployed from `main`. Cloudflare account: "Uppsala Blåsarsymfoniker"; the
 | What the site is and should be | `docs/plan.md`, edited in place |
 | Why it is that way | `docs/decisions/NNNN-*.md`, one record per decision |
 | What's done, next, and blocked | GitHub issues, grouped by milestone |
-| Colours, type, logo, spacing | `docs/ubs-profile.html` (source of truth) |
+| Colours, type, logo, spacing | `docs/ubs-profile.html` (source of truth), published at `/grafisk-profil/` |
 | How a new CMS editor gets access | `docs/editors.md` (Swedish, for editors) |
 
 ## Status and work

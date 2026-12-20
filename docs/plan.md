@@ -121,6 +121,7 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 | `/nyheter/`, `/nyheter/<slug>/` | `/en/news/`, `/en/news/<slug>/` |
 | `/tavlingar/` | `/en/competitions/` |
 | `/musiker/<slug>/` | `/en/musicians/<slug>/` |
+| `/grafisk-profil/` | (one page, in English) |
 | `/konserter/<year>/` | `/en/concerts/<year>/` |
 
 ## Repository layout
@@ -308,6 +309,7 @@ Footer: contact details and social links from `settings`, and below them the spo
 | Boka oss | Body from `pages/booking`; contact link |
 | Kontakt | Body from `pages/contact`; contact details and social links from `settings`; a Press section (`#press`) with a preview of the group photo and a link to the press folder, shown while `settings` names one |
 | 404 | Both languages on one page, with links home |
+| Grafisk profil | `/grafisk-profil/`: `docs/ubs-profile.html` as it is, with its logos, for the board and designers. Not in the menu |
 
 There are no recent photos of the orchestra, so the design must not depend on
 one: a typographic home page ([0011](decisions/0011-typographic-design.md)). Link previews use the concert's or news item's
