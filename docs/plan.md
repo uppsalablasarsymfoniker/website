@@ -83,7 +83,7 @@ see decisions [0001](decisions/0001-static-site-built-with-gleam.md),
 | CMS | Sveltia CMS, loaded from unpkg unversioned, as its docs recommend |
 | Hosting | Cloudflare Workers static assets, deployed from GitHub Actions ([0016](decisions/0016-cloudflare-hosting-now.md)). Rebuilt on push and daily, so a concert moves to "past" without an edit |
 | Images | Sveltia converts uploads to WebP in the browser; images are shown whole ([0010](decisions/0010-images-shown-whole.md)) |
-| Video | YouTube embeds via `youtube-nocookie.com` (proposed: [0014](decisions/0014-video-embeds.md)) |
+| Video | Our own thumbnail; a `youtube-nocookie.com` player only once play is pressed ([0021](decisions/0021-video-clips.md)) |
 
 ## Languages
 
@@ -121,6 +121,7 @@ Swedish is the default and lives at the site root; English lives under `/en/`
 | `/nyheter/`, `/nyheter/<slug>/` | `/en/news/`, `/en/news/<slug>/` |
 | `/tavlingar/` | `/en/competitions/` |
 | `/musiker/<slug>/` | `/en/musicians/<slug>/` |
+| `/filmklipp/` | `/en/videos/` |
 | `/grafisk-profil/` | (one page, in English) |
 | `/konserter/<year>/` | `/en/concerts/<year>/` |
 
@@ -191,9 +192,9 @@ migration, once it is decided what to keep.
 | `news` | `content/news/<slug>.<locale>.md` | title, summary, body · *Swedish only:* date, image, gallery (image and alt text each), competition (event, city, place, entrants, points, award) | A news item with a competition is also listed on `/tavlingar/` ([0017](decisions/0017-competitions-as-news-with-results.md)) |
 | `musicians` | `content/musicians/<slug>.<locale>.md` | instrument, body (the questions as headings, answers below) · *Swedish only:* name, photo | "Möt våra musiker": current members' own presentations ([0020](decisions/0020-no-member-list.md)) |
 | `quotes` | `content/quotes/<year>-<name>.toml` | name, role, role in English (optional), text, the text's language, year, portrait, featured | "Sagt om oss". Shown newest first, then by name. Each quote stays in the language it was said in. Featured ones show on the home page. |
+| `videos` | `content/videos/<date>-<title>.toml` | title, composer, YouTube ID or address, date, ensemble (UBS or Blåsarsinfonietta), news item, thumbnail, featured | "Filmklipp" on `/filmklipp/`, by year; also on their news item, and the newest featured one on the home page ([0021](decisions/0021-video-clips.md)) |
 | `settings` | `content/settings.toml` | email, phone, postal address, Facebook, Instagram, press folder, sponsors (name, link, white logo) | Footer and contact page. The press folder is a public Google Drive folder ("Pressmaterial" on the UBS shared drive, owned by info@) with full-size group photos and the logo kit. |
 | `competitions` | later | competition (SM/EM/VM), year, result, repertoire, report, images | Replaces the per-year `sm-2019`-style pages. |
-| `videos` | later | title, YouTube ID, composer, date | "Filmklipp". |
 | `galleries` | later | title, date, images | "Bilder". |
 | `press` | later | releases; press images with photographer credit | |
 

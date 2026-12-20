@@ -1,6 +1,6 @@
 # 0014. YouTube embeds without tracking cookies
 
-Status: Proposed · 2026-11-25
+Status: Superseded by [0021](0021-video-clips.md) · 2026-12-20
 
 ## Context
 
