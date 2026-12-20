@@ -6,7 +6,7 @@ allowed-tools: Read, Glob, Grep, Edit, Bash(grep:*), Bash(rg:*)
 
 UBS brand tokens for this project. **Source of truth: `docs/ubs-profile.html`** — open it for specimens, the live contrast matrix, and print values. Change that file first; `src/app.css` mirrors it.
 
-Every value below already exists as a Tailwind v4 `@theme` token in `src/app.css`. The names follow the profile's §06 theme map, so `bg-primary` means the same here as in Orkestra. **Use the token, never a raw hex.** A hex literal in markup or CSS is the bug this skill exists to prevent.
+Every value below already exists as a Tailwind v4 `@theme` token in `src/app.css`. The names follow the profile's §06 theme tokens, which name each color by its role. **Use the token, never a raw hex.** A hex literal in markup or CSS is the bug this skill exists to prevent.
 
 ## Ownership
 

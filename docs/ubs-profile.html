@@ -781,23 +781,23 @@
       <div id="spacingScale"></div>
       <h3 style="margin-top:var(--space-6)">Corner radius</h3>
       <p class="font-desc" style="margin:0">
-        Each step is one DaisyUI radius token, and DaisyUI decides which components use it:
-        <strong>4px</strong> <span class="code-chip">--radius-field</span> buttons, inputs, selects, tabs &middot;
-        <strong>6px</strong> <span class="code-chip">--radius-selector</span> badges, checkboxes, toggles &middot;
-        <strong>10px</strong> <span class="code-chip">--radius-box</span> cards, panels, modals, alerts.
+        Three steps, each a Tailwind token:
+        <strong>4px</strong> <span class="code-chip">rounded-sm</span> buttons, inputs, tags &middot;
+        <strong>6px</strong> <span class="code-chip">rounded-md</span> images, small panels, insets &middot;
+        <strong>10px</strong> <span class="code-chip">rounded-lg</span> cards, panels, larger images.
       </p>
       <div class="radius-grid" id="radiusScale"></div>
     </div>
   </section>
 
-  <!-- ── 06 DaisyUI Theme ─────────────────────────── -->
+  <!-- ── 06 Theme Tokens ─────────────────────────── -->
 
   <section>
     <div class="section-header">
       <span class="section-number">06</span>
-      <h2>DaisyUI Theme Mapping</h2>
+      <h2>Theme Tokens</h2>
     </div>
-    <p class="section-note">The <span class="code-chip">data-theme="ubs"</span> theme maps brand colors to DaisyUI semantic tokens. The last three rows are Tailwind <span class="code-chip">@theme</span> tokens for the colors DaisyUI has no slot for.</p>
+    <p class="section-note">The website names each brand color by its role, as a Tailwind <span class="code-chip">@theme</span> token in <span class="code-chip">src/app.css</span>, so <span class="code-chip">bg-primary</span> or <span class="code-chip">text-muted</span> is a utility class. Each surface color has a <span class="code-chip">-content</span> partner for text on it. Use the token, never the hex value.</p>
     <div class="table-scroll">
       <table class="theme-table">
         <thead>
@@ -960,8 +960,6 @@
     <p class="section-note">
       Color must never be the only signal. Pair every status with a word, an icon, or
       both &mdash; a red chip and a green chip are the same chip to a color-blind reader.
-      DaisyUI's <span class="code-chip">badge-*</span> and <span class="code-chip">alert-*</span>
-      components consume these tokens automatically.
     </p>
   </section>
 
@@ -1214,9 +1212,9 @@
   });
 
   const radii = [
-    { token: "--radius-sm", px: 4,  daisy: "--radius-field",    usage: "buttons, inputs, selects, tabs" },
-    { token: "--radius-md", px: 6,  daisy: "--radius-selector", usage: "badges, checkboxes, toggles, insets" },
-    { token: "--radius-lg", px: 10, daisy: "--radius-box",      usage: "cards, panels, modals, alerts" },
+    { token: "rounded-sm", px: 4,  usage: "buttons, inputs, tags" },
+    { token: "rounded-md", px: 6,  usage: "images, small panels, insets" },
+    { token: "rounded-lg", px: 10, usage: "cards, panels, larger images" },
   ];
 
   const radiusHost = document.getElementById("radiusScale");
@@ -1226,11 +1224,11 @@
     el.className = "radius-demo";
     el.style.borderRadius = r.px + "px";
     el.textContent = `${r.px}px`;
-    el.title = `${r.token} (${r.daisy}) — ${r.usage}`;
+    el.title = `${r.token} — ${r.usage}`;
     radiusHost.appendChild(el);
   });
 
-  /* ── 06 DaisyUI Theme Map ─── */
+  /* ── 06 Theme Tokens ─── */
 
   const themeTokens = [
     { token: "primary",           color: "#B2292E", variable: "--color-primary" },
@@ -1245,6 +1243,7 @@
     { token: "base-200",          color: "#F0EEEB", variable: "--color-base-200" },
     { token: "base-300",          color: "#E0DDD8", variable: "--color-base-300" },
     { token: "base-content",      color: "#1A1A1A", variable: "--color-base-content" },
+    { token: "card",              color: "#FFFFFF", variable: "--color-card" },
     { token: "error",             color: "#D01C29", variable: "--color-error" },
     { token: "error-content",     color: "#FAF8F5", variable: "--color-error-content" },
     { token: "success",           color: "#246E3A", variable: "--color-success" },
