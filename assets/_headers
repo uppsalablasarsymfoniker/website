@@ -6,3 +6,12 @@
 # replacing a font means giving it a new name (see assets/fonts/README.md).
 /fonts/*
   Cache-Control: public, max-age=31536000, immutable
+
+# The calendar feeds (ubs_website/meta/calendar). Calendar apps refetch them
+# every few hours; the site is rebuilt daily.
+/konserter/kalender.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600
+/en/concerts/calendar.ics
+  Content-Type: text/calendar; charset=utf-8
+  Cache-Control: public, max-age=3600

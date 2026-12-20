@@ -12,6 +12,7 @@ import ubs_website/data/concert.{
 }
 import ubs_website/data/entry.{type Text}
 import ubs_website/data/language.{type Language}
+import ubs_website/meta/calendar
 import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/date
@@ -35,8 +36,8 @@ pub fn list_view(
 
   [
     document.page_intro(text),
-    html.section([attribute.class("mb-16")], [
-      html.h2([attribute.class("mb-6 text-h2 font-bold")], [
+    html.section([attribute.class("mb-16 flex flex-col gap-6")], [
+      html.h2([attribute.class("text-h2 font-bold")], [
         html.text(language.pick(
           language,
           swedish: "Kommande",
@@ -61,6 +62,7 @@ pub fn list_view(
             },
           ])
       },
+      subscribe_link(site, language),
     ]),
     case past {
       [] -> element.none()
@@ -721,4 +723,25 @@ fn performance_time(
     Some(time) -> date.date_time_view(performance.date, time, language)
     None -> date.view(performance.date, language)
   }
+}
+
+/// A link that subscribes the visitor's calendar app to the upcoming
+/// performances (`ubs_website/meta/calendar`).
+///
+fn subscribe_link(site: Site, language: Language) -> Element(a) {
+  html.p([attribute.class("text-small")], [
+    html.a(
+      [
+        attribute.href(calendar.subscribe_url(site, language)),
+        attribute.class("text-primary underline"),
+      ],
+      [
+        html.text(language.pick(
+          language,
+          swedish: "Prenumerera på konserterna i din kalender",
+          english: "Subscribe to the concerts in your calendar",
+        )),
+      ],
+    ),
+  ])
 }

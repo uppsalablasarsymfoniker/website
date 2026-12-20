@@ -4,6 +4,7 @@ import filepath
 import gleam/dict
 import gleam/list
 import gleam/result
+import gleam/string
 import lustre/element.{type Element}
 import simplifile
 import ubs_website/data/concert
@@ -12,6 +13,7 @@ import ubs_website/data/language.{type Language}
 import ubs_website/data/video
 import ubs_website/error.{type Error}
 import ubs_website/image
+import ubs_website/meta/calendar
 import ubs_website/meta/redirects
 import ubs_website/meta/sitemap
 import ubs_website/route.{type Route}
@@ -75,6 +77,14 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     filepath.join(out, "sitemap.xml"),
     sitemap.from_routes(site, routes),
   ))
+  use _ <- result.try(
+    list.try_each(language.all, fn(language) {
+      write(
+        filepath.join(out, string.drop_start(calendar.path(language), 1)),
+        calendar.feed(site, language, content.concerts),
+      )
+    }),
+  )
   use _ <- result.try(write(
     filepath.join(out, "robots.txt"),
     sitemap.robots(site),

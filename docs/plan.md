@@ -295,7 +295,7 @@ Footer: contact details and social links from `settings`, and below them the spo
 | Page | Content |
 |---|---|
 | Hem | Intro from `pages/home`; the next concert, prominently; up to three more upcoming concerts; the join and booking boxes; the three latest news items; the featured "Sagt om oss" quotes, two at a time in a row that scrolls sideways with previous and next buttons, long ones cut after six lines with a button that shows the whole quote |
-| Konserter | Upcoming, soonest first; the most recent past years, whole, until at least six concerts show; links to every year |
+| Konserter | Upcoming, soonest first, and a link that subscribes a calendar app to them (an iCalendar feed of every upcoming performance at `/konserter/kalender.ics`, `/en/concerts/calendar.ics`, written by the build); the most recent past years, whole, until at least six concerts show; links to every year |
 | Konserter <år> | `/konserter/2019/` (`/en/concerts/2019/`): one year's past concerts, with links to the years either side |
 | Concert | Title, every performance date and time with its venue (shown once when they share one), ticket button while upcoming and a URL is set, image, body |
 | Nyheter | All news, newest first, with date and summary |
