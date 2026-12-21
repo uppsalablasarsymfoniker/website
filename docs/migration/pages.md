@@ -55,7 +55,7 @@ Not linked from the menu: `/nyheter/`, `/sponsorer/`, `/repertoar/`,
 | Hero | "Välkommen till Uppsala Blåsarsymfoniker", link to English, header image | Already in `content/pages/home.sv.md` |
 | Nästa framträdande | Next concert (Januarikalaset 2027), generated from posts | Generated from `content/concerts/` |
 | Kommande framträdanden | Upcoming list, generated | Generated |
-| Conductor search | "Uppsala Blåsarsymfoniker söker ny dirigent", links to a Google Form | Already migrated: `content/news/2026-11-01-vi-soker-ny-dirigent.*.md` |
+| Conductor search | "Uppsala Blåsarsymfoniker söker ny dirigent", links to a Google Form | Already migrated: `content/news/2026-08-01-vi-soker-ny-dirigent.*.md` |
 | Möt våra musiker | One member Q&A profile (a 2018 post) and a link to the member list | Rework: "Möt våra musiker" on the about page, each presentation at `/musiker/<slug>/` (decision 0020, #38) |
 | Om oss | Long history text. Says SM wins "fyra gånger" and EM "Våren 2022 … Amiens" as upcoming (stale) | Already reworked into `content/pages/about.sv.md` |
 | Spela med oss / Sponsorer | Two short calls to action, "Kontakta oss" | Covered by `/bli-medlem/` and `/kontakt/` |
