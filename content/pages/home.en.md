@@ -6,7 +6,7 @@ booking = "Book the orchestra"
 
 [banner]
 eyebrow = "Symphonic wind orchestra in Uppsala since 2000"
-slogan = "The joy of playing, with high ambition"
+slogan = "Played with joy, driven by ambition"
 image = "/images/home/ubs-grupp-2018.webp"
 image_alt = "Uppsala Blåsarsymfoniker lined up along the Fyris river, with Uppsala Cathedral behind."
 +++
