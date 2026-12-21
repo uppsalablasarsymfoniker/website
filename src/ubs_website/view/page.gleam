@@ -419,7 +419,12 @@ pub fn home_sections(
             swedish: "Nästa konsert",
             english: "Next concert",
           )),
-          concert_view.featured(site, language, next),
+          concert_view.featured(
+            site,
+            language,
+            next,
+            loading: concert_view.Lazy,
+          ),
           case list.take(rest, 3) {
             [] -> element.none()
             more -> concert_view.cards(site, language, more, concert_view.H3)

@@ -3,7 +3,7 @@
 import gleam/list
 import gleam/option.{type Option, None, Some}
 import gleam/string
-import lustre/attribute
+import lustre/attribute.{type Attribute}
 import lustre/element.{type Element}
 import lustre/element/html
 import ubs_website/data/entry.{type Text}
@@ -384,13 +384,19 @@ fn font_preloads(site: Site) -> Element(a) {
 /// SVG's proportions (viewBox 296.96 × 66.52), so the browser reserves the
 /// space before the file arrives; `class` sets the size.
 ///
-fn logo(site: Site, file: String, class: String) -> Element(a) {
+fn logo(
+  site: Site,
+  file: String,
+  class: String,
+  extra: List(Attribute(a)),
+) -> Element(a) {
   html.img([
     attribute.src(route.asset(site, "/images/" <> file)),
     attribute.width(297),
     attribute.height(67),
     attribute.alt(site_name),
     attribute.class(class),
+    ..extra
   ])
 }
 
@@ -501,6 +507,7 @@ fn header(
               site,
               "ubs-logotyp-liggande-versaler.svg",
               "h-14 w-auto md:h-18",
+              [],
             ),
           ],
         ),
@@ -660,6 +667,8 @@ fn footer(
           site,
           "ubs-logotyp-liggande-versaler-vit.svg",
           "h-14 w-auto self-start",
+          // Far down every page, so it waits until the reader nears it.
+          [attribute.attribute("loading", "lazy")],
         ),
         html.div([attribute.class("flex flex-col gap-2")], [
           html.h2([attribute.class("label-type font-body text-muted-inverse")], [

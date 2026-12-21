@@ -55,7 +55,7 @@ pub fn list_view(
           ])
         [next, ..later] ->
           html.div([attribute.class("flex flex-col gap-6")], [
-            featured(site, language, next),
+            featured(site, language, next, loading: Eager),
             case later {
               [] -> element.none()
               _ -> cards(site, language, later, H3)
@@ -367,12 +367,15 @@ pub fn detail_view(
   ]
 }
 
-/// The next concert, shown large on the home page.
+/// The next concert, shown large at the top of the concerts page and on the
+/// home page. `loading` is `Lazy` where it starts below the first screen, so
+/// its image doesn't hold up what is visible.
 ///
 pub fn featured(
   site: Site,
   language: Language,
   concert: Concert,
+  loading loading: Loading,
 ) -> Element(a) {
   let #(text, text_language) =
     language.with_fallback(
@@ -393,7 +396,7 @@ pub fn featured(
         site,
         concert.image,
         text.title,
-        Eager,
+        loading,
         Whole,
         "(min-width: 1024px) 550px, (min-width: 768px) 55vw, 100vw",
       ),
@@ -644,7 +647,7 @@ fn first_performance(
   ])
 }
 
-type Loading {
+pub type Loading {
   Eager
   Lazy
 }
