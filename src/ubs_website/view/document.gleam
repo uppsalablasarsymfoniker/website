@@ -251,7 +251,7 @@ fn swedish_label() -> Element(a) {
     [
       attribute.lang("en"),
       attribute.class(
-        "inline-block self-start rounded-md bg-base-200 px-2 py-1 text-small text-muted",
+        "inline-block self-start rounded-sm bg-base-200 px-2 py-1 text-small text-muted",
       ),
     ],
     [html.text("In Swedish")],
