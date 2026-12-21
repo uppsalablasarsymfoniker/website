@@ -202,6 +202,33 @@
 
   section { margin-bottom: var(--space-12); }
 
+  /* Contents: every section, in three columns on wide screens. */
+  .toc {
+    margin-bottom: var(--space-12);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border);
+  }
+  .toc ol {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-2) var(--space-6);
+  }
+  .toc a {
+    display: flex;
+    gap: var(--space-3);
+    align-items: baseline;
+    color: var(--black);
+    text-decoration: none;
+    font-size: var(--text-small);
+  }
+  .toc a:hover { color: var(--ubs-red); }
+  .toc-number { font-family: var(--font-display); color: var(--ubs-red); min-width: 20px; }
+  section { scroll-margin-top: var(--space-6); }
+  @media (max-width: 640px) {
+    .toc ol { grid-template-columns: repeat(2, 1fr); }
+  }
+
   .section-header {
     display: flex;
     align-items: baseline;
@@ -738,9 +765,25 @@
 
 <div class="container">
 
+  <nav class="toc" aria-label="Contents">
+    <ol>
+      <li><a href="#colors"><span class="toc-number">01</span>Color Palette</a></li>
+      <li><a href="#pairings"><span class="toc-number">02</span>Approved Pairings</a></li>
+      <li><a href="#typography"><span class="toc-number">03</span>Typography</a></li>
+      <li><a href="#type-scale"><span class="toc-number">04</span>Type Scale</a></li>
+      <li><a href="#spacing"><span class="toc-number">05</span>Spacing &amp; Radius</a></li>
+      <li><a href="#tokens"><span class="toc-number">06</span>Theme Tokens</a></li>
+      <li><a href="#logo"><span class="toc-number">07</span>Logo</a></li>
+      <li><a href="#status"><span class="toc-number">08</span>Status Colors</a></li>
+      <li><a href="#icons"><span class="toc-number">09</span>Icons</a></li>
+      <li><a href="#components"><span class="toc-number">10</span>Components</a></li>
+      <li><a href="#photography"><span class="toc-number">11</span>Photography</a></li>
+    </ol>
+  </nav>
+
   <!-- ── 01 Color Palette ─────────────────────────── -->
 
-  <section>
+  <section id="colors">
     <div class="section-header">
       <span class="section-number">01</span>
       <h2>Color Palette</h2>
@@ -751,7 +794,7 @@
 
   <!-- ── 02 Approved Pairings ─────────────────────── -->
 
-  <section>
+  <section id="pairings">
     <div class="section-header">
       <span class="section-number">02</span>
       <h2>Approved Pairings</h2>
@@ -767,7 +810,7 @@
 
   <!-- ── 03 Typography ────────────────────────────── -->
 
-  <section>
+  <section id="typography">
     <div class="section-header">
       <span class="section-number">03</span>
       <h2>Typography</h2>
@@ -818,7 +861,7 @@
 
   <!-- ── 04 Type Scale ────────────────────────────── -->
 
-  <section>
+  <section id="type-scale">
     <div class="section-header">
       <span class="section-number">04</span>
       <h2>Type Scale</h2>
@@ -829,7 +872,7 @@
 
   <!-- ── 05 Spacing & Radius ──────────────────────── -->
 
-  <section>
+  <section id="spacing">
     <div class="section-header">
       <span class="section-number">05</span>
       <h2>Spacing &amp; Radius</h2>
@@ -852,7 +895,7 @@
 
   <!-- ── 06 Theme Tokens ─────────────────────────── -->
 
-  <section>
+  <section id="tokens">
     <div class="section-header">
       <span class="section-number">06</span>
       <h2>Theme Tokens</h2>
@@ -874,7 +917,7 @@
 
   <!-- ── 07 Logo ──────────────────────────────────── -->
 
-  <section>
+  <section id="logo">
     <div class="section-header">
       <span class="section-number">07</span>
       <h2>Logo</h2>
@@ -978,13 +1021,10 @@
         <span class="guideline-value">The full-color mark on a Warm&nbsp;White tile with rounded corners, so it keeps its contrast on dark browser tabs, where red alone fails. The mark fills 84% of the tile's width, more than the clear space allows elsewhere, so it stays legible at 16px. Supplied as <span class="mono">images/favicon.svg</span> and <span class="mono">/favicon.ico</span> (16, 32 and 48px)</span>
       </div>
       <div class="guideline-row">
-        <span class="guideline-label">Link preview</span>
-        <span class="guideline-value">The image a page is shared with when it has none of its own: 1200&times;630 JPEG, a photograph above a UBS&nbsp;Black band with the white mark alone, centred, so a square crop keeps it whole. The name is left out, since a preview prints the page title beside it. Minimum sizes apply as the preview is shown, about 500px wide, so a size in the image is 2.4 times the screen minimum. Supplied as <span class="mono">images/og-default.jpg</span></span>
-      </div>
-      <div class="guideline-row">
         <span class="guideline-label">Clear space</span>
         <span class="guideline-value">25% of logo height on all sides (except the favicon tile)</span>
       </div>
+
       <div class="guideline-row">
         <span class="guideline-label">File formats</span>
         <span class="guideline-value">SVG preferred for web &amp; print; PNG only where SVG is unsupported</span>
@@ -1002,7 +1042,7 @@
 
   <!-- ── 08 Status Colors ─────────────────────────── -->
 
-  <section>
+  <section id="status">
     <div class="section-header">
       <span class="section-number">08</span>
       <h2>Status Colors</h2>
@@ -1033,7 +1073,7 @@
 
   <!-- ── 09 Icons ─────────────────────────────────── -->
 
-  <section>
+  <section id="icons">
     <div class="section-header">
       <span class="section-number">09</span>
       <h2>Icons</h2>
@@ -1063,11 +1103,44 @@
         <span class="guideline-value">Inline SVG, so it inherits color; never an icon font</span>
       </div>
     </div>
+  </section>
 
+  <!-- ── 10 Components ────────────────────────────── -->
+
+  <section id="components">
+    <div class="section-header">
+      <span class="section-number">10</span>
+      <h2>Components</h2>
+    </div>
+    <p class="section-note">
+      The few interactive parts the website is built from. Each is described
+      by its Tailwind classes, so the profile and the code say the same thing.
+    </p>
+    <h3 style="margin-top:var(--space-6)">Buttons and links</h3>
+    <p class="section-note">
+      A page's main action is a primary button; a second action beside it is a secondary one. Everything else is a text link.
+    </p>
+    <div class="card-surface">
+      <div class="guideline-row">
+        <span class="guideline-label">Primary</span>
+        <span class="guideline-value"><span class="mono">bg-primary text-primary-content rounded-sm px-5 py-2 font-semibold</span>; Dark&nbsp;Red on hover (<span class="mono">hover:bg-primary-hover</span>)</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Secondary</span>
+        <span class="guideline-value">The same size, <span class="mono">text-primary</span> with a 2px inset UBS&nbsp;Red ring (<span class="mono">ring-2 ring-inset ring-primary</span>), so it is as tall as the primary; filled Dark&nbsp;Red on hover (<span class="mono">hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content</span>), so a hovered secondary never looks like a resting primary</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Card links</span>
+        <span class="guideline-value">A card that is a link as a whole &mdash; a news item, a musician &mdash; has a Border hairline and turns its border and title UBS&nbsp;Red on hover; every change hover makes also happens on keyboard focus (<span class="mono">focus-visible</span>, <span class="mono">group-focus-visible</span>)</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Focus</span>
+        <span class="guideline-value">Every link and button keeps the site's 2px Dark&nbsp;Red focus outline</span>
+      </div>
+    </div>
     <h3 style="margin-top:var(--space-6)">Play control on a thumbnail</h3>
     <p class="section-note">
-      A video clip shows its thumbnail with a play control centred on it, and
-      the whole thumbnail is the tap target.
+      A video clip shows its still with a play control centred on it, and the whole still is the tap target.
     </p>
     <div class="card-surface">
       <div class="guideline-row">
@@ -1082,39 +1155,26 @@
         <span class="guideline-label">Contrast</span>
         <span class="guideline-value">The icon must clear 3:1 against its disc (white on UBS&nbsp;Red is 6.46:1, on Dark&nbsp;Red 9.21:1). The disc against the photo isn't rated, since the photo varies</span>
       </div>
-      <div class="guideline-row">
-        <span class="guideline-label">Thumbnail</span>
-        <span class="guideline-value">A 16:9 frame (<span class="mono">aspect-video</span>) that the still fills (<span class="mono">size-full object-cover</span>). Thumbnails aren't posters, so the rule that images are shown whole doesn't apply. Choose one with no logo or text where the control sits</span>
-      </div>
     </div>
+  </section>
 
-    <h3 style="margin-top:var(--space-6)">Buttons</h3>
+  <!-- ── 11 Photography ───────────────────────────── -->
+
+  <section id="photography">
+    <div class="section-header">
+      <span class="section-number">11</span>
+      <h2>Photography</h2>
+    </div>
     <p class="section-note">
-      A page's main action is a primary button; a second action beside it is
-      a secondary one. Everything else is a text link.
+      Photographs of the orchestra are replaced over time, so these rules keep
+      text readable and the subject in view whatever the photograph shows.
+      Concert posters are the exception: they are shown whole, never cropped.
     </p>
     <div class="card-surface">
       <div class="guideline-row">
-        <span class="guideline-label">Primary</span>
-        <span class="guideline-value"><span class="mono">bg-primary text-primary-content rounded-sm px-5 py-2 font-semibold</span>; Dark&nbsp;Red on hover (<span class="mono">hover:bg-primary-hover</span>)</span>
+        <span class="guideline-label">Banner</span>
+        <span class="guideline-value">A banner photograph fills its frame (4:3 on phones, 21:9 from 768px, at most 640px tall) and is cropped: it is a photograph, not a poster, so the rule that images are shown whole doesn't apply. Choose one with no text or logo in it. Its focal point may be set with <span class="mono">object-[x_y]</span>, the one arbitrary value allowed; it belongs to the photograph and changes with it</span>
       </div>
-      <div class="guideline-row">
-        <span class="guideline-label">Secondary</span>
-        <span class="guideline-value">The same size, <span class="mono">text-primary</span> with a 2px inset UBS&nbsp;Red ring (<span class="mono">ring-2 ring-inset ring-primary</span>), so it is as tall as the primary; filled Dark&nbsp;Red on hover (<span class="mono">hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content</span>), so a hovered secondary never looks like a resting primary</span>
-      </div>
-      <div class="guideline-row">
-        <span class="guideline-label">Focus</span>
-        <span class="guideline-value">Buttons keep the site's Dark&nbsp;Red focus outline. On a card link, every change hover makes &mdash; border, title color &mdash; also happens on keyboard focus (<span class="mono">focus-visible</span>, <span class="mono">group-focus-visible</span>)</span>
-      </div>
-    </div>
-
-    <h3 style="margin-top:var(--space-6)">Text on a photograph</h3>
-    <p class="section-note">
-      The home page opens with a photograph across the full width, with a
-      short line and a slogan on it. The photograph will be replaced, so the
-      text must stay readable whatever it shows.
-    </p>
-    <div class="card-surface">
       <div class="guideline-row">
         <span class="guideline-label">Text</span>
         <span class="guideline-value">Warm&nbsp;White (<span class="mono">text-neutral-content</span>) on a UBS&nbsp;Black overlay that is at least 65% opaque wherever text sits, so it passes 4.5:1 even over a white photograph. Opacity on UBS&nbsp;Black (<span class="mono">neutral/50</span>&ndash;<span class="mono">neutral/90</span>) is for overlays only</span>
@@ -1124,8 +1184,12 @@
         <span class="guideline-value">Text never covers the photograph's subject. Where it would, it moves off the photograph onto a UBS&nbsp;Black band under it (<span class="mono">bg-neutral</span>), as the home page does below 1280px</span>
       </div>
       <div class="guideline-row">
-        <span class="guideline-label">Crop</span>
-        <span class="guideline-value">A banner photograph fills its frame (4:3 on phones, 21:9 from 768px, at most 640px tall) and is cropped: it is a photograph, not a poster, so the rule that images are shown whole doesn't apply. Choose one with no text or logo in it. Its focal point may be set with <span class="mono">object-[x_y]</span>, the one arbitrary value allowed; it belongs to the photograph and changes with it</span>
+        <span class="guideline-label">Video stills</span>
+        <span class="guideline-value">A 16:9 frame (<span class="mono">aspect-video</span>) that the still fills (<span class="mono">size-full object-cover</span>). Thumbnails aren't posters, so the rule that images are shown whole doesn't apply. Choose one with no logo or text where the play control sits</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Link preview</span>
+        <span class="guideline-value">The image a page is shared with when it has none of its own: 1200&times;630 JPEG, a photograph above a UBS&nbsp;Black band with the white mark alone, centred, so a square crop keeps it whole. The name is left out, since a preview prints the page title beside it. Minimum sizes apply as the preview is shown, about 500px wide, so a size in the image is 2.4 times the screen minimum. Supplied as <span class="mono">images/og-default.jpg</span></span>
       </div>
     </div>
   </section>
