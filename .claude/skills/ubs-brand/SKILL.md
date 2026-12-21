@@ -105,7 +105,7 @@ Files live in `assets/images/` and are served from `images/` under the site's ba
 - `alt` is the orchestra name, not "UBS".
 - The full-color logo is a single UBS Red fill: 2.69:1 on black, below even the 3:1 floor for graphics. Never put it on a dark surface.
 
-## Icons (profile §09)
+## Icons (profile §09; the play control is in §10)
 
 Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon takes its link's color and hover color. Never a platform's own colors (Facebook blue, the Instagram gradient).
 
@@ -113,7 +113,7 @@ Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon
 - `size-6` (24px) when alone, inside a tap area of at least `size-10` (40px), and the link carries an `aria-label` naming where it leads.
 - **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video` frame that the still fills (`size-full object-cover`), holding a `size-6 translate-x-0.5` play icon in `text-primary-content` (the nudge centres the triangle optically); `group-hover:bg-primary-hover group-focus-visible:bg-primary-hover`. The whole thumbnail is the link. It is the only shadow in the website's pages. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
 
-## Buttons and text on photos (profile §09)
+## Buttons, cards and text on photos (profile §10 Components, §11 Photography)
 
 - **Primary button:** `bg-primary text-primary-content rounded-sm px-5 py-2 font-semibold hover:bg-primary-hover`.
 - **Secondary button** (beside a primary): same size, `text-primary ring-2 ring-inset ring-primary`, and on hover `hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content`.

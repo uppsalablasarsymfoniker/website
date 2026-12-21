@@ -166,7 +166,7 @@
 
   .header-logo {
     display: block;
-    height: 112px;
+    height: 72px;
     width: auto;
     margin-bottom: var(--space-8);
   }
@@ -370,6 +370,7 @@
 
   .pair-grid {
     display: grid;
+    align-items: start;
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
     gap: var(--space-3);
   }
@@ -716,7 +717,64 @@
     .guideline-row { grid-template-columns: 1fr; gap: var(--space-1); }
   }
 
+
+  /* ── Essentials ─────────────────────────────────── */
+  .essentials {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ubs-red);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-12);
+  }
+  .essentials h2 { color: var(--warm-gray); margin-bottom: var(--space-3); font-family: var(--font-body); font-size: var(--text-label); }
+  .essentials ul { list-style: none; display: grid; gap: var(--space-2); font-size: var(--text-small); color: var(--black); line-height: 1.6; }
+  .essentials li { padding-left: var(--space-4); position: relative; }
+  .essentials li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; border-radius: 50%; background: var(--brass); }
+  .essentials a, .section-note a { color: var(--ubs-red); }
+
+  .demo-caption a { color: inherit; text-decoration: underline; }
+
+  /* ── Live examples: the real components, styled as on the website ── */
+  .example {
+    display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4);
+    padding: var(--space-6); margin-bottom: var(--space-4);
+    background: var(--warm-white); border: 1px dashed var(--border); border-radius: var(--radius-lg);
+  }
+  .example-wide { align-items: flex-start; }
+  .ex-btn { display: inline-block; border-radius: var(--radius-sm); padding: var(--space-2) var(--space-5); font-weight: 600; font-size: var(--text-body); text-decoration: none; }
+  .ex-btn-primary { background: var(--ubs-red); color: #fff; }
+  .ex-btn-primary:hover { background: var(--dark-red); }
+  .ex-btn-secondary { color: var(--ubs-red); box-shadow: inset 0 0 0 2px var(--ubs-red); }
+  .ex-btn-secondary:hover { background: var(--dark-red); color: #fff; box-shadow: inset 0 0 0 2px var(--dark-red); }
+  .ex-card { display: flex; flex-direction: column; gap: var(--space-2); max-width: 260px; padding: var(--space-6); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); text-decoration: none; color: var(--black); }
+  .ex-card:hover, .ex-card:focus-visible { border-color: var(--ubs-red); }
+  .ex-card:hover .ex-card-title, .ex-card:focus-visible .ex-card-title { color: var(--ubs-red); }
+  .ex-card-date { color: var(--ubs-red); }
+  .ex-card-title { font-family: var(--font-display); font-size: var(--text-h3); font-weight: 700; line-height: 1.3; }
+  .ex-card-text { font-size: var(--text-small); color: var(--warm-gray); }
+  .ex-play { position: relative; display: block; width: 320px; max-width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
+  .ex-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .ex-play-disc { position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: var(--ubs-red); color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 6px -1px rgba(0,0,0,.1), 0 2px 4px -2px rgba(0,0,0,.1); }
+  .ex-play:hover .ex-play-disc, .ex-play:focus-visible .ex-play-disc { background: var(--dark-red); }
+  .ex-play-disc svg { width: 24px; height: 24px; transform: translateX(2px); }
+  .ex-banner-wrap { flex: 2 1 320px; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .ex-banner { position: relative; display: block; aspect-ratio: 21 / 9; border-radius: var(--radius-md); overflow: hidden; background: var(--black); }
+  .ex-banner img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; display: block; }
+  .ex-banner-fade { position: absolute; inset: 0; background: linear-gradient(to top left, rgba(26,26,26,.9), rgba(26,26,26,.65) 45%, transparent); }
+  .ex-banner-text { position: absolute; right: var(--space-4); bottom: var(--space-4); display: flex; flex-direction: column; align-items: flex-end; gap: var(--space-1); text-align: right; color: var(--warm-white); }
+  .ex-banner-text .label-type { font-size: 9px; }
+  .ex-banner-slogan { font-family: var(--font-display); font-weight: 700; font-size: var(--text-h3); line-height: 1.15; }
+  .ex-preview { flex: 1 1 200px; margin: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+  .ex-preview img { width: 100%; border-radius: var(--radius-md); display: block; }
+
   /* ── Footer ─────────────────────────────────────── */
+  .history { flex-basis: 100%; margin-top: var(--space-2); }
+  .history summary { cursor: pointer; color: var(--warm-gray); }
+  .history dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--space-1) var(--space-4); margin-top: var(--space-3); }
+  .history dt { font-family: var(--font-mono); color: var(--black); }
+  .history dd { margin: 0; }
+  @media (max-width: 640px) { .history dl { grid-template-columns: 1fr; } .history dd { margin-bottom: var(--space-2); } }
 
   /* As wide as the content column, so its rule lines up with the text. */
   .footer {
@@ -738,7 +796,7 @@
   @media (max-width: 600px) {
     .header { padding: var(--space-10) 0 var(--space-8); }
     .header-inner { padding: 0 var(--space-5); }
-    .header-logo { height: 80px; }
+    .header-logo { height: 56px; }
     .footer { width: calc(100% - 2 * var(--space-5)); }
     .header-title { font-size: var(--text-h2); }
     .container { padding: var(--space-8) var(--space-5) var(--space-12); }
@@ -756,7 +814,7 @@
 
 <header class="header">
   <div class="header-inner">
-    <img class="header-logo" src="ubs-logotyp-staende-vit.svg" alt="Uppsala Blåsarsymfoniker" lang="sv">
+    <img class="header-logo" src="ubs-logotyp-liggande-vit.svg" alt="Uppsala Blåsarsymfoniker" lang="sv">
     <h1 class="header-title">Graphical Profile</h1>
     <hr class="header-rule">
     <p class="header-desc">Brand guidelines and design tokens for digital and print use.</p>
@@ -780,6 +838,18 @@
       <li><a href="#photography"><span class="toc-number">11</span>Photography</a></li>
     </ol>
   </nav>
+
+  <aside class="essentials" aria-labelledby="essentials-title">
+    <h2 id="essentials-title" class="label-type">Essentials</h2>
+    <ul>
+      <li><strong>UBS&nbsp;Red</strong> is for actions and the logo; <strong>Dark&nbsp;Red</strong> for hover and focus.</li>
+      <li><strong>Warm&nbsp;Brass</strong> decorates; it is never text on a light surface.</li>
+      <li>On dark or red backgrounds use the <strong>white logo</strong>; on brass, the black one.</li>
+      <li><strong>Playfair Display</strong> for headings, H3 and up; <strong>Source Sans&nbsp;3</strong> for everything else.</li>
+      <li>Sizes from the <a href="#type-scale">type scale</a>, spacing on the <a href="#spacing">4px scale</a>, three corner radii.</li>
+      <li>Every text and background pair comes from <a href="#pairings">Approved Pairings</a>.</li>
+    </ul>
+  </aside>
 
   <!-- ── 01 Color Palette ─────────────────────────── -->
 
@@ -825,7 +895,7 @@
       <div class="font-sample" style="font-family:var(--font-display); font-size:var(--text-h2); font-weight:700; line-height:1.2" lang="sv">Uppsala Blåsarsymfoniker</div>
       <div class="font-meta">
         <span>Source: <strong>Google Fonts, self-hosted</strong></span>
-        <span>Weights: <strong>400, 700</strong></span>
+        <span>Weights: <strong>400, 700</strong> (the file covers 400&ndash;900)</span>
         <span class="code-chip">font-family: 'Playfair Display', Georgia, serif</span>
       </div>
     </div>
@@ -835,11 +905,11 @@
         <span class="font-name" style="font-family:var(--font-body)">Source Sans 3</span>
         <span class="font-role label-type">Body &amp; UI</span>
       </div>
-      <p class="font-desc">Clean, readable sans-serif for body copy and interface elements. Neutral complement to the expressive display face. Weight 300 is reserved for large intro copy &mdash; never for body text.</p>
+      <p class="font-desc">Clean, readable sans-serif for body copy and interface elements. Neutral complement to the expressive display face.</p>
       <div class="font-sample" style="font-family:var(--font-body)" lang="sv">Välkommen till Uppsala Blåsarsymfoniker &ndash; en amatörblåsorkester som erbjuder konserter och musikupplevelser i Uppsala.</div>
       <div class="font-meta">
         <span>Source: <strong>Google Fonts, self-hosted</strong></span>
-        <span>Weights: <strong>300, 400, 600</strong></span>
+        <span>Weights: <strong>400, 600</strong> (the file covers 200&ndash;900)</span>
         <span class="code-chip">font-family: 'Source Sans 3', 'Segoe UI', system-ui, sans-serif</span>
       </div>
     </div>
@@ -922,6 +992,11 @@
       <span class="section-number">07</span>
       <h2>Logo</h2>
     </div>
+    <p class="section-note">
+      Click a file name below to download that logo as SVG. PNG, PDF and EPS
+      versions, in colour and for print (CMYK and Pantone&nbsp;1805&nbsp;C), are
+      in the <a href="https://drive.google.com/drive/folders/1H-gnVn7DXgWxsjcAKp0fqpumXOgLVAqq">press folder</a>.
+    </p>
 
     <h3>Variants</h3>
     <p class="section-note">
@@ -932,19 +1007,19 @@
     <div class="logo-grid">
       <div class="logo-demo logo-demo-light">
         <img src="ubs-logo.svg" alt="UBS logo, full color on light background">
-        <span class="demo-caption caption-on-light">Full color on light &mdash; <span class="mono">ubs-logo.svg</span></span>
+        <span class="demo-caption caption-on-light">Full color on light &mdash; <a class="mono" href="ubs-logo.svg" download>ubs-logo.svg</a></span>
       </div>
       <div class="logo-demo logo-demo-dark">
         <img src="ubs-logo-white.svg" alt="UBS logo, white knockout on black">
-        <span class="demo-caption caption-on-dark">White knockout on black &mdash; <span class="mono">ubs-logo-white.svg</span></span>
+        <span class="demo-caption caption-on-dark">White knockout on black &mdash; <a class="mono" href="ubs-logo-white.svg" download>ubs-logo-white.svg</a></span>
       </div>
       <div class="logo-demo logo-demo-red">
         <img src="ubs-logo-white.svg" alt="UBS logo, white knockout on brand red">
-        <span class="demo-caption caption-on-red">White knockout on red &mdash; <span class="mono">ubs-logo-white.svg</span></span>
+        <span class="demo-caption caption-on-red">White knockout on red &mdash; <a class="mono" href="ubs-logo-white.svg" download>ubs-logo-white.svg</a></span>
       </div>
       <div class="logo-demo logo-demo-brass">
         <img src="ubs-logo-black.svg" alt="UBS logo, black knockout on brass">
-        <span class="demo-caption caption-on-brass">Black knockout on brass &mdash; <span class="mono">ubs-logo-black.svg</span></span>
+        <span class="demo-caption caption-on-brass">Black knockout on brass &mdash; <a class="mono" href="ubs-logo-black.svg" download>ubs-logo-black.svg</a></span>
       </div>
     </div>
 
@@ -958,19 +1033,19 @@
     <div class="logo-grid">
       <div class="logo-demo logo-demo-light logo-demo-wide">
         <img src="ubs-logotyp-liggande.svg" alt="UBS logo with the name beside it, full color on light background">
-        <span class="demo-caption caption-on-light">Horizontal &mdash; <span class="mono">ubs-logotyp-liggande.svg</span></span>
+        <span class="demo-caption caption-on-light">Horizontal &mdash; <a class="mono" href="ubs-logotyp-liggande.svg" download>ubs-logotyp-liggande.svg</a></span>
       </div>
       <div class="logo-demo logo-demo-dark logo-demo-wide">
         <img src="ubs-logotyp-liggande-vit.svg" alt="UBS logo with the name beside it, white on black">
-        <span class="demo-caption caption-on-dark">Horizontal, white &mdash; <span class="mono">ubs-logotyp-liggande-vit.svg</span></span>
+        <span class="demo-caption caption-on-dark">Horizontal, white &mdash; <a class="mono" href="ubs-logotyp-liggande-vit.svg" download>ubs-logotyp-liggande-vit.svg</a></span>
       </div>
       <div class="logo-demo logo-demo-light logo-demo-wide">
         <img src="ubs-logotyp-staende.svg" alt="UBS logo with the name below it, full color on light background">
-        <span class="demo-caption caption-on-light">Vertical &mdash; <span class="mono">ubs-logotyp-staende.svg</span></span>
+        <span class="demo-caption caption-on-light">Vertical &mdash; <a class="mono" href="ubs-logotyp-staende.svg" download>ubs-logotyp-staende.svg</a></span>
       </div>
       <div class="logo-demo logo-demo-dark logo-demo-wide">
         <img src="ubs-logotyp-staende-vit.svg" alt="UBS logo with the name below it, white on black">
-        <span class="demo-caption caption-on-dark">Vertical, white &mdash; <span class="mono">ubs-logotyp-staende-vit.svg</span></span>
+        <span class="demo-caption caption-on-dark">Vertical, white &mdash; <a class="mono" href="ubs-logotyp-staende-vit.svg" download>ubs-logotyp-staende-vit.svg</a></span>
       </div>
     </div>
 
@@ -1120,6 +1195,15 @@
     <p class="section-note">
       A page's main action is a primary button; a second action beside it is a secondary one. Everything else is a text link.
     </p>
+    <div class="example" aria-label="Examples">
+      <a class="ex-btn ex-btn-primary" href="#components">Spela med oss</a>
+      <a class="ex-btn ex-btn-secondary" href="#components">Boka orkestern</a>
+      <a class="ex-card" href="#components">
+        <span class="label-type ex-card-date">21 november 2026</span>
+        <span class="ex-card-title">EM 2026 i Stuttgart</span>
+        <span class="ex-card-text">Orkestern representerade Sverige i europamästerskapen.</span>
+      </a>
+    </div>
     <div class="card-surface">
       <div class="guideline-row">
         <span class="guideline-label">Primary</span>
@@ -1142,6 +1226,12 @@
     <p class="section-note">
       A video clip shows its still with a play control centred on it, and the whole still is the tap target.
     </p>
+    <div class="example">
+      <a class="ex-play" href="#components" aria-label="Spela Spartacus">
+        <img src="../images/videos/2017-07-23-spartacus.webp" alt="">
+        <span class="ex-play-disc"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z"/></svg></span>
+      </a>
+    </div>
     <div class="card-surface">
       <div class="guideline-row">
         <span class="guideline-label">Control</span>
@@ -1170,6 +1260,23 @@
       text readable and the subject in view whatever the photograph shows.
       Concert posters are the exception: they are shown whole, never cropped.
     </p>
+    <div class="example example-wide">
+      <figure class="ex-banner-wrap">
+        <span class="ex-banner">
+          <img src="../images/home/ubs-grupp-2018-800.webp" alt="">
+          <span class="ex-banner-fade" aria-hidden="true"></span>
+          <span class="ex-banner-text" lang="sv">
+            <span class="label-type">Symfonisk blåsorkester i Uppsala sedan 2000</span>
+            <span class="ex-banner-slogan">Spelglädje och hög ambition</span>
+          </span>
+        </span>
+        <figcaption class="demo-caption">The home page banner from 1280px: the text at the lower right, over the river</figcaption>
+      </figure>
+      <figure class="ex-preview">
+        <img src="../images/og-default.jpg" alt="The link-preview image: the group photo over a UBS Black band with the white mark.">
+        <figcaption class="demo-caption">Link preview &mdash; <a class="mono" href="../images/og-default.jpg" download>og-default.jpg</a></figcaption>
+      </figure>
+    </div>
     <div class="card-surface">
       <div class="guideline-row">
         <span class="guideline-label">Banner</span>
@@ -1200,7 +1307,20 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.8 &middot; 2026-12-21</span>
+  <span>Version 1.9 &middot; 2026-12-21</span>
+  <details class="history">
+    <summary>Version history</summary>
+    <dl>
+      <dt>1.9 &middot; 2026-12-21</dt><dd>The horizontal logo in the header; contents and essentials; Components and Photography sections with live examples; logo downloads; readable rule tables; font weights as used.</dd>
+      <dt>1.8 &middot; 2026-12-21</dt><dd>Header aligned with the content; link-preview rule.</dd>
+      <dt>1.7 &middot; 2026-12-20</dt><dd>Buttons, card focus and text on photographs.</dd>
+      <dt>1.6 &middot; 2026-12-20</dt><dd>Favicon on a light tile.</dd>
+      <dt>1.5 &middot; 2026-12-20</dt><dd>Play control, circles, and white on Dark&nbsp;Red.</dd>
+      <dt>1.4 &middot; 2026-12-20</dt><dd>Logos with the name; the site's own theme tokens.</dd>
+      <dt>1.3 &middot; 2026-11-28</dt><dd>Icons.</dd>
+      <dt>1.2 &middot; 2026-11-25</dt><dd>First version in the website's repository.</dd>
+    </dl>
+  </details>
 </footer>
 
 <script>
