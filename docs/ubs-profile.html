@@ -140,7 +140,7 @@
 
   .header {
     background: var(--black);
-    padding: var(--space-16) var(--space-8) var(--space-12);
+    padding: var(--space-16) 0 var(--space-12);
     position: relative;
     overflow: hidden;
   }
@@ -156,27 +156,19 @@
     pointer-events: none;
   }
 
+  /* The same box as .container, so the header lines up with the content. */
   .header-inner {
     max-width: 780px;
     margin: 0 auto;
+    padding: 0 var(--space-8);
     position: relative;
   }
 
   .header-logo {
-    display: flex;
-    align-items: center;
-    gap: var(--space-5);
-    margin-bottom: var(--space-4);
-  }
-
-  .header-logo img {
-    height: 56px;
-  }
-
-  .header-text {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-1);
+    display: block;
+    height: 112px;
+    width: auto;
+    margin-bottom: var(--space-8);
   }
 
   .header-title {
@@ -186,11 +178,6 @@
     color: var(--warm-white);
     letter-spacing: 0.5px;
     line-height: 1.15;
-  }
-
-  .header-subtitle {
-    color: var(--warm-gray-light);
-    letter-spacing: 3px;
   }
 
   .header-rule {
@@ -203,7 +190,7 @@
 
   .header-desc {
     font-size: var(--text-body);
-    font-weight: 300;
+    font-weight: 400;
     color: var(--warm-gray-light);
     max-width: 460px;
     line-height: 1.6;
@@ -698,10 +685,11 @@
 
   /* ── Footer ─────────────────────────────────────── */
 
+  /* As wide as the content column, so its rule lines up with the text. */
   .footer {
-    max-width: 780px;
+    width: min(716px, 100% - 2 * var(--space-8));
     margin: 0 auto;
-    padding: var(--space-6) var(--space-8) var(--space-12);
+    padding: var(--space-6) 0 var(--space-12);
     border-top: 1px solid var(--border);
     display: flex;
     justify-content: space-between;
@@ -715,8 +703,10 @@
   /* ── Responsive (mobile-first overrides) ────────── */
 
   @media (max-width: 600px) {
-    .header { padding: var(--space-10) var(--space-5) var(--space-8); }
-    .header-logo img { height: 40px; }
+    .header { padding: var(--space-10) 0 var(--space-8); }
+    .header-inner { padding: 0 var(--space-5); }
+    .header-logo { height: 80px; }
+    .footer { width: calc(100% - 2 * var(--space-5)); }
     .header-title { font-size: var(--text-h2); }
     .container { padding: var(--space-8) var(--space-5) var(--space-12); }
     h2 { font-size: var(--text-h3); }
@@ -733,13 +723,8 @@
 
 <header class="header">
   <div class="header-inner">
-    <div class="header-logo">
-      <img src="ubs-logo-white.svg" alt="Uppsala Blåsarsymfoniker">
-      <div class="header-text">
-        <h1 class="header-title">Graphical Profile</h1>
-        <span class="header-subtitle label-type" lang="sv">Uppsala Blåsarsymfoniker</span>
-      </div>
-    </div>
+    <img class="header-logo" src="ubs-logotyp-staende-vit.svg" alt="Uppsala Blåsarsymfoniker" lang="sv">
+    <h1 class="header-title">Graphical Profile</h1>
     <hr class="header-rule">
     <p class="header-desc">Brand guidelines and design tokens for digital and print use.</p>
   </div>
@@ -987,6 +972,10 @@
         <span class="guideline-value">The full-color mark on a Warm&nbsp;White tile with rounded corners, so it keeps its contrast on dark browser tabs, where red alone fails. The mark fills 84% of the tile's width, more than the clear space allows elsewhere, so it stays legible at 16px. Supplied as <span class="mono">images/favicon.svg</span> and <span class="mono">/favicon.ico</span> (16, 32 and 48px)</span>
       </div>
       <div class="guideline-row">
+        <span class="guideline-label">Link preview</span>
+        <span class="guideline-value">The image a page is shared with when it has none of its own: 1200&times;630 JPEG, a photograph above a UBS&nbsp;Black band with the white mark alone, centred, so a square crop keeps it whole. The name is left out, since a preview prints the page title beside it. Minimum sizes apply as the preview is shown, about 500px wide, so a size in the image is 2.4 times the screen minimum. Supplied as <span class="mono">images/og-default.jpg</span></span>
+      </div>
+      <div class="guideline-row">
         <span class="guideline-label">Clear space</span>
         <span class="guideline-value">25% of logo height on all sides (except the favicon tile)</span>
       </div>
@@ -1141,7 +1130,7 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.7 &middot; 2026-12-20</span>
+  <span>Version 1.8 &middot; 2026-12-21</span>
 </footer>
 
 <script>
