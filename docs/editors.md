@@ -20,14 +20,9 @@ från GitHub kommer.
 
 1. Gå till <https://website.uppsalablasarsymfoniker.workers.dev/admin/> och
    välj **Sign in with GitHub**. Godkänn appen **UBS Website CMS** första gången.
-2. Redigera och välj **Save**. Ändringen sparas som ett utkast, som bara
-   syns i redigeraren. Får du frågan **Send for Review** kan du välja
-   **Later**.
-3. Välj **Publish** när ändringen är klar. Den syns på webbplatsen efter
-   någon minut. Sparade men opublicerade ändringar finns under
-   **Editorial Workflow** i menyn högst upp, och där kan du också publicera
-   dem. Knappen **View on Live Site** öppnar sidan på webbplatsen. En ny
-   sida finns där först när ändringen har publicerats.
+2. Redigera och spara. Ändringen syns på webbplatsen efter någon minut.
+   Knappen **View on Live Site** öppnar sidan på webbplatsen. En ny sida
+   finns där först när ändringen har publicerats.
 
 Nya konserter och nyheter skrivs på svenska. Vill du lägga till en engelsk
 översättning slår du på engelska i redigerarens meny.

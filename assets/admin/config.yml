@@ -17,12 +17,6 @@ backend:
     uploadMedia: "content: upload {{path}}"
     deleteMedia: "content: delete {{path}}"
 
-# Each entry is saved as a pull request and merged by Publish: editors can't
-# push to main (docs/decisions/0029-editors-publish-through-pull-requests.md).
-# A new media_folder must also be listed in .github/CODEOWNERS, or editors
-# can't publish uploads to it without a review.
-publish_mode: editorial_workflow
-
 # The Gleam code reads an empty string as a value (an empty ticket link, say),
 # so optional fields left blank must be left out of the file.
 output:

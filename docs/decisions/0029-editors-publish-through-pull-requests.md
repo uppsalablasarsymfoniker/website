@@ -1,6 +1,6 @@
 # 0029. Editors publish content through pull requests
 
-Status: Accepted · 2026-12-21
+Status: Superseded by [0030](0030-editors-commit-directly.md) · 2026-12-21
 
 ## Context
 
