@@ -97,9 +97,11 @@ Files live in `assets/images/` and are served from `images/` under the site's ba
 | `ubs-logo.svg` | Light surfaces only (`bg-base-*`, white cards) |
 | `ubs-logo-white.svg` | `bg-neutral`/`bg-secondary`, `bg-primary`, and other darks |
 | `ubs-logo-black.svg` | `bg-accent` (brass) and light accents |
+| `ubs-logotyp-liggande-versaler.svg` | The horizontal logo with the name, on light surfaces (the website header) |
+| `ubs-logotyp-liggande-versaler-vit.svg` | The same in white, on dark surfaces (the footer) |
 | `favicon.svg`, `/favicon.ico` | The browser-tab icon only: the mark on a Warm White tile, so it works on dark tabs. The mark fills 84% of the tile's width; the 25% clear space and the 32px minimum don't apply to it (decision 0026) |
 
-- Minimum `h-8` (32px) on screen. Always pair with `w-auto`.
+- Minimum `h-8` (32px) on screen for the mark, `h-12` (48px) for the logo with the name. Always pair with `w-auto`.
 - Clear space: 25% of the rendered logo height on all four sides.
 - Never rotate, stretch, skew, apply any other color, or add shadows, glows, or outlines. CSS `filter` recoloring is not an approved variant — use the right file.
 - `alt` is the orchestra name, not "UBS".

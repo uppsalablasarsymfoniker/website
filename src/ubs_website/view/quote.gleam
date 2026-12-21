@@ -47,7 +47,7 @@ pub fn featured_view(
                 attribute.attribute("data-carousel-track", ""),
                 attribute.attribute("tabindex", "0"),
                 attribute.class(
-                  "-mr-4 flex snap-x snap-mandatory overflow-x-auto focus-visible:outline-2 focus-visible:outline-primary",
+                  "-mr-4 flex snap-x snap-mandatory overflow-x-auto",
                 ),
               ],
               list.index_map(featured, fn(quote, index) {
@@ -118,7 +118,7 @@ fn step_button(data: String, label: String, arrow: Element(a)) -> Element(a) {
       attribute.attribute("aria-controls", "sagt-om-oss-karusell"),
       attribute.attribute("aria-label", label),
       attribute.class(
-        "flex size-10 items-center justify-center rounded-sm border border-base-300 bg-card text-primary hover:border-primary aria-disabled:cursor-default aria-disabled:text-muted aria-disabled:hover:border-base-300 focus-visible:outline-2 focus-visible:outline-primary",
+        "flex size-10 items-center justify-center rounded-sm border border-base-300 bg-card text-primary hover:border-primary aria-disabled:cursor-default aria-disabled:text-muted aria-disabled:hover:border-base-300",
       ),
     ],
     [arrow],
@@ -150,9 +150,7 @@ pub fn all_view(
         html.div([attribute.class("relative")], [
           html.div(
             [
-              attribute.class(
-                "max-h-160 overflow-y-auto rounded-lg focus-visible:outline-2 focus-visible:outline-primary",
-              ),
+              attribute.class("max-h-160 overflow-y-auto rounded-lg"),
               attribute.attribute("tabindex", "0"),
               attribute.attribute("role", "region"),
               attribute.attribute("aria-labelledby", "sagt-om-oss"),
@@ -289,9 +287,7 @@ fn card(
                 english: "Show less",
               ),
             ),
-            attribute.class(
-              "self-start text-small text-primary underline focus-visible:outline-2 focus-visible:outline-primary",
-            ),
+            attribute.class("self-start text-small text-primary underline"),
           ],
           [
             html.text(language.pick(
