@@ -1,4 +1,3 @@
-import gleam/list
 import gleam/option.{type Option, None, Some}
 import ubs_website/data/competition.{
   type Competition, Competition, Gold, SwedishChampionship, WorldMusicContest,
@@ -60,17 +59,6 @@ pub fn unknown_event_names_the_field_test() -> Nil {
 pub fn missing_city_test() -> Nil {
   assert read("[competition]\nevent = \"em\"")
     == Error(error.ContentMissingField("news.sv.md (competition)", "city"))
-}
-
-pub fn every_key_round_trips_test() -> Nil {
-  list.each(competition.events, fn(event) {
-    assert competition.event_from_key(competition.event_to_key(event))
-      == Ok(event)
-  })
-  list.each(competition.awards, fn(award) {
-    assert competition.award_from_key(competition.award_to_key(award))
-      == Ok(award)
-  })
 }
 
 pub fn place_below_one_test() -> Nil {

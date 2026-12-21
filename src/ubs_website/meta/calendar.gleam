@@ -78,7 +78,7 @@ pub fn feed(site: Site, language: Language, concerts: List(Concert)) -> String {
       })
       |> list.map(fn(performance) { #(concert, performance.0, performance.1) })
     })
-    |> list.sort(fn(a, b) { compare_start(a.1, b.1) })
+    |> list.sort(fn(a, b) { concert.compare_performances(a.1, b.1) })
     |> list.flat_map(fn(found) {
       let #(concert, performance, number) = found
       event(site, language, concert, performance, number)
@@ -116,19 +116,6 @@ fn numbered(performances: List(Performance)) -> List(#(Performance, Int)) {
       |> list.count(fn(other) { other.date == performance.date })
     #(performance, earlier + 1)
   })
-}
-
-/// By date, then by time; a performance without a time comes first on its day.
-///
-fn compare_start(a: Performance, b: Performance) -> order.Order {
-  use <- order.lazy_break_tie(calendar.naive_date_compare(a.date, b.date))
-  case a.time, b.time {
-    None, None -> order.Eq
-    None, Some(_) -> order.Lt
-    Some(_), None -> order.Gt
-    Some(a), Some(b) ->
-      int.compare(a.hours * 60 + a.minutes, b.hours * 60 + b.minutes)
-  }
 }
 
 fn event(

@@ -18,7 +18,7 @@
 // IMPORTS ---------------------------------------------------------------------
 
 import gleam/list
-import gleam/option.{type Option, None, Some}
+import gleam/option.{type Option}
 import gleam/result
 import gleam/string
 import ubs_website/data/entry.{type Entry}
@@ -55,10 +55,10 @@ pub fn load(directory: String) -> Result(List(Musician), Error) {
       use name <- result.try(entry.string(source, "name"))
       use image <- result.try(entry.optional_string(source, "image"))
       use swedish <- result.try(presentation(source))
-      use english <- result.try(case translations.english {
-        Some(english) -> presentation(english) |> result.map(Some)
-        None -> Ok(None)
-      })
+      use english <- result.try(entry.translation(
+        translations.english,
+        presentation,
+      ))
 
       Ok(Musician(slug: translations.slug, name:, image:, swedish:, english:))
     }),

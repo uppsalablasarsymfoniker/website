@@ -1,6 +1,5 @@
 // IMPORTS ---------------------------------------------------------------------
 
-import gleam/option.{None, Some}
 import gleam/result
 import ubs_website/data/entry.{type Entry, type Text}
 import ubs_website/data/language.{type Translated, Translated}
@@ -98,7 +97,7 @@ fn read(
 
 fn home(source: Entry) -> Result(Home, Error) {
   use text <- result.try(entry.text(source))
-  use banner <- result.try(table(source, "banner", banner))
+  use banner <- result.try(entry.table(source, "banner") |> result.try(banner))
   use join <- result.try(entry.string(source, "join"))
   use booking <- result.try(entry.string(source, "booking"))
   Ok(Home(text:, banner:, join:, booking:))
@@ -114,8 +113,10 @@ fn banner(source: Entry) -> Result(Banner, Error) {
 
 fn contact(source: Entry) -> Result(Contact, Error) {
   use text <- result.try(entry.text(source))
-  use booking <- result.try(table(source, "booking", booking))
-  use press <- result.try(table(source, "press", press))
+  use booking <- result.try(
+    entry.table(source, "booking") |> result.try(booking),
+  )
+  use press <- result.try(entry.table(source, "press") |> result.try(press))
   Ok(Contact(text:, booking:, press:))
 }
 
@@ -140,18 +141,4 @@ fn press(source: Entry) -> Result(Press, Error) {
     caption:,
     button:,
   ))
-}
-
-/// A table the page must have, read as its own entry.
-///
-fn table(
-  source: Entry,
-  field: String,
-  decode: fn(Entry) -> Result(a, Error),
-) -> Result(a, Error) {
-  use found <- result.try(entry.optional_table(source, field))
-  case found {
-    Some(found) -> decode(found)
-    None -> Error(error.ContentMissingField(source.path, field))
-  }
 }

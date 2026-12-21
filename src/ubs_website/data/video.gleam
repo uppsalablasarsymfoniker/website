@@ -19,15 +19,13 @@
 
 // IMPORTS ---------------------------------------------------------------------
 
-import filepath
 import gleam/list
 import gleam/option.{type Option, None, Some}
 import gleam/order
 import gleam/result
 import gleam/string
 import gleam/time/calendar.{type Date}
-import simplifile
-import ubs_website/data/entry
+import ubs_website/data/entry.{type Entry}
 import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
@@ -61,29 +59,14 @@ pub type Ensemble {
 // CONSTRUCTORS ----------------------------------------------------------------
 
 /// Every clip, newest first, those on the same day by title. `news` is the
-/// slugs of the news items a clip may name; any other is an error. Any file
-/// other than `<name>.toml` is an error; hidden files are ignored.
+/// slugs of the news items a clip may name; any other is an error.
 ///
 pub fn load(
   directory: String,
   news: List(String),
 ) -> Result(List(Video), Error) {
-  use files <- result.try(
-    simplifile.read_directory(directory)
-    |> result.map_error(error.ContentCouldNotBeListed(directory, _)),
-  )
-  use videos <- result.map(
-    files
-    |> list.filter(fn(file) { !string.starts_with(file, ".") })
-    |> list.sort(string.compare)
-    |> list.try_map(fn(file) {
-      let path = filepath.join(directory, file)
-      case string.ends_with(file, ".toml") {
-        True -> read(path, news)
-        False -> Error(error.ContentUnexpectedFile(path))
-      }
-    }),
-  )
+  use entries <- result.try(entry.read_data_collection(directory))
+  use videos <- result.map(list.try_map(entries, from_entry(_, news)))
 
   list.sort(videos, fn(a, b) {
     calendar.naive_date_compare(b.date, a.date)
@@ -91,8 +74,8 @@ pub fn load(
   })
 }
 
-fn read(path: String, news_slugs: List(String)) -> Result(Video, Error) {
-  use item <- result.try(entry.read_data(path))
+fn from_entry(item: Entry, news_slugs: List(String)) -> Result(Video, Error) {
+  let path = item.path
   use title <- result.try(entry.string(item, "title"))
   use composer <- result.try(entry.optional_string(item, "composer"))
   use youtube <- result.try(entry.string(item, "youtube"))

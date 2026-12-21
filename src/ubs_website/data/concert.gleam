@@ -77,7 +77,7 @@ pub fn load(directory: String) -> Result(List(Concert), Error) {
   use ticket_url <- result.try(entry.optional_string(source, "ticket_url"))
   use image <- result.try(entry.optional_string(source, "image"))
   use swedish <- result.try(entry.text(source))
-  use english <- result.try(entry.optional_text(translations.english))
+  use english <- result.try(entry.translation(translations.english, entry.text))
 
   let sorted = list.sort(performances, compare_performances)
   use performances <- result.try(case sorted {
@@ -172,9 +172,11 @@ fn compare_first_performance(a: Concert, b: Concert) -> order.Order {
   compare_performances(a.performances.first, b.performances.first)
 }
 
-fn compare_performances(a: Performance, b: Performance) -> order.Order {
+/// By date, then by time; a performance without a known time comes first on
+/// its day.
+///
+pub fn compare_performances(a: Performance, b: Performance) -> order.Order {
   use <- order.lazy_break_tie(calendar.naive_date_compare(a.date, b.date))
-  // On the same day, a performance without a known time comes first.
   case a.time, b.time {
     None, None -> order.Eq
     None, Some(_) -> order.Lt

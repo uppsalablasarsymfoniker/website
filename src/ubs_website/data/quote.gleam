@@ -15,15 +15,13 @@
 
 // IMPORTS ---------------------------------------------------------------------
 
-import filepath
 import gleam/int
 import gleam/list
 import gleam/option.{type Option}
 import gleam/order
 import gleam/result
 import gleam/string
-import simplifile
-import ubs_website/data/entry
+import ubs_website/data/entry.{type Entry}
 import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
@@ -53,30 +51,11 @@ pub const languages = ["sv", "en", "da", "no", "de"]
 // CONSTRUCTORS ----------------------------------------------------------------
 
 /// Every quote, newest first; quotes from the same year by name, then by
-/// file name. Any file other than `<name>.toml` is an error rather than left
-/// off the site; hidden files are ignored.
+/// file name.
 ///
 pub fn load(directory: String) -> Result(List(Quote), Error) {
-  use files <- result.try(
-    simplifile.read_directory(directory)
-    |> result.map_error(error.ContentCouldNotBeListed(directory, _)),
-  )
-  let files =
-    files
-    |> list.filter(fn(file) { !string.starts_with(file, ".") })
-    // By name without the extension, so `x.toml` comes before `x-2.toml`.
-    |> list.sort(fn(a, b) {
-      string.compare(filepath.strip_extension(a), filepath.strip_extension(b))
-    })
-  use quotes <- result.map(
-    list.try_map(files, fn(file) {
-      let path = filepath.join(directory, file)
-      case string.ends_with(file, ".toml") {
-        True -> read(path)
-        False -> Error(error.ContentUnexpectedFile(path))
-      }
-    }),
-  )
+  use entries <- result.try(entry.read_data_collection(directory))
+  use quotes <- result.map(list.try_map(entries, from_entry))
 
   list.sort(quotes, fn(a, b) {
     int.compare(b.year, a.year)
@@ -84,8 +63,7 @@ pub fn load(directory: String) -> Result(List(Quote), Error) {
   })
 }
 
-fn read(path: String) -> Result(Quote, Error) {
-  use item <- result.try(entry.read_data(path))
+fn from_entry(item: Entry) -> Result(Quote, Error) {
   use name <- result.try(entry.string(item, "name"))
   use role <- result.try(entry.string(item, "role"))
   use role_english <- result.try(entry.optional_string(item, "role_en"))
@@ -100,11 +78,7 @@ fn read(path: String) -> Result(Quote, Error) {
         "one of sv, en, da, no or de",
       ))
   })
-  use year <- result.try(entry.optional_int(item, "year"))
-  use year <- result.try(option.to_result(
-    year,
-    error.ContentMissingField(item.path, "year"),
-  ))
+  use year <- result.try(entry.int(item, "year"))
   use portrait <- result.try(entry.optional_string(item, "portrait"))
   use featured <- result.try(entry.bool(item, "featured"))
 

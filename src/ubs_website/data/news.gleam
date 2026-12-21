@@ -50,7 +50,10 @@ pub fn load(directory: String) -> Result(List(NewsItem), Error) {
       use competition <- result.try(competition.from_entry(source))
       use gallery <- result.try(gallery(source))
       use swedish <- result.try(entry.text(source))
-      use english <- result.try(entry.optional_text(translations.english))
+      use english <- result.try(entry.translation(
+        translations.english,
+        entry.text,
+      ))
 
       Ok(NewsItem(
         slug: translations.slug,

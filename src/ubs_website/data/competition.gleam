@@ -51,12 +51,6 @@ pub type Award {
   Bronze
 }
 
-// CONSTANTS -------------------------------------------------------------------
-
-pub const events = [SwedishChampionship, EuropeanChampionship, WorldMusicContest]
-
-pub const awards = [Gold, Silver, Bronze]
-
 // CONSTRUCTORS ----------------------------------------------------------------
 
 /// The news item's `[competition]` table, if it has one.
@@ -135,19 +129,7 @@ pub fn from_entry(item: Entry) -> Result(Option(Competition), Error) {
   }
 }
 
-// CONVERSIONS -----------------------------------------------------------------
-
-/// The key stored in the file and offered by the CMS.
-///
-pub fn event_to_key(event: Event) -> String {
-  case event {
-    SwedishChampionship -> "sm"
-    EuropeanChampionship -> "em"
-    WorldMusicContest -> "vm"
-  }
-}
-
-pub fn event_from_key(key: String) -> Result(Event, Nil) {
+fn event_from_key(key: String) -> Result(Event, Nil) {
   case key {
     "sm" -> Ok(SwedishChampionship)
     "em" -> Ok(EuropeanChampionship)
@@ -156,15 +138,7 @@ pub fn event_from_key(key: String) -> Result(Event, Nil) {
   }
 }
 
-pub fn award_to_key(award: Award) -> String {
-  case award {
-    Gold -> "gold"
-    Silver -> "silver"
-    Bronze -> "bronze"
-  }
-}
-
-pub fn award_from_key(key: String) -> Result(Award, Nil) {
+fn award_from_key(key: String) -> Result(Award, Nil) {
   case key {
     "gold" -> Ok(Gold)
     "silver" -> Ok(Silver)
