@@ -20,31 +20,18 @@ pub fn detail_view(
   musician: Musician,
 ) -> List(Element(a)) {
   let #(presentation, text_language) =
-    language.with_fallback(
-      language,
-      swedish: musician.swedish,
-      english: musician.english,
-    )
+    musician.presentation_in(musician, language)
 
   [
     html.article([], [
-      html.p([attribute.class("mb-4")], [
-        html.a(
-          [
-            attribute.href(
-              route.href(site, route.About, language) <> "#" <> section_id,
-            ),
-            attribute.class("text-small text-primary hover:underline"),
-          ],
-          [
-            html.text(language.pick(
-              language,
-              swedish: "← Alla musiker",
-              english: "← All musicians",
-            )),
-          ],
+      document.back_link(
+        route.href(site, route.About, language) <> "#" <> section_id,
+        language.pick(
+          language,
+          swedish: "Alla musiker",
+          english: "All musicians",
         ),
-      ]),
+      ),
       html.div([attribute.class("grid gap-8 md:grid-cols-3")], [
         case musician.image {
           Some(image) ->
@@ -84,12 +71,7 @@ pub fn detail_view(
 }
 
 pub fn detail_meta(language: Language, musician: Musician) -> Meta {
-  let #(presentation, _) =
-    language.with_fallback(
-      language,
-      swedish: musician.swedish,
-      english: musician.english,
-    )
+  let #(presentation, _) = musician.presentation_in(musician, language)
 
   Meta(
     title: musician.name,
@@ -99,7 +81,7 @@ pub fn detail_meta(language: Language, musician: Musician) -> Meta {
   )
 }
 
-pub fn title(language: Language) -> String {
+fn title(language: Language) -> String {
   language.pick(
     language,
     swedish: "Möt våra musiker",
@@ -144,11 +126,7 @@ pub fn about_section(
 ///
 fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
   let #(presentation, text_language) =
-    language.with_fallback(
-      language,
-      swedish: musician.swedish,
-      english: musician.english,
-    )
+    musician.presentation_in(musician, language)
 
   html.a(
     [

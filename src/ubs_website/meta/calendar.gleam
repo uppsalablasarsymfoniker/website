@@ -125,12 +125,7 @@ fn event(
   performance: Performance,
   number: Int,
 ) -> List(String) {
-  let #(text, _) =
-    language.with_fallback(
-      language,
-      swedish: concert.swedish,
-      english: concert.english,
-    )
+  let #(text, _) = concert.text(concert, language)
   let page = route.url(site, route.Concert(concert.slug), language)
   let start = case performance.time {
     Some(time) -> [

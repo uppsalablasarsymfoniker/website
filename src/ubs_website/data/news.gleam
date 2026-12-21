@@ -7,6 +7,7 @@ import gleam/result
 import gleam/time/calendar.{type Date}
 import ubs_website/data/competition.{type Competition}
 import ubs_website/data/entry.{type Text}
+import ubs_website/data/language.{type Language}
 import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
@@ -79,4 +80,13 @@ fn gallery(source: entry.Entry) -> Result(List(Picture), Error) {
     use description <- result.try(entry.string(picture, "alt"))
     Ok(Picture(path:, description:))
   })
+}
+
+// QUERIES ---------------------------------------------------------------------
+
+/// The item's text in `language` when it has been translated, otherwise in
+/// Swedish, together with the language returned.
+///
+pub fn text(item: NewsItem, language: Language) -> #(Text, Language) {
+  language.with_fallback(language, swedish: item.swedish, english: item.english)
 }

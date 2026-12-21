@@ -27,6 +27,18 @@ pub type Meta {
   )
 }
 
+/// The metadata of a page made from an entry's text: its title, and its
+/// summary as the description.
+///
+pub fn meta(text: Text, route: Route, image: Option(String)) -> Meta {
+  Meta(
+    title: text.title,
+    description: option.unwrap(text.summary, ""),
+    route:,
+    image:,
+  )
+}
+
 // CONSTANTS -------------------------------------------------------------------
 
 const site_name = "Uppsala Blåsarsymfoniker"
@@ -45,31 +57,10 @@ const navigation = [
 
 /// A complete HTML page: head metadata, header, the given body, and footer.
 ///
-pub fn view(
-  site: Site,
-  settings: Settings,
-  language: Language,
-  meta: Meta,
-  body: List(Element(a)),
-) -> Element(a) {
-  page(site, settings, language, meta, element.none(), body)
-}
-
-/// A page with a `banner` across the full width of the window between the
-/// header and the body, as on the home page.
+/// `banner` goes across the full width of the window between the header and
+/// the body, as on the home page; other pages pass `element.none()`.
 ///
-pub fn view_with_banner(
-  site: Site,
-  settings: Settings,
-  language: Language,
-  meta: Meta,
-  banner: Element(a),
-  body: List(Element(a)),
-) -> Element(a) {
-  page(site, settings, language, meta, banner, body)
-}
-
-fn page(
+pub fn view(
   site: Site,
   settings: Settings,
   language: Language,
@@ -158,26 +149,17 @@ pub fn full_title(meta: Meta) -> String {
 ///
 pub fn not_found(site: Site, settings: Settings) -> Element(a) {
   html.html([attribute.lang("sv")], [
-    html.head([], [
-      html.meta([attribute.charset("utf-8")]),
-      html.meta([
-        attribute.name("viewport"),
-        attribute.content("width=device-width, initial-scale=1"),
+    html.head(
+      [],
+      list.flatten([
+        charset_and_viewport(),
+        [
+          html.title([], "Sidan finns inte – " <> site_name),
+          html.meta([attribute.name("robots"), attribute.content("noindex")]),
+        ],
+        icon_styles_and_analytics(site),
       ]),
-      html.title([], "Sidan finns inte – " <> site_name),
-      html.meta([attribute.name("robots"), attribute.content("noindex")]),
-      html.link([
-        attribute.rel("icon"),
-        attribute.type_("image/svg+xml"),
-        attribute.href(route.asset(site, "/images/favicon.svg")),
-      ]),
-      html.link([
-        attribute.rel("stylesheet"),
-        attribute.href(route.asset(site, "/css/site.css")),
-      ]),
-      font_preloads(site),
-      analytics(site.analytics_token),
-    ]),
+    ),
     html.body([attribute.class("flex min-h-screen flex-col")], [
       header(site, Swedish, None),
       html.main(
@@ -245,13 +227,26 @@ pub fn fallback_notice(
   case language, text_language {
     English, Swedish ->
       html.p([attribute.class("mb-6"), attribute.lang("en")], [
-        in_swedish_label(),
+        swedish_label(),
       ])
     English, English | Swedish, _ -> element.none()
   }
 }
 
-pub fn in_swedish_label() -> Element(a) {
+/// The "In Swedish" label, on an item whose text is shown in another
+/// language than the page's.
+///
+pub fn in_swedish_label(
+  language: Language,
+  text_language: Language,
+) -> Element(a) {
+  case language == text_language {
+    True -> element.none()
+    False -> swedish_label()
+  }
+}
+
+fn swedish_label() -> Element(a) {
   html.span(
     [
       attribute.lang("en"),
@@ -273,6 +268,50 @@ pub fn lang_if_different(
     True -> attribute.none()
     False -> attribute.lang(language.code(text_language))
   }
+}
+
+// COMPONENTS ------------------------------------------------------------------
+
+/// The link back to the list a page belongs to, above its title.
+///
+pub fn back_link(href: String, label: String) -> Element(a) {
+  html.p([attribute.class("mb-4")], [
+    html.a(
+      [
+        attribute.href(href),
+        attribute.class("text-small text-primary hover:underline"),
+      ],
+      [html.text("← " <> label)],
+    ),
+  ])
+}
+
+/// A link onward after a selection, such as to every concert.
+///
+pub fn more_link(href: String, label: String) -> Element(a) {
+  html.p([], [
+    html.a([attribute.href(href), attribute.class("text-primary underline")], [
+      html.text(label <> " →"),
+    ]),
+  ])
+}
+
+/// A link styled as the site's primary button.
+///
+pub fn button_link(href: String, label: String) -> Element(a) {
+  html.a(
+    [
+      attribute.href(href),
+      attribute.class(
+        "inline-block rounded-sm bg-primary px-5 py-2 font-semibold text-primary-content hover:bg-primary-hover",
+      ),
+    ],
+    [html.text(label)],
+  )
+}
+
+pub fn section_heading(title: String) -> Element(a) {
+  html.h2([attribute.class("text-h2 font-bold")], [html.text(title)])
 }
 
 // HEAD ------------------------------------------------------------------------
@@ -298,48 +337,64 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
     ]
   }
 
-  html.head([], [
+  html.head(
+    [],
+    list.flatten([
+      charset_and_viewport(),
+      [
+        html.title([], title),
+        html.meta([
+          attribute.name("description"),
+          attribute.content(meta.description),
+        ]),
+        html.link([
+          attribute.rel("canonical"),
+          attribute.href(route.url(site, meta.route, language)),
+        ]),
+        element.fragment(
+          list.map(language.all, fn(other) {
+            html.link([
+              attribute.rel("alternate"),
+              attribute.attribute("hreflang", language.code(other)),
+              attribute.href(route.url(site, meta.route, other)),
+            ])
+          }),
+        ),
+
+        // OPEN GRAPH --------------------------------------------------------------
+        property("og:site_name", site_name),
+        property("og:title", title),
+        property("og:description", meta.description),
+        property("og:url", route.url(site, meta.route, language)),
+        element.fragment(image),
+        property("og:type", "website"),
+        property(
+          "og:locale",
+          language.pick(language, swedish: "sv_SE", english: "en_GB"),
+        ),
+        html.meta([
+          attribute.name("twitter:card"),
+          attribute.content("summary_large_image"),
+        ]),
+      ],
+      icon_styles_and_analytics(site),
+      scripts(site),
+    ]),
+  )
+}
+
+fn charset_and_viewport() -> List(Element(a)) {
+  [
     html.meta([attribute.charset("utf-8")]),
     html.meta([
       attribute.name("viewport"),
       attribute.content("width=device-width, initial-scale=1"),
     ]),
-    html.title([], title),
-    html.meta([
-      attribute.name("description"),
-      attribute.content(meta.description),
-    ]),
-    html.link([
-      attribute.rel("canonical"),
-      attribute.href(route.url(site, meta.route, language)),
-    ]),
-    element.fragment(
-      list.map(language.all, fn(other) {
-        html.link([
-          attribute.rel("alternate"),
-          attribute.attribute("hreflang", language.code(other)),
-          attribute.href(route.url(site, meta.route, other)),
-        ])
-      }),
-    ),
+  ]
+}
 
-    // OPEN GRAPH --------------------------------------------------------------
-    property("og:site_name", site_name),
-    property("og:title", title),
-    property("og:description", meta.description),
-    property("og:url", route.url(site, meta.route, language)),
-    element.fragment(image),
-    property("og:type", "website"),
-    property(
-      "og:locale",
-      language.pick(language, swedish: "sv_SE", english: "en_GB"),
-    ),
-    html.meta([
-      attribute.name("twitter:card"),
-      attribute.content("summary_large_image"),
-    ]),
-
-    // ICONS & STYLES ----------------------------------------------------------
+fn icon_styles_and_analytics(site: Site) -> List(Element(a)) {
+  [
     html.link([
       attribute.rel("icon"),
       attribute.type_("image/svg+xml"),
@@ -350,12 +405,8 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
       attribute.href(route.asset(site, "/css/site.css")),
     ]),
     font_preloads(site),
-
     analytics(site.analytics_token),
-    carousel(site),
-    expandable(site),
-    video_player(site),
-  ])
+  ]
 }
 
 /// Starts downloading the text and heading fonts alongside the stylesheet,
@@ -424,43 +475,23 @@ fn analytics(token: Option(String)) -> Element(a) {
   }
 }
 
-/// Previous and next buttons for rows that scroll sideways
-/// (`assets/js/carousel.js`).
+/// The site's scripts, in `assets/js/`:
 ///
-fn carousel(site: Site) -> Element(a) {
-  html.script(
-    [
-      attribute.attribute("defer", ""),
-      attribute.src(route.asset(site, "/js/carousel.js")),
-    ],
-    "",
-  )
-}
-
-/// Shortened texts with a button that shows the rest
-/// (`assets/js/expand.js`).
+/// - `carousel.js`: previous and next buttons for rows that scroll sideways.
+/// - `expand.js`: shortened texts with a button that shows the rest.
+/// - `video.js`: videos that start playing in the page when pressed, rather
+///   than opening YouTube.
 ///
-fn expandable(site: Site) -> Element(a) {
-  html.script(
-    [
-      attribute.attribute("defer", ""),
-      attribute.src(route.asset(site, "/js/expand.js")),
-    ],
-    "",
-  )
-}
-
-/// Videos that start playing in the page when pressed, rather than opening
-/// YouTube (`assets/js/video.js`).
-///
-fn video_player(site: Site) -> Element(a) {
-  html.script(
-    [
-      attribute.attribute("defer", ""),
-      attribute.src(route.asset(site, "/js/video.js")),
-    ],
-    "",
-  )
+fn scripts(site: Site) -> List(Element(a)) {
+  list.map(["carousel.js", "expand.js", "video.js"], fn(file) {
+    html.script(
+      [
+        attribute.attribute("defer", ""),
+        attribute.src(route.asset(site, "/js/" <> file)),
+      ],
+      "",
+    )
+  })
 }
 
 // HEADER ----------------------------------------------------------------------

@@ -87,7 +87,14 @@ pub fn news_section(
           html.text(title(language)),
         ]),
         grid(site, language, videos, []),
-        all_link(site, language),
+        document.more_link(
+          route.href(site, route.Videos, language),
+          language.pick(
+            language,
+            swedish: "Alla filmklipp",
+            english: "All videos",
+          ),
+        ),
       ])
   }
 }
@@ -109,29 +116,6 @@ pub fn home(site: Site, language: Language, videos: List(Video)) -> Element(a) {
       ])
     }),
   )
-}
-
-/// A link to every clip, after a selection of them.
-///
-pub fn all_link(site: Site, language: Language) -> Element(a) {
-  html.p([], [
-    html.a(
-      [
-        attribute.href(route.href(site, route.Videos, language)),
-        attribute.class("text-primary underline"),
-      ],
-      [
-        html.text(
-          language.pick(
-            language,
-            swedish: "Alla filmklipp",
-            english: "All videos",
-          )
-          <> " →",
-        ),
-      ],
-    ),
-  ])
 }
 
 /// The heading of the clips, on the home page and on a news item.
@@ -242,12 +226,7 @@ fn card(
                 attribute.class("text-primary underline"),
               ],
               {
-                let #(text, text_language) =
-                  language.with_fallback(
-                    language,
-                    swedish: item.swedish,
-                    english: item.english,
-                  )
+                let #(text, text_language) = news.text(item, language)
                 [
                   html.span(
                     [document.lang_if_different(language, text_language)],

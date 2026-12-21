@@ -55,30 +55,14 @@ pub fn detail_view(
   item: NewsItem,
   videos: List(Video),
 ) -> List(Element(a)) {
-  let #(text, text_language) =
-    language.with_fallback(
-      language,
-      swedish: item.swedish,
-      english: item.english,
-    )
+  let #(text, text_language) = news.text(item, language)
 
   [
     html.article([], [
-      html.p([attribute.class("mb-4")], [
-        html.a(
-          [
-            attribute.href(route.href(site, route.News, language)),
-            attribute.class("text-small text-primary hover:underline"),
-          ],
-          [
-            html.text(language.pick(
-              language,
-              swedish: "← Alla nyheter",
-              english: "← All news",
-            )),
-          ],
-        ),
-      ]),
+      document.back_link(
+        route.href(site, route.News, language),
+        language.pick(language, swedish: "Alla nyheter", english: "All news"),
+      ),
       html.p([attribute.class("label-type mb-2 text-primary")], [
         date.view(item.date, language),
       ]),
@@ -145,19 +129,8 @@ pub fn list_meta(language: Language) -> Meta {
 }
 
 pub fn detail_meta(language: Language, item: NewsItem) -> Meta {
-  let #(text, _) =
-    language.with_fallback(
-      language,
-      swedish: item.swedish,
-      english: item.english,
-    )
-
-  Meta(
-    title: text.title,
-    description: option.unwrap(text.summary, ""),
-    route: route.NewsItem(item.slug),
-    image: item.image,
-  )
+  let #(text, _) = news.text(item, language)
+  document.meta(text, route.NewsItem(item.slug), item.image)
 }
 
 fn title(language: Language) -> String {
@@ -177,12 +150,7 @@ pub fn cards_view(
   html.ul(
     [attribute.class("grid gap-6 md:grid-cols-3")],
     list.map(items, fn(item) {
-      let #(text, text_language) =
-        language.with_fallback(
-          language,
-          swedish: item.swedish,
-          english: item.english,
-        )
+      let #(text, text_language) = news.text(item, language)
       html.li([], [
         html.a(
           [
@@ -215,10 +183,7 @@ pub fn cards_view(
                 )
               None -> element.none()
             },
-            case text_language == language {
-              True -> element.none()
-              False -> document.in_swedish_label()
-            },
+            document.in_swedish_label(language, text_language),
           ],
         ),
       ])
@@ -236,12 +201,7 @@ pub fn items_view(
   html.ul(
     [attribute.class("flex flex-col gap-8")],
     list.map(items, fn(item) {
-      let #(text, text_language) =
-        language.with_fallback(
-          language,
-          swedish: item.swedish,
-          english: item.english,
-        )
+      let #(text, text_language) = news.text(item, language)
 
       html.li([attribute.class("flex max-w-3xl flex-col gap-2")], [
         html.p([attribute.class("label-type text-primary")], [
@@ -273,10 +233,7 @@ pub fn items_view(
             ])
           None -> element.none()
         },
-        case text_language == language {
-          True -> element.none()
-          False -> document.in_swedish_label()
-        },
+        document.in_swedish_label(language, text_language),
       ])
     }),
   )

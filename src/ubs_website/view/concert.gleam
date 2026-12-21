@@ -130,21 +130,14 @@ pub fn year_view(
   let #(newer, older) = neighbours(years, year)
 
   [
-    html.p([attribute.class("mb-4")], [
-      html.a(
-        [
-          attribute.href(route.href(site, route.Concerts, language)),
-          attribute.class("text-small text-primary hover:underline"),
-        ],
-        [
-          html.text(language.pick(
-            language,
-            swedish: "← Alla konserter",
-            english: "← All concerts",
-          )),
-        ],
+    document.back_link(
+      route.href(site, route.Concerts, language),
+      language.pick(
+        language,
+        swedish: "Alla konserter",
+        english: "All concerts",
       ),
-    ]),
+    ),
     html.h1([attribute.class("mb-8 text-h1 font-bold")], [
       html.text(year_title(language, year)),
     ]),
@@ -297,30 +290,18 @@ pub fn detail_view(
   language: Language,
   concert: Concert,
 ) -> List(Element(a)) {
-  let #(text, text_language) =
-    language.with_fallback(
-      language,
-      swedish: concert.swedish,
-      english: concert.english,
-    )
+  let #(text, text_language) = concert.text(concert, language)
 
   [
     html.article([], [
-      html.p([attribute.class("mb-4")], [
-        html.a(
-          [
-            attribute.href(route.href(site, route.Concerts, language)),
-            attribute.class("text-small text-primary hover:underline"),
-          ],
-          [
-            html.text(language.pick(
-              language,
-              swedish: "← Alla konserter",
-              english: "← All concerts",
-            )),
-          ],
+      document.back_link(
+        route.href(site, route.Concerts, language),
+        language.pick(
+          language,
+          swedish: "Alla konserter",
+          english: "All concerts",
         ),
-      ]),
+      ),
       html.h1(
         [
           attribute.class("mb-8 text-h1 font-bold"),
@@ -377,12 +358,7 @@ pub fn featured(
   concert: Concert,
   loading loading: Loading,
 ) -> Element(a) {
-  let #(text, text_language) =
-    language.with_fallback(
-      language,
-      swedish: concert.swedish,
-      english: concert.english,
-    )
+  let #(text, text_language) = concert.text(concert, language)
   let href = route.href(site, route.Concert(concert.slug), language)
 
   html.article(
@@ -401,10 +377,7 @@ pub fn featured(
         "(min-width: 1024px) 550px, (min-width: 768px) 55vw, 100vw",
       ),
       html.div([attribute.class("flex flex-col gap-4")], [
-        case text_language == language {
-          True -> element.none()
-          False -> document.in_swedish_label()
-        },
+        document.in_swedish_label(language, text_language),
         html.h3(
           [
             attribute.class("text-h2 font-bold"),
@@ -443,19 +416,8 @@ pub fn featured(
 }
 
 pub fn detail_meta(language: Language, concert: Concert) -> Meta {
-  let #(text, _) =
-    language.with_fallback(
-      language,
-      swedish: concert.swedish,
-      english: concert.english,
-    )
-
-  Meta(
-    title: text.title,
-    description: option.unwrap(text.summary, ""),
-    route: route.Concert(concert.slug),
-    image: concert.image,
-  )
+  let #(text, _) = concert.text(concert, language)
+  document.meta(text, route.Concert(concert.slug), concert.image)
 }
 
 // COMPONENTS ------------------------------------------------------------------
@@ -496,12 +458,7 @@ fn card(
     H4 -> html.h4
   }
 
-  let #(text, text_language) =
-    language.with_fallback(
-      language,
-      swedish: concert.swedish,
-      english: concert.english,
-    )
+  let #(text, text_language) = concert.text(concert, language)
 
   html.article(
     [
@@ -542,10 +499,7 @@ fn card(
         html.p([attribute.class("text-small text-muted")], [
           html.text(string.join(concert.venues(concert), " · ")),
         ]),
-        case text_language == language {
-          True -> element.none()
-          False -> document.in_swedish_label()
-        },
+        document.in_swedish_label(language, text_language),
       ]),
     ],
   )
@@ -597,20 +551,13 @@ fn facts(site: Site, language: Language, concert: Concert) -> Element(a) {
     case status, concert.ticket_url {
       concert.Upcoming, Some(url) ->
         html.div([], [
-          html.a(
-            [
-              attribute.href(url),
-              attribute.class(
-                "inline-block rounded-sm bg-primary px-5 py-2 font-semibold text-primary-content hover:bg-primary-hover",
-              ),
-            ],
-            [
-              html.text(language.pick(
-                language,
-                swedish: "Köp biljetter",
-                english: "Buy tickets",
-              )),
-            ],
+          document.button_link(
+            url,
+            language.pick(
+              language,
+              swedish: "Köp biljetter",
+              english: "Buy tickets",
+            ),
           ),
         ])
       concert.Upcoming, None | concert.Past, _ -> element.none()
@@ -707,7 +654,6 @@ fn image(
   }
 }
 
-/// How wide the image is shown, for the browser to pick a copy.
 fn by_year(concerts: List(Concert)) -> List(#(Int, List(Concert))) {
   list.chunk(concerts, concert.year)
   |> list.filter_map(fn(group) {

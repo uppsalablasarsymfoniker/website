@@ -6,10 +6,11 @@ import gleam/option.{None, Some}
 import lustre/attribute
 import lustre/element.{type Element}
 import lustre/element/html
-import ubs_website/data/language.{type Language, English, Swedish}
+import ubs_website/data/language.{type Language}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/document
 import ubs_website/view/icon
 
 // VIEW ------------------------------------------------------------------------
@@ -237,15 +238,12 @@ fn card(
   quote: Quote,
   length: Length,
 ) -> Element(a) {
-  let role = case language, quote.role_english {
-    English, Some(role) -> role
-    English, None | Swedish, _ -> quote.role
-  }
-  // The role falls back to Swedish on an English page.
-  let role_language = case language, quote.role_english {
-    English, None -> attribute.lang("sv")
-    English, Some(_) | Swedish, _ -> attribute.none()
-  }
+  let #(role, role_language) =
+    language.with_fallback(
+      language,
+      swedish: quote.role,
+      english: quote.role_english,
+    )
 
   html.figure([attribute.class("flex flex-col gap-4")], [
     html.blockquote(
@@ -314,7 +312,9 @@ fn card(
       html.span([attribute.class("flex flex-col")], [
         html.span([attribute.class("font-semibold")], [html.text(quote.name)]),
         html.span([attribute.class("text-small text-muted")], [
-          html.span([role_language], [html.text(role)]),
+          html.span([document.lang_if_different(language, role_language)], [
+            html.text(role),
+          ]),
           html.text(", " <> int.to_string(quote.year)),
         ]),
       ]),

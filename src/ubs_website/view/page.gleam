@@ -15,10 +15,10 @@ import ubs_website/data/page.{type Banner, type Booking, type Home, type Press}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/data/settings.{type Settings}
 import ubs_website/data/video.{type Video}
-import ubs_website/route.{type Route}
+import ubs_website/route
 import ubs_website/site.{type Site}
 import ubs_website/view/concert as concert_view
-import ubs_website/view/document.{type Meta, Meta}
+import ubs_website/view/document
 import ubs_website/view/icon
 import ubs_website/view/news as news_view
 import ubs_website/view/picture
@@ -69,7 +69,10 @@ pub fn home_view(
       document.prose([], home.text.body),
       [
         html.p([attribute.class("flex flex-wrap gap-4")], [
-          button_link(route.href(site, route.Join, language), home.join),
+          document.button_link(
+            route.href(site, route.Join, language),
+            home.join,
+          ),
           outline_button_link(
             route.href(site, route.Contact, language)
               <> "#"
@@ -154,15 +157,6 @@ pub fn banner(site: Site, banner: Banner) -> Element(a) {
   ])
 }
 
-pub fn meta(text: Text, route: Route) -> Meta {
-  Meta(
-    title: text.title,
-    description: option.unwrap(text.summary, ""),
-    route:,
-    image: None,
-  )
-}
-
 /// A button that opens an email to the orchestra.
 ///
 pub fn email_button(settings: Settings, language: Language) -> Element(a) {
@@ -170,23 +164,9 @@ pub fn email_button(settings: Settings, language: Language) -> Element(a) {
 }
 
 fn email_link(settings: Settings, language: Language) -> Element(a) {
-  button_link(
+  document.button_link(
     "mailto:" <> settings.email,
     language.pick(language, swedish: "Mejla oss", english: "Email us"),
-  )
-}
-
-/// A link styled as the site's primary button.
-///
-fn button_link(href: String, label: String) -> Element(a) {
-  html.a(
-    [
-      attribute.href(href),
-      attribute.class(
-        "inline-block rounded-sm bg-primary px-5 py-2 font-semibold text-primary-content hover:bg-primary-hover",
-      ),
-    ],
-    [html.text(label)],
   )
 }
 
@@ -292,7 +272,7 @@ pub fn press_section(
               html.text(press.caption),
             ]),
           ]),
-          html.p([], [button_link(folder, press.button)]),
+          html.p([], [document.button_link(folder, press.button)]),
         ],
       )
   }
@@ -414,7 +394,7 @@ pub fn home_sections(
     case upcoming {
       [next, ..rest] ->
         home_section([
-          section_heading(language.pick(
+          document.section_heading(language.pick(
             language,
             swedish: "Nästa konsert",
             english: "Next concert",
@@ -429,7 +409,7 @@ pub fn home_sections(
             [] -> element.none()
             more -> concert_view.cards(site, language, more, concert_view.H3)
           },
-          more_link(
+          document.more_link(
             route.href(site, route.Concerts, language),
             language.pick(
               language,
@@ -444,22 +424,29 @@ pub fn home_sections(
       [] -> element.none()
       clips ->
         home_section([
-          section_heading(video_view.title(language)),
+          document.section_heading(video_view.title(language)),
           video_view.home(site, language, clips),
-          video_view.all_link(site, language),
+          document.more_link(
+            route.href(site, route.Videos, language),
+            language.pick(
+              language,
+              swedish: "Alla filmklipp",
+              english: "All videos",
+            ),
+          ),
         ])
     },
     case list.take(news, 3) {
       [] -> element.none()
       latest ->
         home_section([
-          section_heading(language.pick(
+          document.section_heading(language.pick(
             language,
             swedish: "Nyheter",
             english: "News",
           )),
           news_view.cards_view(site, language, latest),
-          more_link(
+          document.more_link(
             route.href(site, route.News, language),
             language.pick(
               language,
@@ -473,9 +460,9 @@ pub fn home_sections(
       Error(Nil) -> element.none()
       Ok(featured) ->
         home_section([
-          section_heading(quote_view.title(language)),
+          document.section_heading(quote_view.title(language)),
           featured,
-          more_link(
+          document.more_link(
             route.href(site, route.About, language) <> "#sagt-om-oss",
             language.pick(
               language,
@@ -492,16 +479,4 @@ pub fn home_sections(
 ///
 fn home_section(children: List(Element(a))) -> Element(a) {
   html.section([attribute.class("flex flex-col gap-6")], children)
-}
-
-fn section_heading(title: String) -> Element(a) {
-  html.h2([attribute.class("text-h2 font-bold")], [html.text(title)])
-}
-
-fn more_link(href: String, label: String) -> Element(a) {
-  html.p([], [
-    html.a([attribute.href(href), attribute.class("text-primary underline")], [
-      html.text(label <> " →"),
-    ]),
-  ])
 }

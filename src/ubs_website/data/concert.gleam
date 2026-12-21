@@ -9,6 +9,7 @@ import gleam/result
 import gleam/string
 import gleam/time/calendar.{type Date, type TimeOfDay}
 import ubs_website/data/entry.{type Text}
+import ubs_website/data/language.{type Language}
 import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
@@ -109,6 +110,17 @@ fn starts_with_date(slug: String) -> Bool {
 }
 
 // QUERIES ---------------------------------------------------------------------
+
+/// The concert's text in `language` when it has been translated, otherwise
+/// in Swedish, together with the language returned.
+///
+pub fn text(concert: Concert, language: Language) -> #(Text, Language) {
+  language.with_fallback(
+    language,
+    swedish: concert.swedish,
+    english: concert.english,
+  )
+}
 
 /// A concert stays upcoming through the day of its last performance.
 ///

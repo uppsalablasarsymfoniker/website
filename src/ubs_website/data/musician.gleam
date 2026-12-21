@@ -22,6 +22,7 @@ import gleam/option.{type Option}
 import gleam/result
 import gleam/string
 import ubs_website/data/entry.{type Entry}
+import ubs_website/data/language.{type Language}
 import ubs_website/error.{type Error}
 
 // TYPES -----------------------------------------------------------------------
@@ -70,4 +71,20 @@ pub fn load(directory: String) -> Result(List(Musician), Error) {
 fn presentation(source: Entry) -> Result(Presentation, Error) {
   use instrument <- result.try(entry.string(source, "instrument"))
   Ok(Presentation(instrument:, body: entry.body_to_html(source)))
+}
+
+// QUERIES ---------------------------------------------------------------------
+
+/// The presentation in `language` when it has been translated, otherwise in
+/// Swedish, together with the language returned.
+///
+pub fn presentation_in(
+  musician: Musician,
+  language: Language,
+) -> #(Presentation, Language) {
+  language.with_fallback(
+    language,
+    swedish: musician.swedish,
+    english: musician.english,
+  )
 }

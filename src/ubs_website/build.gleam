@@ -3,13 +3,16 @@
 import filepath
 import gleam/dict
 import gleam/list
+import gleam/option.{None}
 import gleam/result
 import gleam/string
 import lustre/element.{type Element}
 import simplifile
+import tailwind
 import ubs_website/data/concert
 import ubs_website/data/content.{type Content}
-import ubs_website/data/language.{type Language}
+import ubs_website/data/entry.{type Text}
+import ubs_website/data/language.{type Language, type Translated}
 import ubs_website/data/video
 import ubs_website/error.{type Error}
 import ubs_website/image
@@ -18,7 +21,6 @@ import ubs_website/meta/redirects
 import ubs_website/meta/sitemap
 import ubs_website/route.{type Route}
 import ubs_website/site.{type Site}
-import ubs_website/tailwind
 import ubs_website/view/competition as competition_view
 import ubs_website/view/concert as concert_view
 import ubs_website/view/document
@@ -90,7 +92,15 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
     sitemap.robots(site),
   ))
 
-  tailwind.run(input: "src/app.css", output: filepath.join(out, "css/site.css"))
+  // glailglind downloads the Tailwind version pinned in `gleam.toml` under
+  // `[tools.tailwind]` on first use.
+  tailwind.install_and_run([
+    "--input=src/app.css",
+    "--output=" <> filepath.join(out, "css/site.css"),
+    "--minify",
+  ])
+  |> result.replace(Nil)
+  |> result.map_error(error.StylesCouldNotBeBuilt)
 }
 
 /// The graphical profile, `docs/ubs-profile.html`, is published as it is at
@@ -155,108 +165,112 @@ fn pages(
   use language <- list.flat_map(language.all)
   let pages = content.pages
   let settings = content.settings
-  let render = fn(meta: document.Meta, body) {
-    #(meta.route, language, document.view(site, settings, language, meta, body))
+  let render = fn(meta: document.Meta, banner, body) {
+    #(
+      meta.route,
+      language,
+      document.view(site, settings, language, meta, banner, body),
+    )
   }
-  let general = fn(route, text, lead, sections) {
+  let page = fn(meta, body) { render(meta, element.none(), body) }
+  // A page whose title, description and text come from `content/pages/`.
+  let listing = fn(
+    route,
+    text: Translated(Text),
+    view: fn(Text) -> List(Element(Nil)),
+  ) {
     let text = language.get(text, language)
-    render(page.meta(text, route), page.view(text, lead:, sections:))
+    page(document.meta(text, route, None), view(text))
   }
+  let home = language.get(pages.home, language)
+  let contact = language.get(pages.contact, language)
 
   [
-    {
-      let home = language.get(pages.home, language)
-      let meta = page.meta(home.text, route.Home)
-      #(
-        route.Home,
-        language,
-        document.view_with_banner(
-          site,
-          settings,
-          language,
-          meta,
-          page.banner(site, home.banner),
-          page.home_view(
-            site,
-            language,
-            home,
-            page.home_sections(
-              site,
-              language,
-              content.concerts,
-              content.news,
-              content.quotes,
-              content.videos,
-            ),
-          ),
-        ),
-      )
-    },
-    general(route.About, pages.about, [], [
-      musician_view.about_section(site, language, content.musicians),
-      quote_view.all_view(site, language, content.quotes),
-    ]),
-    general(route.Join, pages.join, [page.email_button(settings, language)], []),
-    {
-      let contact = language.get(pages.contact, language)
-      render(
-        page.meta(contact.text, route.Contact),
-        page.view(
-          contact.text,
-          lead: [page.contact_details(settings, language)],
-          sections: [
-            page.booking_section(settings, language, contact.booking),
-            page.press_section(site, settings, language, contact.press),
-          ],
-        ),
-      )
-    },
-    {
-      let text = language.get(pages.concerts, language)
-      render(
-        page.meta(text, route.Concerts),
-        concert_view.list_view(site, language, text, content.concerts),
-      )
-    },
     render(
+      document.meta(home.text, route.Home, None),
+      page.banner(site, home.banner),
+      page.home_view(
+        site,
+        language,
+        home,
+        page.home_sections(
+          site,
+          language,
+          content.concerts,
+          content.news,
+          content.quotes,
+          content.videos,
+        ),
+      ),
+    ),
+    listing(
+      route.About,
+      pages.about,
+      page.view(_, lead: [], sections: [
+        musician_view.about_section(site, language, content.musicians),
+        quote_view.all_view(site, language, content.quotes),
+      ]),
+    ),
+    listing(
+      route.Join,
+      pages.join,
+      page.view(_, lead: [page.email_button(settings, language)], sections: []),
+    ),
+    page(
+      document.meta(contact.text, route.Contact, None),
+      page.view(
+        contact.text,
+        lead: [page.contact_details(settings, language)],
+        sections: [
+          page.booking_section(settings, language, contact.booking),
+          page.press_section(site, settings, language, contact.press),
+        ],
+      ),
+    ),
+    listing(route.Concerts, pages.concerts, concert_view.list_view(
+      site,
+      language,
+      _,
+      content.concerts,
+    )),
+    page(
       news_view.list_meta(language),
       news_view.list_view(site, language, content.news),
     ),
-    {
-      let text = language.get(pages.competitions, language)
-      render(
-        page.meta(text, route.Competitions),
-        competition_view.list_view(site, language, text, content.news),
-      )
-    },
-    {
-      let text = language.get(pages.videos, language)
-      render(
-        page.meta(text, route.Videos),
-        video_view.list_view(site, language, text, content.videos, content.news),
-      )
-    },
+    listing(route.Competitions, pages.competitions, competition_view.list_view(
+      site,
+      language,
+      _,
+      content.news,
+    )),
+    listing(route.Videos, pages.videos, video_view.list_view(
+      site,
+      language,
+      _,
+      content.videos,
+      content.news,
+    )),
     ..list.flatten([
       list.map(concert.past_years(content.concerts, site.today), fn(year) {
-        render(
+        page(
           concert_view.year_meta(language, year),
           concert_view.year_view(site, language, content.concerts, year),
         )
       }),
       list.map(content.concerts, fn(concert) {
-        render(
+        page(
           concert_view.detail_meta(language, concert),
           concert_view.detail_view(site, language, concert),
         )
       }),
       list.map(content.news, fn(item) {
-        render(
+        page(
           news_view.detail_meta(language, item),
           news_view.detail_view(site, language, item, content.videos),
         )
       }),
       list.map(content.musicians, fn(musician) {
-        render(
+        page(
           musician_view.detail_meta(language, musician),
           musician_view.detail_view(site, language, musician),
         )
