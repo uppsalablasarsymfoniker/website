@@ -55,10 +55,10 @@ pub fn load(directory: String) -> Result(List(Musician), Error) {
       let source = translations.swedish
       use name <- result.try(entry.string(source, "name"))
       use image <- result.try(entry.optional_string(source, "image"))
-      use swedish <- result.try(presentation(source))
+      use swedish <- result.try(read_presentation(source))
       use english <- result.try(entry.translation(
         translations.english,
-        presentation,
+        read_presentation,
       ))
 
       Ok(Musician(slug: translations.slug, name:, image:, swedish:, english:))
@@ -68,7 +68,7 @@ pub fn load(directory: String) -> Result(List(Musician), Error) {
   list.sort(musicians, fn(a, b) { string.compare(a.name, b.name) })
 }
 
-fn presentation(source: Entry) -> Result(Presentation, Error) {
+fn read_presentation(source: Entry) -> Result(Presentation, Error) {
   use instrument <- result.try(entry.string(source, "instrument"))
   Ok(Presentation(instrument:, body: entry.body_to_html(source)))
 }
@@ -78,7 +78,7 @@ fn presentation(source: Entry) -> Result(Presentation, Error) {
 /// The presentation in `language` when it has been translated, otherwise in
 /// Swedish, together with the language returned.
 ///
-pub fn presentation_in(
+pub fn presentation(
   musician: Musician,
   language: Language,
 ) -> #(Presentation, Language) {

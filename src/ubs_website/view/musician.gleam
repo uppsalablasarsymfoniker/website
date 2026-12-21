@@ -19,8 +19,7 @@ pub fn detail_view(
   language: Language,
   musician: Musician,
 ) -> List(Element(a)) {
-  let #(presentation, text_language) =
-    musician.presentation_in(musician, language)
+  let #(presentation, text_language) = musician.presentation(musician, language)
 
   [
     html.article([], [
@@ -71,7 +70,7 @@ pub fn detail_view(
 }
 
 pub fn detail_meta(language: Language, musician: Musician) -> Meta {
-  let #(presentation, _) = musician.presentation_in(musician, language)
+  let #(presentation, _) = musician.presentation(musician, language)
 
   Meta(
     title: musician.name,
@@ -125,8 +124,7 @@ pub fn about_section(
 /// card links to the presentation.
 ///
 fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
-  let #(presentation, text_language) =
-    musician.presentation_in(musician, language)
+  let #(presentation, text_language) = musician.presentation(musician, language)
 
   html.a(
     [

@@ -426,14 +426,7 @@ pub fn home_sections(
         home_section([
           document.section_heading(video_view.title(language)),
           video_view.home(site, language, clips),
-          document.more_link(
-            route.href(site, route.Videos, language),
-            language.pick(
-              language,
-              swedish: "Alla filmklipp",
-              english: "All videos",
-            ),
-          ),
+          video_view.all_link(site, language),
         ])
     },
     case list.take(news, 3) {

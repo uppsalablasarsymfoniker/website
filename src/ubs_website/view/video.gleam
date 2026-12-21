@@ -87,14 +87,7 @@ pub fn news_section(
           html.text(title(language)),
         ]),
         grid(site, language, videos, []),
-        document.more_link(
-          route.href(site, route.Videos, language),
-          language.pick(
-            language,
-            swedish: "Alla filmklipp",
-            english: "All videos",
-          ),
-        ),
+        all_link(site, language),
       ])
   }
 }
@@ -115,6 +108,15 @@ pub fn home(site: Site, language: Language, videos: List(Video)) -> Element(a) {
         ),
       ])
     }),
+  )
+}
+
+/// A link to every clip, after a selection of them.
+///
+pub fn all_link(site: Site, language: Language) -> Element(a) {
+  document.more_link(
+    route.href(site, route.Videos, language),
+    language.pick(language, swedish: "Alla filmklipp", english: "All videos"),
   )
 }
 

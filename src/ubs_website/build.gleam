@@ -172,15 +172,14 @@ fn pages(
       document.view(site, settings, language, meta, banner, body),
     )
   }
-  let page = fn(meta, body) { render(meta, element.none(), body) }
-  // A page whose title, description and text come from `content/pages/`.
-  let listing = fn(
+  let plain = fn(meta, body) { render(meta, element.none(), body) }
+  let from_pages = fn(
     route,
     text: Translated(Text),
     view: fn(Text) -> List(Element(Nil)),
   ) {
     let text = language.get(text, language)
-    page(document.meta(text, route, None), view(text))
+    plain(document.meta(text, route, None), view(text))
   }
   let home = language.get(pages.home, language)
   let contact = language.get(pages.contact, language)
@@ -203,7 +202,7 @@ fn pages(
         ),
       ),
     ),
-    listing(
+    from_pages(
       route.About,
       pages.about,
       page.view(_, lead: [], sections: [
@@ -211,12 +210,12 @@ fn pages(
         quote_view.all_view(site, language, content.quotes),
       ]),
     ),
-    listing(
+    from_pages(
       route.Join,
       pages.join,
       page.view(_, lead: [page.email_button(settings, language)], sections: []),
     ),
-    page(
+    plain(
       document.meta(contact.text, route.Contact, None),
       page.view(
         contact.text,
@@ -227,23 +226,22 @@ fn pages(
         ],
       ),
     ),
-    listing(route.Concerts, pages.concerts, concert_view.list_view(
+    from_pages(route.Concerts, pages.concerts, concert_view.list_view(
       site,
       language,
       _,
       content.concerts,
     )),
-    page(
+    plain(
       news_view.list_meta(language),
       news_view.list_view(site, language, content.news),
     ),
-    listing(route.Competitions, pages.competitions, competition_view.list_view(
-      site,
-      language,
-      _,
-      content.news,
-    )),
-    listing(route.Videos, pages.videos, video_view.list_view(
+    from_pages(
+      route.Competitions,
+      pages.competitions,
+      competition_view.list_view(site, language, _, content.news),
+    ),
+    from_pages(route.Videos, pages.videos, video_view.list_view(
       site,
       language,
       _,
@@ -252,25 +250,25 @@ fn pages(
     )),
     ..list.flatten([
       list.map(concert.past_years(content.concerts, site.today), fn(year) {
-        page(
+        plain(
           concert_view.year_meta(language, year),
           concert_view.year_view(site, language, content.concerts, year),
         )
       }),
       list.map(content.concerts, fn(concert) {
-        page(
+        plain(
           concert_view.detail_meta(language, concert),
           concert_view.detail_view(site, language, concert),
         )
       }),
       list.map(content.news, fn(item) {
-        page(
+        plain(
           news_view.detail_meta(language, item),
           news_view.detail_view(site, language, item, content.videos),
         )
       }),
       list.map(content.musicians, fn(musician) {
-        page(
+        plain(
           musician_view.detail_meta(language, musician),
           musician_view.detail_view(site, language, musician),
         )
