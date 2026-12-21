@@ -37,7 +37,7 @@ site_url: https://website.uppsalablasarsymfoniker.workers.dev
 # docs/editors.md.
 app_title: Innehållshanteringssystem
 logo:
-  src: /images/ubs-logo.svg
+  src: /images/ubs-marke-rod.svg
 
 media_folder: assets/images/uploads
 public_folder: /images/uploads

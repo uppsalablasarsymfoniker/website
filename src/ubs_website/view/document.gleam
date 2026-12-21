@@ -505,7 +505,7 @@ fn header(
           [
             logo(
               site,
-              "ubs-logotyp-liggande-versaler.svg",
+              "ubs-logotyp-liggande-rod.svg",
               "h-14 w-auto md:h-18",
               [],
             ),
@@ -665,7 +665,7 @@ fn footer(
       [
         logo(
           site,
-          "ubs-logotyp-liggande-versaler-vit.svg",
+          "ubs-logotyp-liggande-vit.svg",
           "h-14 w-auto self-start",
           // Far down every page, so it waits until the reader nears it.
           [attribute.attribute("loading", "lazy")],

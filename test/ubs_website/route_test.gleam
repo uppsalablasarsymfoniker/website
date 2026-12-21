@@ -32,8 +32,8 @@ pub fn links_include_the_base_path_test() -> Nil {
     == "/ubs-website/konserter/"
   assert route.url(preview, route.Join, English)
     == "https://uppsalablasarsymfoniker.github.io/ubs-website/en/join/"
-  assert route.asset(preview, "/images/ubs-logo.svg")
-    == "/ubs-website/images/ubs-logo.svg"
+  assert route.asset(preview, "/images/ubs-marke-rod.svg")
+    == "/ubs-website/images/ubs-marke-rod.svg"
 }
 
 pub fn domain_root_has_no_base_path_test() -> Nil {

@@ -95,7 +95,8 @@ pub fn run(site: Site, content: Content, out: String) -> Result(Nil, Error) {
 
 /// The graphical profile, `docs/ubs-profile.html`, is published as it is at
 /// `/grafisk-profil/`, with the logos it shows beside it, so the board and
-/// designers can open it without the repository.
+/// designers can open it without the repository. The logos carry the same
+/// names as in the press folder's logo kit.
 ///
 fn copy_profile(out: String) -> Result(Nil, Error) {
   let folder = filepath.join(out, "grafisk-profil")
@@ -105,13 +106,15 @@ fn copy_profile(out: String) -> Result(Nil, Error) {
   )
   [
     #("docs/ubs-profile.html", "index.html"),
-    #("docs/ubs-logo.svg", "ubs-logo.svg"),
-    #("docs/ubs-logo-black.svg", "ubs-logo-black.svg"),
-    #("docs/ubs-logo-white.svg", "ubs-logo-white.svg"),
-    #("docs/ubs-logotyp-liggande.svg", "ubs-logotyp-liggande.svg"),
+    #("docs/ubs-marke-rod.svg", "ubs-marke-rod.svg"),
+    #("docs/ubs-marke-vit.svg", "ubs-marke-vit.svg"),
+    #("docs/ubs-marke-svart.svg", "ubs-marke-svart.svg"),
+    #("docs/ubs-logotyp-liggande-rod.svg", "ubs-logotyp-liggande-rod.svg"),
     #("docs/ubs-logotyp-liggande-vit.svg", "ubs-logotyp-liggande-vit.svg"),
-    #("docs/ubs-logotyp-staende.svg", "ubs-logotyp-staende.svg"),
+    #("docs/ubs-logotyp-liggande-svart.svg", "ubs-logotyp-liggande-svart.svg"),
+    #("docs/ubs-logotyp-staende-rod.svg", "ubs-logotyp-staende-rod.svg"),
     #("docs/ubs-logotyp-staende-vit.svg", "ubs-logotyp-staende-vit.svg"),
+    #("docs/ubs-logotyp-staende-svart.svg", "ubs-logotyp-staende-svart.svg"),
   ]
   |> list.try_each(fn(file) {
     let #(source, name) = file
