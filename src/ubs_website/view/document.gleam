@@ -21,7 +21,8 @@ pub type Meta {
     description: String,
     route: Route,
     /// An image for link previews, as a path from the site root. Pages without
-    /// one use the logo.
+    /// one use `/images/og-default.jpg`, the group photo with the orchestra's
+    /// mark.
     image: Option(String),
   )
 }
@@ -278,9 +279,8 @@ pub fn lang_if_different(
 
 fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
   let title = full_title(meta)
-  // A page without an image of its own is shared with the group photo and
-  // the logo (`assets/images/og-default.jpg`), which also states its size so
-  // services can show it large on first share.
+  // The default image states its size so services can show it large the
+  // first time a page is shared.
   let image = case meta.image {
     Some(image) -> [property("og:image", site.url <> image)]
     None -> [
@@ -291,8 +291,8 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
         "og:image:alt",
         language.pick(
           language,
-          swedish: "Uppsala Blåsarsymfoniker längs Fyrisån, med domkyrkan i bakgrunden, och orkesterns logotyp.",
-          english: "Uppsala Blåsarsymfoniker along the Fyris river, with the cathedral behind, and the orchestra's logo.",
+          swedish: "Uppsala Blåsarsymfoniker längs Fyrisån, med domkyrkan i bakgrunden, och orkesterns märke.",
+          english: "Uppsala Blåsarsymfoniker along the Fyris river, with the cathedral behind, and the orchestra's mark.",
         ),
       ),
     ]
@@ -392,8 +392,8 @@ fn logo(
 ) -> Element(a) {
   html.img([
     attribute.src(route.asset(site, "/images/" <> file)),
-    attribute.width(297),
-    attribute.height(67),
+    attribute.width(2970),
+    attribute.height(665),
     attribute.alt(site_name),
     attribute.class(class),
     ..extra

@@ -647,6 +647,9 @@ fn first_performance(
   ])
 }
 
+/// Whether an image loads with the page or waits until the reader scrolls
+/// near it.
+///
 pub type Loading {
   Eager
   Lazy
