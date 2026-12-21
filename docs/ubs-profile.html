@@ -670,18 +670,24 @@
   .m-recolor img { filter: hue-rotate(115deg) saturate(1.6); }
   .m-shadow img { filter: drop-shadow(3px 3px 0 var(--brass)); }
 
+  /* A rule per row: its name in a fixed column, the rule left-aligned
+     beside it so long rules read as text; stacked on phones. */
   .guideline-row {
-    display: flex;
-    justify-content: space-between;
+    display: grid;
+    grid-template-columns: 128px 1fr;
     align-items: baseline;
-    padding: var(--space-2) 0;
+    padding: var(--space-3) 0;
     border-bottom: 1px solid var(--surface);
     gap: var(--space-4);
   }
 
   .guideline-row:last-child { border-bottom: none; }
   .guideline-label { font-size: var(--text-small); font-weight: 600; color: var(--black); }
-  .guideline-value { font-size: var(--text-small); color: var(--warm-gray); text-align: right; line-height: 1.5; }
+  .guideline-value { font-size: var(--text-small); color: var(--warm-gray); line-height: 1.6; }
+
+  @media (max-width: 640px) {
+    .guideline-row { grid-template-columns: 1fr; gap: var(--space-1); }
+  }
 
   /* ── Footer ─────────────────────────────────────── */
 
