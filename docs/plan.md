@@ -52,6 +52,9 @@ Trade-offs to accept:
   while editing.
 - Editors sign in with a GitHub account — **agreed**. Each editor needs the
   Write role on the repository. See *CMS* for the sign-in options.
+- Editors publish through pull requests, which they merge themselves when
+  only content changed; code needs a maintainer's review
+  ([0029](decisions/0029-editors-publish-through-pull-requests.md)).
 - Anything dynamic — a contact form, a newsletter sign-up — needs an
   external service. See *Forms*.
 
@@ -232,13 +235,21 @@ i18n:
   /images/uploads`, with the WebP transformation from *Technology*. Concerts
   and news have their own folders, `assets/images/concerts` and
   `assets/images/news`, so the CMS shows their existing images.
+- **Publishing** — `publish_mode: editorial_workflow`: each entry is saved as
+  a pull request on a `cms/<collection>/<slug>` branch, and Publish merges
+  it. A ruleset on `main` requires a pull request and a code owner's review;
+  repository admins bypass it. `.github/CODEOWNERS` leaves `content/` and
+  every `media_folder` without an owner, so a content-only pull request needs
+  no review, and a new media folder must be added there
+  ([0029](decisions/0029-editors-publish-through-pull-requests.md)).
 
 ### Sign-in
 
 Sveltia runs entirely in the editor's browser and talks to the GitHub API
 directly, so all it needs is a GitHub access token that may write to this
 repository. Sign-in is just how the browser gets that token. Every save is
-then a commit authored by the editor, and removing someone's access to the
+then a commit authored by the editor, on a pull request (*Publishing*
+above), and removing someone's access to the
 repository removes their access to the CMS.
 
 Either way, each editor needs a GitHub account and the Write role on the
@@ -358,7 +369,9 @@ service or serverless function
 - GitHub Actions on push to `main`, daily at 02:00 UTC, and on demand: set up
   Erlang and Gleam (`erlef/setup-beam`), test, build, deploy `dist/` with
   `cloudflare/wrangler-action` and the `CLOUDFLARE_API_TOKEN` secret
-  (`wrangler.jsonc`).
+  (`wrangler.jsonc`). The secret belongs to the `production` environment,
+  which only `main` can deploy to
+  ([0029](decisions/0029-editors-publish-through-pull-requests.md)).
 - Preview at `website.uppsalablasarsymfoniker.workers.dev` until the
   domain moves.
 

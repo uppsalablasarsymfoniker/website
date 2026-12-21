@@ -15,6 +15,9 @@ jobs:
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
+    # CLOUDFLARE_API_TOKEN is a secret of this environment, which only main
+    # can deploy to.
+    environment: production
 
     steps:
       - name: Check out the repository

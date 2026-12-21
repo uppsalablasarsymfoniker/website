@@ -131,7 +131,11 @@ edit `gleam.toml` or `manifest.toml` by hand to do something a command does.
   workflow. Its code is the `upstream/` submodule (`sveltia-cms-auth`),
   upgraded through Dependabot; clone with `--recurse-submodules` or run
   `git submodule update --init`. Both deploy with the `CLOUDFLARE_API_TOKEN`
-  repository secret.
+  secret of the `production` environment, which only `main` can deploy to.
+- **`main` is protected:** a ruleset requires a pull request and a code
+  owner's review (`.github/CODEOWNERS`). Repository admins bypass it, so
+  maintainers push directly; CMS editors publish through pull requests. A
+  new `media_folder` in the CMS config must be added to `CODEOWNERS`.
 - **Tailwind** is downloaded by `glailglind` on first build into
   `build/bin/`; the version is pinned under `[tools.tailwind]` in
   `gleam.toml`.

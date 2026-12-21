@@ -1,0 +1,18 @@
+# A pull request that changes only the paths without an owner below can be
+# merged by an editor; anything else needs a code owner's review. The ruleset
+# on main enforces this: docs/decisions/0029-editors-publish-through-pull-requests.md
+
+* @m4reko
+
+# What Sveltia writes: entries, and the media_folder of each collection and
+# field in assets/admin/config.yml.
+/content/
+/assets/images/uploads/
+/assets/images/home/
+/assets/images/press/
+/assets/images/concerts/
+/assets/images/news/
+/assets/images/musicians/
+/assets/images/quotes/
+/assets/images/videos/
+/assets/images/sponsors/
