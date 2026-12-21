@@ -311,8 +311,8 @@ Footer: contact details and social links from `settings`, and below them the spo
 
 The home page opens with the 2018 group photo, to be replaced when there is
 a newer one ([0027](decisions/0027-home-page-banner.md)). Link previews use the concert's or news item's
-image, otherwise the logo PNG; a designed Open Graph image with the logo and
-name is a later follow-up.
+image, otherwise `images/og-default.jpg`: the group photo over a dark band
+with the white logo and name, 1200×630.
 
 Every page has a `<title>`, a meta description, and Open Graph tags; the build
 writes `sitemap.xml` with both languages. Dates are formatted per language

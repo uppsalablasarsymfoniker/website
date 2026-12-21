@@ -278,9 +278,24 @@ pub fn lang_if_different(
 
 fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
   let title = full_title(meta)
+  // A page without an image of its own is shared with the group photo and
+  // the logo (`assets/images/og-default.jpg`), which also states its size so
+  // services can show it large on first share.
   let image = case meta.image {
-    Some(image) -> site.url <> image
-    None -> site.url <> "/images/ubs-logo.png"
+    Some(image) -> [property("og:image", site.url <> image)]
+    None -> [
+      property("og:image", site.url <> "/images/og-default.jpg"),
+      property("og:image:width", "1200"),
+      property("og:image:height", "630"),
+      property(
+        "og:image:alt",
+        language.pick(
+          language,
+          swedish: "Uppsala Blåsarsymfoniker längs Fyrisån, med domkyrkan i bakgrunden, och orkesterns logotyp.",
+          english: "Uppsala Blåsarsymfoniker along the Fyris river, with the cathedral behind, and the orchestra's logo.",
+        ),
+      ),
+    ]
   }
 
   html.head([], [
@@ -313,12 +328,16 @@ fn head(site: Site, language: Language, meta: Meta) -> Element(a) {
     property("og:title", title),
     property("og:description", meta.description),
     property("og:url", route.url(site, meta.route, language)),
-    property("og:image", image),
+    element.fragment(image),
     property("og:type", "website"),
     property(
       "og:locale",
       language.pick(language, swedish: "sv_SE", english: "en_GB"),
     ),
+    html.meta([
+      attribute.name("twitter:card"),
+      attribute.content("summary_large_image"),
+    ]),
 
     // ICONS & STYLES ----------------------------------------------------------
     html.link([
