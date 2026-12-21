@@ -505,7 +505,7 @@ collections:
         default: ubs
         options:
           - { value: ubs, label: Uppsala Blåsarsymfoniker }
-          - { value: ubsi, label: Uppsala Blåsarsinfonietta }
+          - { value: ubsi, label: Uppsala Blåsarsinfonietta (tidigare namn) }
       - name: news
         label: Hör till nyheten
         widget: relation

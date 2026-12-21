@@ -11,7 +11,8 @@
 //// ```
 ////
 //// `youtube` is the clip's ID, or its address as copied from YouTube.
-//// `ensemble = "ubsi"` marks a clip by Uppsala Blåsarsinfonietta. `news`
+//// `ensemble = "ubsi"` marks a clip from when the orchestra was called
+//// Uppsala Blåsarsinfonietta, its earlier name. `news`
 //// names the news item the clip belongs to, by its file name without
 //// `.sv.md`; the clip is then shown on that item too. `image` replaces the
 //// thumbnail the build downloads from YouTube, for a clip whose own one is a
@@ -48,8 +49,8 @@ pub type Video {
   )
 }
 
-/// Who plays in the clip. Uppsala Blåsarsinfonietta was the association's
-/// second orchestra.
+/// The name the orchestra played under in the clip: Uppsala
+/// Blåsarsinfonietta is its earlier name.
 ///
 pub type Ensemble {
   Symphony
