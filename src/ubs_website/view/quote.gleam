@@ -10,6 +10,7 @@ import ubs_website/data/language.{type Language}
 import ubs_website/data/quote.{type Quote}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/document
 import ubs_website/view/icon
 
@@ -42,37 +43,32 @@ pub fn featured_view(
             attribute.class("flex flex-col gap-4"),
           ],
           [
+            // Each slide's right padding is the gap between cards; the
+            // track's negative margin hides the last one's. It is the cards'
+            // `gap-6` only from `xl`, since on narrower screens the margin
+            // would reach past the page's `px-4` and scroll the page sideways.
             html.ul(
               [
                 attribute.id("sagt-om-oss-karusell"),
                 attribute.attribute("data-carousel-track", ""),
                 attribute.attribute("tabindex", "0"),
                 attribute.class(
-                  "-mr-4 flex snap-x snap-mandatory overflow-x-auto",
+                  "-mr-4 flex snap-x snap-mandatory overflow-x-auto xl:-mr-6",
                 ),
               ],
               list.index_map(featured, fn(quote, index) {
                 html.li(
                   [
                     attribute.class(
-                      "flex w-full shrink-0 snap-start pr-4 md:w-1/2",
+                      "w-full shrink-0 snap-start pr-4 md:w-1/2 xl:pr-6",
                     ),
                   ],
                   [
-                    html.div(
-                      [
-                        attribute.class(
-                          "flex w-full rounded-lg border border-base-300 bg-card p-6",
-                        ),
-                      ],
-                      [
-                        card(
-                          site,
-                          language,
-                          quote,
-                          Shortened(id: "citat-" <> int.to_string(index + 1)),
-                        ),
-                      ],
+                    quote_card(
+                      site,
+                      language,
+                      quote,
+                      Shortened(id: "citat-" <> int.to_string(index + 1)),
                     ),
                   ],
                 )
@@ -203,15 +199,9 @@ fn column(
       |> list.filter(fn(pair) { pair.1 % 2 == offset })
       |> list.map(fn(pair) {
         let #(quote, index) = pair
-        html.li(
-          [
-            attribute.style("order", int.to_string(index)),
-            attribute.class(
-              "flex rounded-lg border border-base-300 bg-card p-6",
-            ),
-          ],
-          [card(site, language, quote, Full)],
-        )
+        html.li([attribute.style("order", int.to_string(index))], [
+          quote_card(site, language, quote, Full),
+        ])
       }),
   )
 }
@@ -232,7 +222,21 @@ type Length {
   Shortened(id: String)
 }
 
-fn card(
+/// The quote, then who said it, on the site's card. Not a link; a shortened
+/// quote holds its own button.
+///
+fn quote_card(
+  site: Site,
+  language: Language,
+  quote: Quote,
+  length: Length,
+) -> Element(a) {
+  card.view(site, media: card.NoMedia, click: card.OwnControls, body: [
+    figure(site, language, quote, length),
+  ])
+}
+
+fn figure(
   site: Site,
   language: Language,
   quote: Quote,
@@ -245,7 +249,7 @@ fn card(
       english: quote.role_english,
     )
 
-  html.figure([attribute.class("flex flex-col gap-4")], [
+  html.figure([attribute.class("flex flex-1 flex-col gap-4")], [
     html.blockquote(
       [
         case quote.language == language.code(language) {

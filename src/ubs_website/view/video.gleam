@@ -150,7 +150,10 @@ fn grid(
 }
 
 /// The thumbnail that plays the clip, its title, who wrote and played it, and
-/// the news item it belongs to when that is among `news`.
+/// the news item it belongs to when that is among `news`. The thumbnail's
+/// link stretches over the card, so pressing anywhere on it plays the clip;
+/// the thumbnail stacks its picture and play control in one grid cell rather
+/// than positioning them, since a positioned link would cover only itself.
 ///
 fn card(
   site: Site,
@@ -184,7 +187,8 @@ fn card(
             <> video.title,
           ),
           attribute.class(
-            "group relative block aspect-video w-full bg-base-200 focus-visible:-outline-offset-2",
+            "group grid aspect-video w-full bg-base-200 focus-visible:-outline-offset-2 "
+            <> card.stretched,
           ),
         ],
         [
@@ -193,7 +197,9 @@ fn card(
               html.img([
                 attribute.alt(""),
                 attribute.attribute("loading", "lazy"),
-                attribute.class("size-full object-cover"),
+                attribute.class(
+                  "col-start-1 row-start-1 size-full object-cover",
+                ),
                 ..picture.attributes(site, image, sizes:)
               ])
             None -> element.none()
@@ -201,14 +207,14 @@ fn card(
           html.span(
             [
               attribute.class(
-                "absolute inset-0 flex items-center justify-center",
+                "col-start-1 row-start-1 flex items-center justify-center",
               ),
             ],
             [
               html.span(
                 [
                   attribute.class(
-                    "flex size-14 items-center justify-center rounded-full bg-primary text-primary-content shadow-md group-hover:bg-primary-hover group-focus-visible:bg-primary-hover",
+                    "flex size-14 items-center justify-center rounded-full bg-primary text-primary-content shadow-md group-hover/card:bg-primary-hover group-focus-visible:bg-primary-hover",
                   ),
                 ],
                 [icon.play("size-6 translate-x-0.5")],
@@ -218,11 +224,9 @@ fn card(
         ],
       ),
     ),
-    click: card.OwnControls,
+    click: card.WholeCard,
     body: [
-      html.h3([attribute.class("text-h3 font-bold")], [
-        html.text(video.title),
-      ]),
+      card.title(card.H3, [], [html.text(video.title)]),
       html.p([attribute.class("text-small text-muted")], [html.text(byline)]),
       case source {
         Some(item) ->
@@ -234,7 +238,10 @@ fn card(
                   route.NewsItem(item.slug),
                   language,
                 )),
-                attribute.class("text-primary underline"),
+                attribute.class(
+                  "text-primary underline hover:text-primary-hover "
+                  <> card.raised,
+                ),
               ],
               {
                 let #(text, text_language) = news.text(item, language)

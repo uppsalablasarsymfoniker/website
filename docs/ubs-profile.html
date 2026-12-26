@@ -955,7 +955,7 @@
       <span class="section-number">04</span>
       <h2>Type Scale</h2>
     </div>
-    <p class="section-note">Seven steps, hand-tuned rather than modular. Every size on this page comes from this scale &mdash; if a design needs a size that isn't here, extend the scale rather than adding a one-off. Display is for the website's home page title only, on screens 768px and wider; narrower screens use H1.</p>
+    <p class="section-note">Seven steps, hand-tuned rather than modular. Every size on this page comes from this scale &mdash; if a design needs a size that isn't here, extend the scale rather than adding a one-off. Display is for the website's home page title only, on screens 768px and wider; narrower screens use H1. H3 is 400 for running headings; card titles set it bold (<span class="code-chip">font-bold</span>, 700).</p>
     <div class="card-surface" id="typeScale"></div>
   </section>
 
@@ -1116,7 +1116,7 @@
       </div>
       <div class="guideline-row">
         <span class="guideline-label">Which version</span>
-        <span class="guideline-value">Horizontal for wide spaces and the website; vertical for posters and square formats; the mark alone where the orchestra's name is already written nearby, or at small sizes (icons, favicons)</span>
+        <span class="guideline-value">Horizontal for wide spaces and the website; vertical for posters and square formats; the mark alone where the orchestra's name is already written nearby, or at small sizes (icons, favicons); and the red mark alone, 64px tall, as the brand tile in a card without a picture (§10), where it is decorative and has an empty <span class="mono">alt</span></span>
       </div>
       <div class="guideline-row">
         <span class="guideline-label">Favicon</span>
@@ -1242,7 +1242,7 @@
     </div>
     <h3 style="margin-top:var(--space-6)">Cards</h3>
     <p class="section-note">
-      Every list on the website &mdash; concerts, news, clips, musicians, competition results &mdash; is a grid (or a timeline) of the same card.
+      Every list on the website &mdash; concerts, news, clips, musicians, quotes, competition results &mdash; is a grid (or a timeline) of the same card.
     </p>
     <div class="example ex-cards" aria-label="Examples">
       <article class="ex-card">
@@ -1277,16 +1277,16 @@
       </div>
       <div class="guideline-row">
         <span class="guideline-label">Text</span>
-        <span class="guideline-value"><span class="mono">p-4 gap-2</span>, in this order: the date as a UBS&nbsp;Red label, the title in Playfair <span class="mono">text-h3</span>, a Warm&nbsp;Gray <span class="mono">text-small</span> details line, then tags</span>
+        <span class="guideline-value"><span class="mono">p-4 gap-2</span>, in this order: the date as a UBS&nbsp;Red label, the title in Playfair <span class="mono">text-h3 font-bold</span>, a Warm&nbsp;Gray <span class="mono">text-small</span> details line, then tags. A competition result adds its result in semibold body text (<span class="mono">font-semibold</span>) between the title and the details. A quote card holds the quote in body text, then who said it, with their portrait</span>
       </div>
       <div class="guideline-row">
         <span class="guideline-label">Link</span>
-        <span class="guideline-value">A card that leads somewhere is one tap target: its title's link stretches over the card (<span class="mono">after:absolute after:inset-0</span>), and its border and title turn UBS&nbsp;Red on hover and on keyboard focus. Such a card holds no other link. A clip's card is not a link: its still is the play control</span>
+        <span class="guideline-value">A card that leads somewhere is one tap target: its link stretches over the card (<span class="mono">after:absolute after:inset-0</span>), and its border and title turn UBS&nbsp;Red on hover and on keyboard focus. The link is the title's, or a clip's still, so pressing anywhere on a clip's card plays it. A second link in the card, such as a clip's news item, is raised above it (<span class="mono">relative z-10</span>). A quote card is not a link and keeps the plain border. Only the stretched link's focus lights the card (<span class="mono">has-[.card-link:focus-visible]</span>); a raised link shows just its own outline</span>
       </div>
     </div>
     <h3 style="margin-top:var(--space-6)">Play control on a thumbnail</h3>
     <p class="section-note">
-      A video clip shows its still with a play control centred on it, and the whole still is the tap target.
+      A video clip shows its still with a play control centred on it. The still's link covers the clip's whole card, so the card is the tap target.
     </p>
     <div class="example">
       <a class="ex-play" href="#components" aria-label="Spela Asphalt Cocktail">
@@ -1297,7 +1297,7 @@
     <div class="card-surface">
       <div class="guideline-row">
         <span class="guideline-label">Control</span>
-        <span class="guideline-value">A UBS&nbsp;Red disc (<span class="mono">bg-primary rounded-full size-14</span>, 56px) holding a 24px play icon in <span class="mono">text-primary-content</span>, nudged right by <span class="mono">translate-x-0.5</span> so the triangle looks centred; Dark&nbsp;Red on hover and on keyboard focus (<span class="mono">group-hover</span>, <span class="mono">group-focus-visible</span>)</span>
+        <span class="guideline-value">A UBS&nbsp;Red disc (<span class="mono">bg-primary rounded-full size-14</span>, 56px) holding a 24px play icon in <span class="mono">text-primary-content</span>, nudged right by <span class="mono">translate-x-0.5</span> so the triangle looks centred; Dark&nbsp;Red while the card is hovered or the still has keyboard focus (<span class="mono">group-hover/card</span>, <span class="mono">group-focus-visible</span>)</span>
       </div>
       <div class="guideline-row">
         <span class="guideline-label">Shadow</span>
@@ -1369,10 +1369,11 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.10 &middot; 2026-12-26</span>
+  <span>Version 1.11 &middot; 2026-12-26</span>
   <details class="history">
     <summary>Version history</summary>
     <dl>
+      <dt>1.11 &middot; 2026-12-26</dt><dd>Quotes on the shared card; a clip's whole card plays it; the brand tile as a use of the mark; bold card titles and the result line.</dd>
       <dt>1.10 &middot; 2026-12-26</dt><dd>One card for every list, with the brand tile for items without a picture.</dd>
       <dt>1.9 &middot; 2026-12-21</dt><dd>Logo files named as in the press folder, with the black logos with the name; the horizontal logo in the header; contents and essentials; Source Sans section numbers; Components and Photography sections with live examples; logo downloads; readable rule tables; font weights as used.</dd>
       <dt>1.8 &middot; 2026-12-21</dt><dd>Header aligned with the content; link-preview rule.</dd>

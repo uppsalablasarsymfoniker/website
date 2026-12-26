@@ -1,6 +1,6 @@
 # 0031. One card for every list
 
-Status: Accepted · 2026-12-26
+Status: Superseded by [0032](0032-clips-and-quotes-on-the-shared-card.md) · 2026-12-26
 
 ## Context
 

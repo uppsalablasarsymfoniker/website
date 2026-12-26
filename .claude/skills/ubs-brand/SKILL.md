@@ -85,6 +85,7 @@ Seven steps. Size, line-height, and letter-spacing travel together in one utilit
 - `text-*` utilities outside this table (`text-xl`, `text-sm`, `text-2xl`, …) are off-scale. If a design seems to need one, extend the profile — do not add a one-off.
 - For the full uppercase label treatment (size + weight 600 + tracking + `uppercase`) use the **`label-type`** utility rather than assembling it by hand.
 - Families: `font-display` (Playfair Display), `font-body` (Source Sans 3), `font-mono` (Source Code Pro). `h1`–`h6` get `font-display` automatically — only add it to non-heading elements.
+- `text-h3` is weight 400 for running headings; card titles add `font-bold` (700).
 - Playfair is display-only; its hairlines break down below 20px. Never use `font-display` below `text-h3`.
 - Weight is not part of the scale — add `font-bold` explicitly where a step needs it.
 
@@ -104,7 +105,7 @@ Files live in `assets/images/` and are served from `images/` under the site's ba
 - Minimum `h-8` (32px) on screen for the mark, `h-12` (48px) for the logo with the name. Always pair with `w-auto`.
 - Clear space: 25% of the rendered logo height on all four sides.
 - Never rotate, stretch, skew, apply any other color, or add shadows, glows, or outlines. CSS `filter` recoloring is not an approved variant — use the right file.
-- `alt` is the orchestra name, not "UBS".
+- `alt` is the orchestra name, not "UBS" — except the brand tile in a card without a picture (`card.BrandTile`), where the red mark is decorative and `alt=""`.
 - The full-color logo is a single UBS Red fill: 2.69:1 on black, below even the 3:1 floor for graphics. Never put it on a dark surface.
 
 ## Icons (profile §09; the play control is in §10)
@@ -113,16 +114,16 @@ Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon
 
 - `size-5` (20px) beside text, `aria-hidden`.
 - `size-6` (24px) when alone, inside a tap area of at least `size-10` (40px), and the link carries an `aria-label` naming where it leads.
-- **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video` frame that the still fills (`size-full object-cover`), holding a `size-6 translate-x-0.5` play icon in `text-primary-content` (the nudge centres the triangle optically); `group-hover:bg-primary-hover group-focus-visible:bg-primary-hover`. The whole thumbnail is the link. It is the only shadow in the website's pages. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
+- **Play control on a video thumbnail:** a `bg-primary rounded-full size-14` disc with `shadow-md`, centred on a 16:9 `aspect-video` frame that the still fills (`size-full object-cover`), holding a `size-6 translate-x-0.5` play icon in `text-primary-content` (the nudge centres the triangle optically); `group-hover/card:bg-primary-hover group-focus-visible:bg-primary-hover`. The thumbnail's link stretches over the clip's card (`card.stretched`), so the whole card plays the clip; picture and disc stack in one grid cell, since a positioned link would cover only itself. It is the only shadow in the website's pages. Thumbnails fill their frame (not posters, so "shown whole" doesn't apply); pick ones with no logo or text under the control.
 
 ## Buttons, cards and text on photos (profile §10 Components, §11 Photography)
 
 - **Primary button:** `bg-primary text-primary-content rounded-sm px-5 py-2 font-semibold hover:bg-primary-hover`.
 - **Secondary button** (beside a primary): same size, `text-primary ring-2 ring-inset ring-primary`, and on hover `hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content`.
-- **Cards:** every list (concerts, news, clips, musicians, competition results) uses `view/card.gleam`, never a hand-built panel. Frame `bg-card border border-base-300 rounded-lg`, a picture edge to edge on top, text `p-4 gap-2`: UBS Red date label, `text-h3` title, `text-small text-muted` details, tags. Posters and news pictures shown whole (`aspect-video bg-neutral object-contain`); no picture → `card.BrandTile` (red mark on `bg-base-200`, 16:9). A card that leads somewhere is `card.WholeCard` with `card.title_link` inside `card.title` (level one below the heading above the cards), which stretches over the card and turns border and title UBS Red on hover and focus; such a card holds no other link. Decision 0031.
-- **Focus on links that are whole panels:** every hover change (border, title colour) also on `focus-visible` / `group-focus-visible` / `has-focus-visible`.
+- **Cards:** every list (concerts, news, clips, musicians, quotes, competition results) uses `view/card.gleam`, never a hand-built panel. Frame `bg-card border border-base-300 rounded-lg`, a picture edge to edge on top, text `p-4 gap-2`: UBS Red date label, `text-h3 font-bold` title (`card.title`), `text-small text-muted` details, tags; a competition result adds a `font-semibold` result line after the title; a quote card holds the quote, then who said it. Posters and news pictures shown whole (`aspect-video bg-neutral object-contain`); no picture → `card.BrandTile` (red mark on `bg-base-200`, 16:9). A card that leads somewhere is `card.WholeCard`: one link stretches over it — `card.title_link` inside `card.title` (level one below the heading above the cards), or a clip's thumbnail with `card.stretched` — and border and title turn UBS Red on hover and when that link has focus (`has-[.card-link:focus-visible]`). A second link in it gets `card.raised`. A quote card is `card.OwnControls` (not a link, plain border). Decisions 0031, 0032.
+- **Focus on links that are whole panels:** every hover change (border, title colour) also on `focus-visible` / `group-focus-visible`; on a card, only when its stretched link has focus: `has-[.card-link:focus-visible]` (the `card-link` marker comes with `card.stretched`), so a raised link shows just its own outline.
 - **Text on a photo:** `text-neutral-content` on a `neutral` overlay at least 65% opaque wherever the text sits (opacity on `neutral` is for overlays only). If the text would cover the photo's subject, put it on a `bg-neutral` band under the photo instead.
-- **Banner photos** fill their frame with `object-cover` and may set a focal point with `object-[x_y]`, the one allowed arbitrary value.
+- **Banner photos** fill their frame with `object-cover` and may set a focal point with `object-[x_y]`, the one allowed arbitrary utility.
 
 ## Radius
 

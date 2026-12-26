@@ -1,7 +1,8 @@
 //// The site's card: a white panel with a hairline border and rounded
 //// corners, an optional picture across its top, and its text below
-//// (decision 0031). Concerts, news items, clips, musicians and competition
-//// results all use it, so a list of anything looks the same.
+//// (decisions 0031 and 0032). Concerts, news items, clips, musicians,
+//// quotes and competition results all use it, so a list of anything looks
+//// the same.
 
 // IMPORTS ---------------------------------------------------------------------
 
@@ -37,12 +38,13 @@ pub type Heading {
 /// How a card responds to the pointer.
 ///
 pub type Click {
-  /// The title's link (`title_link`) covers the whole card, and the card's
-  /// border and title turn UBS Red on hover and keyboard focus. Such a card
-  /// must hold no other link or button: the title's link lies over them.
+  /// One link covers the whole card: the title's (`title_link`), or a
+  /// clip's thumbnail (`stretched`). The card's border and title turn UBS
+  /// Red on hover and keyboard focus. Any other link or button in the card
+  /// lies under that link unless it is raised with `raised`.
   WholeCard
   /// The card is not a link itself and holds its own controls, such as a
-  /// clip's play button.
+  /// quote's "show the whole quote" button.
   OwnControls
 }
 
@@ -56,7 +58,7 @@ pub fn view(
 ) -> Element(a) {
   let interaction = case click {
     WholeCard ->
-      " group/card hover:border-primary has-focus-visible:border-primary"
+      " group/card hover:border-primary has-[.card-link:focus-visible]:border-primary"
     OwnControls -> ""
   }
 
@@ -78,22 +80,27 @@ pub fn view(
   )
 }
 
-/// The link in a `WholeCard` card's title. It stretches over the whole card,
-/// so the card is one tap target while a screen reader hears only the title.
+/// Classes that stretch a link over its whole `WholeCard` card, so the card
+/// is one tap target while a screen reader hears only that link. The link
+/// must not be positioned itself (no `relative`), or it covers only itself.
+/// `card-link` marks it, so the card shows focus only when this link has it,
+/// not when a `raised` one does.
+///
+pub const stretched = "card-link after:absolute after:inset-0"
+
+/// Classes that lift a second link above a `stretched` one, so it can still
+/// be pressed.
+///
+pub const raised = "relative z-10"
+
+/// The link in a `WholeCard` card's title, stretched over the whole card.
 ///
 pub fn title_link(href: String, content: List(Element(a))) -> Element(a) {
-  html.a(
-    [
-      attribute.href(href),
-      attribute.class(
-        "after:absolute after:inset-0 group-hover/card:text-primary focus-visible:text-primary",
-      ),
-    ],
-    content,
-  )
+  html.a([attribute.href(href), attribute.class(stretched)], content)
 }
 
-/// A card's title at `heading`'s level.
+/// A card's title at `heading`'s level. In a `WholeCard` card it turns UBS
+/// Red with the border.
 ///
 pub fn title(
   heading: Heading,
@@ -105,7 +112,15 @@ pub fn title(
     H3 -> html.h3
     H4 -> html.h4
   }
-  element([attribute.class("text-h3 font-bold"), ..attributes], content)
+  element(
+    [
+      attribute.class(
+        "text-h3 font-bold group-hover/card:text-primary group-has-[.card-link:focus-visible]/card:text-primary",
+      ),
+      ..attributes
+    ],
+    content,
+  )
 }
 
 fn brand_tile(site: Site) -> Element(a) {

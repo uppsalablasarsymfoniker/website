@@ -164,7 +164,7 @@ fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
       html.p(
         [
           attribute.class(
-            "mt-auto text-small font-semibold text-primary group-hover/card:underline group-has-focus-visible/card:underline",
+            "mt-auto text-small font-semibold text-primary group-hover/card:underline group-has-[.card-link:focus-visible]/card:underline",
           ),
           attribute.aria_hidden(True),
         ],
