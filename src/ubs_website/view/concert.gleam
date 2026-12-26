@@ -15,9 +15,9 @@ import ubs_website/data/language.{type Language}
 import ubs_website/meta/calendar
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
-import ubs_website/view/icon
 import ubs_website/view/picture
 
 // PAGES -----------------------------------------------------------------------
@@ -58,7 +58,7 @@ pub fn list_view(
             featured(site, language, next, loading: Eager),
             case later {
               [] -> element.none()
-              _ -> cards(site, language, later, H3)
+              _ -> cards(site, language, later, card.H3)
             },
           ])
       },
@@ -82,7 +82,7 @@ pub fn list_view(
                 html.h3([attribute.class("mb-4 text-h3")], [
                   html.text(int.to_string(year)),
                 ]),
-                cards(site, language, concerts, H4),
+                cards(site, language, concerts, card.H4),
               ])
             }),
           ),
@@ -141,7 +141,9 @@ pub fn year_view(
     html.h1([attribute.class("mb-8 text-h1 font-bold")], [
       html.text(year_title(language, year)),
     ]),
-    html.div([attribute.class("mb-12")], [cards(site, language, in_year, H2)]),
+    html.div([attribute.class("mb-12")], [
+      cards(site, language, in_year, card.H2),
+    ]),
     html.nav(
       [
         attribute.attribute(
@@ -317,14 +319,18 @@ pub fn detail_view(
           ),
         ],
         [
-          image(
-            site,
-            concert.image,
-            text.title,
-            Eager,
-            Whole,
-            "(min-width: 768px) 580px, 100vw",
-          ),
+          case concert.image {
+            Some(path) ->
+              image(
+                site,
+                path,
+                text.title,
+                Eager,
+                Whole,
+                "(min-width: 768px) 580px, 100vw",
+              )
+            None -> element.none()
+          },
           html.aside(
             [
               attribute.class(
@@ -368,14 +374,18 @@ pub fn featured(
       ),
     ],
     [
-      image(
-        site,
-        concert.image,
-        text.title,
-        loading,
-        Whole,
-        "(min-width: 1024px) 550px, (min-width: 768px) 55vw, 100vw",
-      ),
+      case concert.image {
+        Some(path) ->
+          image(
+            site,
+            path,
+            text.title,
+            loading,
+            Whole,
+            "(min-width: 1024px) 550px, (min-width: 768px) 55vw, 100vw",
+          )
+        None -> element.none()
+      },
       html.div([attribute.class("flex flex-col gap-4")], [
         document.in_swedish_label(language, text_language),
         html.h3(
@@ -422,21 +432,13 @@ pub fn detail_meta(language: Language, concert: Concert) -> Meta {
 
 // COMPONENTS ------------------------------------------------------------------
 
-/// The level of the cards' titles: one below the heading they sit under.
-///
-pub type Heading {
-  H2
-  H3
-  H4
-}
-
 /// Concert cards in a grid, for the concert list and the home page.
 ///
 pub fn cards(
   site: Site,
   language: Language,
   concerts: List(Concert),
-  heading: Heading,
+  heading: card.Heading,
 ) -> Element(a) {
   html.ul(
     [attribute.class("grid gap-6 sm:grid-cols-2 lg:grid-cols-3")],
@@ -450,57 +452,41 @@ fn card(
   site: Site,
   language: Language,
   concert: Concert,
-  heading: Heading,
+  heading: card.Heading,
 ) -> Element(a) {
-  let title = case heading {
-    H2 -> html.h2
-    H3 -> html.h3
-    H4 -> html.h4
-  }
-
   let #(text, text_language) = concert.text(concert, language)
 
-  html.article(
-    [
-      attribute.class(
-        "flex h-full flex-col overflow-hidden rounded-lg border border-base-300 bg-card",
+  card.view(
+    site,
+    media: case concert.image {
+      Some(path) ->
+        card.Media(image(
+          site,
+          path,
+          "",
+          Lazy,
+          Framed,
+          "(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw",
+        ))
+      None -> card.BrandTile
+    },
+    click: card.WholeCard,
+    body: [
+      first_performance(concert.performances, language),
+      card.title(
+        heading,
+        [document.lang_if_different(language, text_language)],
+        [
+          card.title_link(
+            route.href(site, route.Concert(concert.slug), language),
+            [html.text(text.title)],
+          ),
+        ],
       ),
-    ],
-    [
-      image(
-        site,
-        concert.image,
-        "",
-        Lazy,
-        Framed,
-        "(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw",
-      ),
-      html.div([attribute.class("flex flex-1 flex-col gap-2 p-4")], [
-        first_performance(concert.performances, language),
-        title(
-          [
-            attribute.class("text-h3 font-bold"),
-            document.lang_if_different(language, text_language),
-          ],
-          [
-            html.a(
-              [
-                attribute.href(route.href(
-                  site,
-                  route.Concert(concert.slug),
-                  language,
-                )),
-                attribute.class("hover:text-primary"),
-              ],
-              [html.text(text.title)],
-            ),
-          ],
-        ),
-        html.p([attribute.class("text-small text-muted")], [
-          html.text(string.join(concert.venues(concert), " · ")),
-        ]),
-        document.in_swedish_label(language, text_language),
+      html.p([attribute.class("text-small text-muted")], [
+        html.text(string.join(concert.venues(concert), " · ")),
       ]),
+      document.in_swedish_label(language, text_language),
     ],
   )
 }
@@ -609,49 +595,30 @@ type Fit {
   /// The whole image at its own shape, kept from growing taller than the
   /// screen.
   Whole
-  /// The whole image inside a 16:9 frame, so cards in a grid line up. The
-  /// card's own rounded corners clip it.
+  /// The whole image inside a 16:9 frame, so cards in a grid line up.
   Framed
 }
 
 fn image(
   site: Site,
-  path: Option(String),
+  path: String,
   alt: String,
   loading: Loading,
   fit: Fit,
   sizes: String,
 ) -> Element(a) {
-  case path {
-    Some(path) ->
-      html.img([
-        attribute.alt(alt),
-        attribute.attribute("loading", case loading {
-          Eager -> "eager"
-          Lazy -> "lazy"
-        }),
-        attribute.class(case fit {
-          Whole -> "h-auto max-h-160 w-auto max-w-full rounded-md"
-          Framed -> "aspect-video w-full bg-neutral object-contain"
-        }),
-        ..picture.attributes(site, path, sizes:)
-      ])
-    // A card without an image keeps the frame, with a music icon in it, so
-    // its text lines up with the cards beside it.
-    None ->
-      case fit {
-        Framed ->
-          html.div(
-            [
-              attribute.class(
-                "flex aspect-video w-full items-center justify-center bg-base-200 text-muted",
-              ),
-            ],
-            [icon.music("size-12")],
-          )
-        Whole -> element.none()
-      }
-  }
+  html.img([
+    attribute.alt(alt),
+    attribute.attribute("loading", case loading {
+      Eager -> "eager"
+      Lazy -> "lazy"
+    }),
+    attribute.class(case fit {
+      Whole -> "h-auto max-h-160 w-auto max-w-full rounded-md"
+      Framed -> "aspect-video w-full bg-neutral object-contain"
+    }),
+    ..picture.attributes(site, path, sizes:)
+  ])
 }
 
 fn by_year(concerts: List(Concert)) -> List(#(Int, List(Concert))) {

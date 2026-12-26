@@ -17,6 +17,7 @@ import ubs_website/data/language.{type Language, English, Swedish}
 import ubs_website/data/news.{type NewsItem}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/date
 import ubs_website/view/document
 import ubs_website/view/icon
@@ -34,7 +35,7 @@ type Item(a) {
     /// must say the same thing for screen readers, for example in a date.
     label: Option(String),
     marker: Marker(a),
-    content: List(Element(a)),
+    content: Element(a),
   )
 }
 
@@ -108,7 +109,12 @@ fn timeline_view(
     Item(
       label:,
       marker: marker(competition),
-      content: result_view(site, language, item, competition),
+      content: card.view(
+        site,
+        media: card.NoMedia,
+        click: card.WholeCard,
+        body: result_view(site, language, item, competition),
+      ),
     )
   })
   |> timeline
@@ -143,21 +149,15 @@ fn result_view(
     )
 
   [
-    html.p([attribute.class("label-type text-muted")], [
+    html.p([attribute.class("label-type text-primary")], [
       date.view(item.date, language),
     ]),
-    html.h2([attribute.class("text-h3 font-bold")], [
-      html.a(
-        [
-          attribute.href(route.href(site, route.NewsItem(item.slug), language)),
-          attribute.class("hover:text-primary hover:underline"),
-        ],
-        [
-          html.text(
-            event_name(competition.event, language) <> ", " <> competition.city,
-          ),
-        ],
-      ),
+    card.title(card.H2, [], [
+      card.title_link(route.href(site, route.NewsItem(item.slug), language), [
+        html.text(
+          event_name(competition.event, language) <> ", " <> competition.city,
+        ),
+      ]),
     ]),
     case facts {
       [] -> element.none()
@@ -170,7 +170,7 @@ fn result_view(
     // label on every item; the link to the item is enough there.
     case text.summary, text_language == language {
       Some(summary), True ->
-        html.p([], [
+        html.p([attribute.class("text-small text-muted")], [
           html.text(summary),
         ])
       Some(_), False | None, _ -> element.none()
@@ -266,10 +266,7 @@ fn item_view(item: Item(a), first first: Bool, last last: Bool) -> Element(a) {
       marker_view(item.marker),
       segment("flex-1", hidden: last),
     ]),
-    html.div(
-      [attribute.class("flex min-w-0 flex-1 flex-col gap-1 pt-1 pb-10")],
-      item.content,
-    ),
+    html.div([attribute.class("min-w-0 flex-1 pb-6")], [item.content]),
   ])
 }
 

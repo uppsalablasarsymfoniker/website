@@ -17,6 +17,7 @@ import ubs_website/data/settings.{type Settings}
 import ubs_website/data/video.{type Video}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/concert as concert_view
 import ubs_website/view/document
 import ubs_website/view/icon
@@ -407,7 +408,7 @@ pub fn home_sections(
           ),
           case list.take(rest, 3) {
             [] -> element.none()
-            more -> concert_view.cards(site, language, more, concert_view.H3)
+            more -> concert_view.cards(site, language, more, card.H3)
           },
           document.more_link(
             route.href(site, route.Concerts, language),
@@ -438,7 +439,7 @@ pub fn home_sections(
             swedish: "Nyheter",
             english: "News",
           )),
-          news_view.cards_view(site, language, latest),
+          news_view.cards_view(site, language, latest, card.H3),
           document.more_link(
             route.href(site, route.News, language),
             language.pick(

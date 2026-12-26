@@ -19,6 +19,7 @@ import ubs_website/data/video.{type Video, Sinfonietta, Symphony}
 import ubs_website/image
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/document
 import ubs_website/view/icon
 import ubs_website/view/picture
@@ -96,7 +97,7 @@ pub fn news_section(
 ///
 pub fn home(site: Site, language: Language, videos: List(Video)) -> Element(a) {
   html.ul(
-    [attribute.class("grid gap-8 sm:grid-cols-2")],
+    [attribute.class("grid gap-6 sm:grid-cols-2")],
     list.map(videos, fn(video) {
       html.li([], [
         card(
@@ -133,7 +134,7 @@ fn grid(
   news: List(NewsItem),
 ) -> Element(a) {
   html.ul(
-    [attribute.class("grid gap-8 sm:grid-cols-2 lg:grid-cols-3")],
+    [attribute.class("grid gap-6 sm:grid-cols-2 lg:grid-cols-3")],
     list.map(videos, fn(video) {
       html.li([], [
         card(
@@ -170,48 +171,56 @@ fn card(
     list.find(news, fn(item) { Some(item.slug) == video.news })
     |> option.from_result
 
-  html.article([attribute.class("flex flex-col gap-3")], [
-    html.a(
-      [
-        attribute.href("https://www.youtube.com/watch?v=" <> video.youtube),
-        attribute.data("video", video.youtube),
-        attribute.data("title", video.title),
-        attribute.aria_label(
-          language.pick(language, swedish: "Spela ", english: "Play ")
-          <> video.title,
-        ),
-        attribute.class(
-          "group relative block aspect-video w-full overflow-hidden rounded-md bg-base-200",
-        ),
-      ],
-      [
-        case thumbnail(site, video) {
-          Some(image) ->
-            html.img([
-              attribute.alt(""),
-              attribute.attribute("loading", "lazy"),
-              attribute.class("size-full object-cover"),
-              ..picture.attributes(site, image, sizes:)
-            ])
-          None -> element.none()
-        },
-        html.span(
-          [attribute.class("absolute inset-0 flex items-center justify-center")],
-          [
-            html.span(
-              [
-                attribute.class(
-                  "flex size-14 items-center justify-center rounded-full bg-primary text-primary-content shadow-md group-hover:bg-primary-hover group-focus-visible:bg-primary-hover",
-                ),
-              ],
-              [icon.play("size-6 translate-x-0.5")],
-            ),
-          ],
-        ),
-      ],
+  card.view(
+    site,
+    media: card.Media(
+      html.a(
+        [
+          attribute.href("https://www.youtube.com/watch?v=" <> video.youtube),
+          attribute.data("video", video.youtube),
+          attribute.data("title", video.title),
+          attribute.aria_label(
+            language.pick(language, swedish: "Spela ", english: "Play ")
+            <> video.title,
+          ),
+          attribute.class(
+            "group relative block aspect-video w-full bg-base-200 focus-visible:-outline-offset-2",
+          ),
+        ],
+        [
+          case thumbnail(site, video) {
+            Some(image) ->
+              html.img([
+                attribute.alt(""),
+                attribute.attribute("loading", "lazy"),
+                attribute.class("size-full object-cover"),
+                ..picture.attributes(site, image, sizes:)
+              ])
+            None -> element.none()
+          },
+          html.span(
+            [
+              attribute.class(
+                "absolute inset-0 flex items-center justify-center",
+              ),
+            ],
+            [
+              html.span(
+                [
+                  attribute.class(
+                    "flex size-14 items-center justify-center rounded-full bg-primary text-primary-content shadow-md group-hover:bg-primary-hover group-focus-visible:bg-primary-hover",
+                  ),
+                ],
+                [icon.play("size-6 translate-x-0.5")],
+              ),
+            ],
+          ),
+        ],
+      ),
     ),
-    html.div([attribute.class("flex flex-col gap-1")], [
-      html.h3([attribute.class("font-display text-h3 font-bold")], [
+    click: card.OwnControls,
+    body: [
+      html.h3([attribute.class("text-h3 font-bold")], [
         html.text(video.title),
       ]),
       html.p([attribute.class("text-small text-muted")], [html.text(byline)]),
@@ -240,8 +249,8 @@ fn card(
           ])
         None -> element.none()
       },
-    ]),
-  ])
+    ],
+  )
 }
 
 /// The clip's own image, or else the thumbnail the build downloaded from

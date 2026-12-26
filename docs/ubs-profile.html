@@ -752,11 +752,18 @@
   .ex-btn-primary:hover { background: var(--dark-red); }
   .ex-btn-secondary { color: var(--ubs-red); box-shadow: inset 0 0 0 2px var(--ubs-red); }
   .ex-btn-secondary:hover { background: var(--dark-red); color: #fff; box-shadow: inset 0 0 0 2px var(--dark-red); }
-  .ex-card { display: flex; flex-direction: column; gap: var(--space-2); max-width: 260px; padding: var(--space-6); background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); text-decoration: none; color: var(--black); }
-  .ex-card:hover, .ex-card:focus-visible { border-color: var(--ubs-red); }
-  .ex-card:hover .ex-card-title, .ex-card:focus-visible .ex-card-title { color: var(--ubs-red); }
+  .ex-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-6); width: 100%; }
+  .ex-card { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--black); }
+  .ex-card:hover, .ex-card:has(:focus-visible) { border-color: var(--ubs-red); }
+  .ex-card-media { aspect-ratio: 16 / 9; width: 100%; display: block; object-fit: contain; background: var(--black); }
+  .ex-card-tile { aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: var(--surface); }
+  .ex-card-tile img { height: 64px; width: auto; }
+  .ex-card-body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-4); }
   .ex-card-date { color: var(--ubs-red); }
   .ex-card-title { font-family: var(--font-display); font-size: var(--text-h3); font-weight: 700; line-height: 1.3; }
+  .ex-card-title a { color: inherit; text-decoration: none; }
+  .ex-card-title a::after { content: ""; position: absolute; inset: 0; }
+  .ex-card:hover .ex-card-title a, .ex-card-title a:focus-visible { color: var(--ubs-red); }
   .ex-card-text { font-size: var(--text-small); color: var(--warm-gray); }
   .ex-play { position: relative; display: block; width: 320px; max-width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; background: var(--surface); }
   .ex-play img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -1218,11 +1225,6 @@
     <div class="example" aria-label="Examples">
       <a class="ex-btn ex-btn-primary" href="#components">Spela med oss</a>
       <a class="ex-btn ex-btn-secondary" href="#components">Boka orkestern</a>
-      <a class="ex-card" href="#components">
-        <span class="label-type ex-card-date">21 november 2026</span>
-        <span class="ex-card-title">EM 2026 i Stuttgart</span>
-        <span class="ex-card-text">Orkestern representerade Sverige i europamästerskapen.</span>
-      </a>
     </div>
     <div class="card-surface">
       <div class="guideline-row">
@@ -1234,12 +1236,52 @@
         <span class="guideline-value">The same size, <span class="mono">text-primary</span> with a 2px inset UBS&nbsp;Red ring (<span class="mono">ring-2 ring-inset ring-primary</span>), so it is as tall as the primary; filled Dark&nbsp;Red on hover (<span class="mono">hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content</span>), so a hovered secondary never looks like a resting primary</span>
       </div>
       <div class="guideline-row">
-        <span class="guideline-label">Card links</span>
-        <span class="guideline-value">A card that is a link as a whole &mdash; a news item, a musician &mdash; has a Border hairline and turns its border and title UBS&nbsp;Red on hover; every change hover makes also happens on keyboard focus (<span class="mono">focus-visible</span>, <span class="mono">group-focus-visible</span>)</span>
-      </div>
-      <div class="guideline-row">
         <span class="guideline-label">Focus</span>
         <span class="guideline-value">Every link and button keeps the site's 2px Dark&nbsp;Red focus outline</span>
+      </div>
+    </div>
+    <h3 style="margin-top:var(--space-6)">Cards</h3>
+    <p class="section-note">
+      Every list on the website &mdash; concerts, news, clips, musicians, competition results &mdash; is a grid (or a timeline) of the same card.
+    </p>
+    <div class="example ex-cards" aria-label="Examples">
+      <article class="ex-card">
+        <img class="ex-card-media" src="../images/videos/youtube/P5ZY_G49oSc-800.webp" alt="">
+        <div class="ex-card-body">
+          <span class="label-type ex-card-date">16 september 2023</span>
+          <span class="ex-card-title"><a href="#components">Svenska mästare 2023</a></span>
+          <span class="ex-card-text">För femte gången vinner orkestern SM i blåsmusik.</span>
+        </div>
+      </article>
+      <article class="ex-card">
+        <div class="ex-card-tile"><img src="ubs-marke-rod.svg" alt=""></div>
+        <div class="ex-card-body">
+          <span class="label-type ex-card-date">21 november 2026</span>
+          <span class="ex-card-title"><a href="#components">EM 2026 i Stuttgart</a></span>
+          <span class="ex-card-text">Orkestern representerade Sverige i europamästerskapen.</span>
+        </div>
+      </article>
+    </div>
+    <div class="card-surface">
+      <div class="guideline-row">
+        <span class="guideline-label">Frame</span>
+        <span class="guideline-value">Card white with a Border hairline and <span class="mono">rounded-lg</span> corners (<span class="mono">bg-card border border-base-300 rounded-lg overflow-hidden</span>); cards in a grid are <span class="mono">h-full</span> and <span class="mono">gap-6</span> apart</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Picture</span>
+        <span class="guideline-value">Across the top, edge to edge, unrounded (the card clips it). Posters and news pictures are shown whole in a 16:9 frame on UBS&nbsp;Black (<span class="mono">aspect-video bg-neutral object-contain</span>); video stills and portraits fill theirs</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Brand tile</span>
+        <span class="guideline-value">An item without a picture shows the red mark, 64px tall, on Surface in the same 16:9 frame (<span class="mono">aspect-video bg-base-200</span>), so its text lines up with the cards beside it</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Text</span>
+        <span class="guideline-value"><span class="mono">p-4 gap-2</span>, in this order: the date as a UBS&nbsp;Red label, the title in Playfair <span class="mono">text-h3</span>, a Warm&nbsp;Gray <span class="mono">text-small</span> details line, then tags</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Link</span>
+        <span class="guideline-value">A card that leads somewhere is one tap target: its title's link stretches over the card (<span class="mono">after:absolute after:inset-0</span>), and its border and title turn UBS&nbsp;Red on hover and on keyboard focus. Such a card holds no other link. A clip's card is not a link: its still is the play control</span>
       </div>
     </div>
     <h3 style="margin-top:var(--space-6)">Play control on a thumbnail</h3>
@@ -1327,10 +1369,11 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.9 &middot; 2026-12-21</span>
+  <span>Version 1.10 &middot; 2026-12-26</span>
   <details class="history">
     <summary>Version history</summary>
     <dl>
+      <dt>1.10 &middot; 2026-12-26</dt><dd>One card for every list, with the brand tile for items without a picture.</dd>
       <dt>1.9 &middot; 2026-12-21</dt><dd>Logo files named as in the press folder, with the black logos with the name; the horizontal logo in the header; contents and essentials; Source Sans section numbers; Components and Photography sections with live examples; logo downloads; readable rule tables; font weights as used.</dd>
       <dt>1.8 &middot; 2026-12-21</dt><dd>Header aligned with the content; link-preview rule.</dd>
       <dt>1.7 &middot; 2026-12-20</dt><dd>Buttons, card focus and text on photographs.</dd>

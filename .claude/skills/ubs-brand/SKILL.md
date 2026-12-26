@@ -119,7 +119,8 @@ Inline SVG from `src/ubs_website/view/icon.gleam`, in `currentColor`, so an icon
 
 - **Primary button:** `bg-primary text-primary-content rounded-sm px-5 py-2 font-semibold hover:bg-primary-hover`.
 - **Secondary button** (beside a primary): same size, `text-primary ring-2 ring-inset ring-primary`, and on hover `hover:bg-primary-hover hover:ring-primary-hover hover:text-primary-content`.
-- **Card links:** every hover change (border, title colour) also on `focus-visible` / `group-focus-visible`.
+- **Cards:** every list (concerts, news, clips, musicians, competition results) uses `view/card.gleam`, never a hand-built panel. Frame `bg-card border border-base-300 rounded-lg`, a picture edge to edge on top, text `p-4 gap-2`: UBS Red date label, `text-h3` title, `text-small text-muted` details, tags. Posters and news pictures shown whole (`aspect-video bg-neutral object-contain`); no picture → `card.BrandTile` (red mark on `bg-base-200`, 16:9). A card that leads somewhere is `card.WholeCard` with `card.title_link` inside `card.title` (level one below the heading above the cards), which stretches over the card and turns border and title UBS Red on hover and focus; such a card holds no other link. Decision 0031.
+- **Focus on links that are whole panels:** every hover change (border, title colour) also on `focus-visible` / `group-focus-visible` / `has-focus-visible`.
 - **Text on a photo:** `text-neutral-content` on a `neutral` overlay at least 65% opaque wherever the text sits (opacity on `neutral` is for overlays only). If the text would cover the photo's subject, put it on a `bg-neutral` band under the photo instead.
 - **Banner photos** fill their frame with `object-cover` and may set a focal point with `object-[x_y]`, the one allowed arbitrary value.
 

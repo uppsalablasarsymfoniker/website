@@ -9,6 +9,7 @@ import ubs_website/data/language.{type Language}
 import ubs_website/data/musician.{type Musician}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/document.{type Meta, Meta}
 import ubs_website/view/picture
 
@@ -121,21 +122,17 @@ pub fn about_section(
 
 /// A musician's photo, name and instrument, with a visible "read more" line,
 /// since a tap target is not obvious from a photo alone on a phone. The whole
-/// card links to the presentation.
+/// card links to the presentation; the "read more" line is for the eye only,
+/// since the name's link already says where it goes.
 ///
 fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
   let #(presentation, text_language) = musician.presentation(musician, language)
 
-  html.a(
-    [
-      attribute.href(route.href(site, route.Musician(musician.slug), language)),
-      attribute.class(
-        "group flex h-full flex-col overflow-hidden rounded-lg border border-base-300 bg-card hover:border-primary",
-      ),
-    ],
-    [
-      case musician.image {
-        Some(image) ->
+  card.view(
+    site,
+    media: case musician.image {
+      Some(image) ->
+        card.Media(
           html.img([
             attribute.alt(""),
             attribute.attribute("loading", "lazy"),
@@ -145,41 +142,40 @@ fn card(site: Site, language: Language, musician: Musician) -> Element(a) {
               image,
               sizes: "(min-width: 1024px) 240px, (min-width: 768px) 25vw, 50vw",
             )
-          ])
-        None -> element.none()
-      },
-      html.span([attribute.class("flex flex-1 flex-col gap-1 p-4")], [
-        html.span(
-          [
-            attribute.class(
-              "font-display text-h3 font-bold group-hover:text-primary",
-            ),
-          ],
+          ]),
+        )
+      None -> card.NoMedia
+    },
+    click: card.WholeCard,
+    body: [
+      card.title(card.H3, [], [
+        card.title_link(
+          route.href(site, route.Musician(musician.slug), language),
           [html.text(musician.name)],
         ),
-        html.span(
-          [
-            attribute.class("mb-2 text-small text-muted"),
-            document.lang_if_different(language, text_language),
-          ],
-          [html.text(presentation.instrument)],
-        ),
-        html.span(
-          [
-            attribute.class(
-              "mt-auto text-small font-semibold text-primary group-hover:underline",
-            ),
-          ],
-          [
-            html.text(language.pick(
-              language,
-              swedish: "Läs presentationen ",
-              english: "Read the presentation ",
-            )),
-            html.span([attribute.aria_hidden(True)], [html.text("→")]),
-          ],
-        ),
       ]),
+      html.p(
+        [
+          attribute.class("mb-2 text-small text-muted"),
+          document.lang_if_different(language, text_language),
+        ],
+        [html.text(presentation.instrument)],
+      ),
+      html.p(
+        [
+          attribute.class(
+            "mt-auto text-small font-semibold text-primary group-hover/card:underline group-has-focus-visible/card:underline",
+          ),
+          attribute.aria_hidden(True),
+        ],
+        [
+          html.text(language.pick(
+            language,
+            swedish: "Läs presentationen →",
+            english: "Read the presentation →",
+          )),
+        ],
+      ),
     ],
   )
 }

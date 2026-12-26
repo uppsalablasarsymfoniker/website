@@ -10,6 +10,7 @@ import ubs_website/data/news.{type NewsItem}
 import ubs_website/data/video.{type Video}
 import ubs_website/route
 import ubs_website/site.{type Site}
+import ubs_website/view/card
 import ubs_website/view/competition as competition_view
 import ubs_website/view/date
 import ubs_website/view/document.{type Meta, Meta}
@@ -45,7 +46,7 @@ pub fn list_view(
         ],
       ),
     ]),
-    items_view(site, language, items),
+    cards_view(site, language, items, card.H2),
   ]
 }
 
@@ -139,103 +140,82 @@ fn title(language: Language) -> String {
 
 // COMPONENTS ------------------------------------------------------------------
 
-/// The latest news items as cards side by side, each linking to its item,
-/// for the home page.
+/// News items as cards side by side, each linking to its item: every item on
+/// the news page, the latest ones on the home page.
 ///
 pub fn cards_view(
   site: Site,
   language: Language,
   items: List(NewsItem),
+  heading: card.Heading,
 ) -> Element(a) {
   html.ul(
-    [attribute.class("grid gap-6 md:grid-cols-3")],
+    [attribute.class("grid gap-6 sm:grid-cols-2 lg:grid-cols-3")],
     list.map(items, fn(item) {
-      let #(text, text_language) = news.text(item, language)
-      html.li([], [
-        html.a(
-          [
-            attribute.href(route.href(site, route.NewsItem(item.slug), language)),
-            attribute.class(
-              "group flex h-full flex-col gap-2 rounded-lg border border-base-300 bg-card p-6 hover:border-primary focus-visible:border-primary",
-            ),
-          ],
-          [
-            html.span([attribute.class("label-type text-primary")], [
-              date.view(item.date, language),
-            ]),
-            html.h3(
-              [
-                attribute.class(
-                  "font-display text-h3 font-bold group-hover:text-primary group-focus-visible:text-primary",
-                ),
-                document.lang_if_different(language, text_language),
-              ],
-              [html.text(text.title)],
-            ),
-            case text.summary {
-              Some(summary) ->
-                html.span(
-                  [
-                    attribute.class("text-small text-muted"),
-                    document.lang_if_different(language, text_language),
-                  ],
-                  [html.text(summary)],
-                )
-              None -> element.none()
-            },
-            document.in_swedish_label(language, text_language),
-          ],
-        ),
-      ])
+      html.li([], [card_view(site, language, item, heading)])
     }),
   )
 }
 
-/// News items with date, title, and summary, newest first, on the news page.
+/// The item's picture, or the brand tile without one, its date, title and
+/// summary. The whole picture shows, like a concert poster: some are
+/// diplomas or graphics with text up to the edges. The whole card links to
+/// the item.
 ///
-pub fn items_view(
+fn card_view(
   site: Site,
   language: Language,
-  items: List(NewsItem),
+  item: NewsItem,
+  heading: card.Heading,
 ) -> Element(a) {
-  html.ul(
-    [attribute.class("flex flex-col gap-8")],
-    list.map(items, fn(item) {
-      let #(text, text_language) = news.text(item, language)
+  let #(text, text_language) = news.text(item, language)
 
-      html.li([attribute.class("flex max-w-3xl flex-col gap-2")], [
-        html.p([attribute.class("label-type text-primary")], [
-          date.view(item.date, language),
-        ]),
-        html.h3(
-          [
-            attribute.class("text-h3 font-bold"),
-            document.lang_if_different(language, text_language),
-          ],
-          [
-            html.a(
-              [
-                attribute.href(route.href(
-                  site,
-                  route.NewsItem(item.slug),
-                  language,
-                )),
-                attribute.class("hover:text-primary"),
-              ],
-              [html.text(text.title)],
-            ),
-          ],
-        ),
-        case text.summary {
-          Some(summary) ->
-            html.p([document.lang_if_different(language, text_language)], [
-              html.text(summary),
-            ])
-          None -> element.none()
-        },
-        document.in_swedish_label(language, text_language),
-      ])
-    }),
+  card.view(
+    site,
+    media: case item.image {
+      Some(image) ->
+        card.Media(
+          html.img([
+            attribute.alt(""),
+            attribute.attribute("loading", "lazy"),
+            attribute.class("aspect-video w-full bg-neutral object-contain"),
+            ..picture_view.attributes(
+              site,
+              image,
+              sizes: "(min-width: 1024px) 330px, (min-width: 640px) 50vw, 100vw",
+            )
+          ]),
+        )
+      None -> card.BrandTile
+    },
+    click: card.WholeCard,
+    body: [
+      html.p([attribute.class("label-type text-primary")], [
+        date.view(item.date, language),
+      ]),
+      card.title(
+        heading,
+        [document.lang_if_different(language, text_language)],
+        [
+          card.title_link(
+            route.href(site, route.NewsItem(item.slug), language),
+            [html.text(text.title)],
+          ),
+        ],
+      ),
+      case text.summary {
+        Some(summary) ->
+          html.p(
+            [
+              attribute.class("text-small text-muted"),
+              document.lang_if_different(language, text_language),
+            ],
+            [html.text(summary)],
+          )
+        None -> element.none()
+      },
+      document.in_swedish_label(language, text_language),
+    ],
   )
 }
 

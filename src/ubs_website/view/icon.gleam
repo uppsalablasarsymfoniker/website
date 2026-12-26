@@ -103,25 +103,6 @@ pub fn arrow_right(class: String) -> Element(a) {
   outlined(class, [path("M5 12h14"), path("m12 5 7 7-7 7")])
 }
 
-/// Two eighth notes, standing in for a concert without a picture. From
-/// Lucide (ISC).
-///
-pub fn music(class: String) -> Element(a) {
-  outlined(class, [
-    path("M9 18V5l12-2v13"),
-    svg.circle([
-      attribute.attribute("cx", "6"),
-      attribute.attribute("cy", "18"),
-      attribute.attribute("r", "3"),
-    ]),
-    svg.circle([
-      attribute.attribute("cx", "18"),
-      attribute.attribute("cy", "16"),
-      attribute.attribute("r", "3"),
-    ]),
-  ])
-}
-
 /// A filled triangle, on a video that plays when pressed. From Lucide (ISC).
 ///
 pub fn play(class: String) -> Element(a) {
