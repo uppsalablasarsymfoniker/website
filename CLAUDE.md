@@ -138,12 +138,15 @@ edit `gleam.toml` or `manifest.toml` by hand to do something a command does.
 
 ## Known quirks
 
-- **Two Workers:** `wrangler.jsonc` at the root is the site;
-  `workers/cms-auth/` is the CMS sign-in service, deployed by its own
-  workflow. Its code is the `upstream/` submodule (`sveltia-cms-auth`),
-  upgraded through Dependabot; clone with `--recurse-submodules` or run
-  `git submodule update --init`. Both deploy with the `CLOUDFLARE_API_TOKEN`
-  secret of the `production` environment, which only `main` can deploy to.
+- **Three Workers:** `wrangler.jsonc` at the root is the site;
+  `workers/cms-additions/` is the CMS sign-in service (Sveltia CMS
+  Additions, an npm package installed with pnpm; it needs Node 26).
+  `workers/cms-auth/` is the earlier sign-in service, kept until Additions
+  has proven itself: its code is the `upstream/` submodule
+  (`sveltia-cms-auth`); clone with `--recurse-submodules` or run
+  `git submodule update --init`. Each Worker deploys from its own workflow
+  with the `CLOUDFLARE_API_TOKEN` secret of the `production` environment,
+  which only `main` can deploy to, and Dependabot proposes their upgrades.
 - **Tailwind** is downloaded by `glailglind` on first build into
   `build/bin/`; the version is pinned under `[tools.tailwind]` in
   `gleam.toml`.
