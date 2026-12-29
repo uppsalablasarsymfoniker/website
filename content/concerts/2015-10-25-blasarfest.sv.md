@@ -1,6 +1,6 @@
 +++
 title = "Blåsarfest"
-summary = "Blåsmusikens stora hits med solister ur Arméns musikkår: Gregsons tubakonsert, Villa-Lobos Concerto grosso och Alfred Reeds Armeniska danser."
+summary = "Blåsmusikens stora hits med solister ur Arméns musikkår: Gregsons tubakonsert, Villa-Lobos Concerto grosso och Alfred Reeds Armeniska danser.uygjhg"
 image = "/images/concerts/2015-10-25-blasarfest.webp"
 
 [[performances]]
