@@ -13,3 +13,18 @@ updates:
       default-days: 14
     commit-message:
       prefix: chore
+
+  # Sveltia CMS Additions (workers/cms-additions): the npm package that runs
+  # the CMS sign-in and holds the encrypted secrets. Merged by hand after
+  # reading the release notes, for the same reasons as the submodule above.
+  - package-ecosystem: npm
+    directory: /workers/cms-additions
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 14
+    allow:
+      - dependency-name: "@sveltia/cms-additions"
+      - dependency-name: wrangler
+    commit-message:
+      prefix: chore

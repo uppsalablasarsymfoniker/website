@@ -1,0 +1,25 @@
+// Sveltia CMS Additions: sign-in, user roles, entry locks, comments and shared
+// API keys for the CMS; see docs/decisions/0033-cms-additions.md. The code is
+// the @sveltia/cms-additions npm package, pinned in package.json and
+// pnpm-lock.yaml. Copied from the package's templates/cloudflare; apart from
+// account_id and workers_dev, keep this file as the template has it unless a
+// release's notes ask for a change.
+//
+// ADMIN_SECRET is a Worker secret, set in the Cloudflare dashboard, never
+// here. It unlocks the setup wizard and protects the key that encrypts the
+// stored secrets.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sveltia-cms-additions",
+  "main": "src/index.js",
+  "compatibility_date": "2026-10-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "account_id": "23bc02dba2498c6718bf3114563bad74",
+  "workers_dev": true,
+  "minify": true,
+  "preview_urls": false,
+  "durable_objects": {
+    "bindings": [{ "name": "DURABLE_OBJECT", "class_name": "AdditionsDurableObject" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["AdditionsDurableObject"] }]
+}
