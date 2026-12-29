@@ -1,6 +1,6 @@
 # 0007. Editors sign in with GitHub
 
-Status: Accepted · 2026-11-25
+Status: Superseded by [0033](0033-cms-additions.md) · 2026-12-29
 
 ## Context
 

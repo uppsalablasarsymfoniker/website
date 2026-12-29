@@ -161,7 +161,8 @@ assets/                 copied to dist/ as is
   fonts/              self-hosted woff2 + OFL licences
   images/             logos; uploads/ for CMS media
 dist/                   build output, not committed
-workers/cms-auth/       the CMS sign-in Worker (sveltia-cms-auth)
+workers/cms-additions/  the CMS sign-in Worker (Sveltia CMS Additions)
+workers/cms-auth/       the earlier sign-in Worker (sveltia-cms-auth), until removed
 wrangler.jsonc          the site's Cloudflare deploy
 ```
 
@@ -244,53 +245,39 @@ i18n:
 
 Sveltia runs entirely in the editor's browser and talks to the GitHub API
 directly, so all it needs is a GitHub access token that may write to this
-repository. Sign-in is just how the browser gets that token. Every save is
-then a commit authored by the editor, and removing someone's access to the
-repository removes their access to the CMS.
+repository. Sign-in is how the browser gets that token.
 
-Either way, each editor needs a GitHub account and the Write role on the
-repository — simplest as members of an "editors" team in the organisation.
-
-Two ways to get the token, both documented by Sveltia:
-
-1. **Personal token** — the editor creates a fine-grained personal access
-   token on GitHub (Contents: read and write, this repository only) and
-   pastes it into the CMS once; the browser keeps it. Nothing to host, but
-   it takes a few minutes per editor, and tokens expire and must be renewed.
-2. **"Sign in with GitHub"** (OAuth):
-   1. The editor clicks the button; a popup opens GitHub's authorisation
-      page for UBS's GitHub App.
-   2. The editor approves; GitHub sends a one-time code to the sign-in
-      service, `sveltia-cms-auth`.
-   3. The service exchanges the code for a token, using the app's secret,
-      and hands the token back to the CMS window.
-
-   The service exists only because that secret cannot live in a static
-   page. It is a small open-source Cloudflare Worker, free tier, set up once
-   by whoever owns UBS's Cloudflare account, and named as `base_url` in the
-   CMS config.
-
-**Decided:** "Sign in with GitHub"
-([0007](decisions/0007-sign-in-with-github.md)). Personal tokens remain as a
-fallback for developers.
+**Decided:** Sveltia CMS Additions
+([0033](decisions/0033-cms-additions.md), superseding
+[0007](decisions/0007-sign-in-with-github.md)). Editors sign in with a
+username and password, or with GitHub if they are in the organisation, and
+get a token limited to this repository and their role (admin, editor or
+viewer). Additions also gives entry locks, comments on entries, and API keys
+an admin shares with everyone (the Administration page's Credentials).
 
 How it is set up:
 
-- The Worker's code is `sveltia-cms-auth` itself, a git submodule at
-  `workers/cms-auth/upstream/` pinned to a commit; Dependabot proposes
-  upgrades. `workers/cms-auth/wrangler.jsonc` holds the
-  client ID and `ALLOWED_DOMAINS`. `.github/workflows/cms-auth.yml` deploys it
-  to `sveltia-cms-auth.uppsalablasarsymfoniker.workers.dev` when that folder
-  changes.
-- The GitHub App "UBS Website CMS" in the `uppsalablasarsymfoniker`
-  organisation: callback `https://sveltia-cms-auth.uppsalablasarsymfoniker.workers.dev/callback`,
-  repository permission Contents: read and write, installed on this
-  repository only. A GitHub App rather than an OAuth App, because its tokens
-  reach only the repositories it is installed on.
-- The app's client secret is the Worker secret `GITHUB_CLIENT_SECRET`, set in
-  the Cloudflare dashboard.
-- `assets/admin/config.yml` names the Worker as `backend.base_url`.
-- Editors are in an "editors" team with Write access to this repository.
+- The Worker is `workers/cms-additions/`: the package's Cloudflare template,
+  with the code from the `@sveltia/cms-additions` npm package pinned in
+  `pnpm-lock.yaml`. Dependabot proposes upgrades.
+  `.github/workflows/cms-additions.yml` deploys it to
+  `sveltia-cms-additions.uppsalablasarsymfoniker.workers.dev` when that
+  folder changes. Its data (accounts, sessions, comments, locks, encrypted
+  keys) is in a SQLite Durable Object, on the Workers Free plan.
+- `ADMIN_SECRET` is a Worker secret, set in the Cloudflare dashboard and kept
+  in a password manager. It unlocks the setup wizard ("Use Admin Secret" on
+  the sign-in page) and protects the key that encrypts the stored secrets.
+- The setup wizard creates a GitHub App for the site, installed on this repository
+  only. Saves by editors without GitHub sign-in are committed through it in
+  the editor's name.
+- Every setting (users, allowed domains, sign-in with GitHub and its sign-up
+  rule for the organisation, shared keys) lives in the service and is
+  managed on the CMS's Administration page, not in this repository.
+- `assets/admin/config.yml` sets `backend.auth_type: additions` and names the
+  Worker as `backend.base_url`.
+- The earlier sign-in Worker, `workers/cms-auth/` (`sveltia-cms-auth`, with
+  the GitHub App "UBS Website CMS"), stays until sign-in through Additions
+  has worked for a while, then goes.
 
 ## Pages
 

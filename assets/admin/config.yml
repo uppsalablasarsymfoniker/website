@@ -8,8 +8,11 @@ backend:
   name: github
   repo: uppsalablasarsymfoniker/website
   branch: main
-  # "Sign in with GitHub" goes through this Worker (workers/cms-auth/).
-  base_url: https://sveltia-cms-auth.uppsalablasarsymfoniker.workers.dev
+  # Sign-in, roles, entry locks, comments and shared API keys come from
+  # Sveltia CMS Additions, the Worker in workers/cms-additions/
+  # (docs/decisions/0033-cms-additions.md).
+  auth_type: additions
+  base_url: https://sveltia-cms-additions.uppsalablasarsymfoniker.workers.dev
   commit_messages:
     create: "content: create {{path}}"
     update: "content: update {{path}}"
