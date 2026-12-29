@@ -208,7 +208,8 @@ i18n:
   default_locale: sv
 ```
 
-- **pages** — a file collection, one entry per page, file path
+- **pages** — singletons, so each page opens straight from the side menu
+  rather than from a list; one per page, file path
   `content/pages/about.{{locale}}.md`. Fields `i18n: true`, which makes every
   locale required, and each page's `preview_path` links it to the live site. The home page's boxes and the contact page's press section
   are object fields; the press photo is `i18n: duplicate`, so it is chosen
@@ -223,7 +224,11 @@ i18n:
   translatable, name and photo in the Swedish file only.
 - **quotes** — a folder collection of plain TOML files (`format: toml`), no
   i18n: one entry per quote.
-- **settings** — a file collection with `format: toml`, no i18n.
+- **settings** — a singleton with `format: toml`, no i18n, after the pages
+  and a divider. Sveltia has no collapsible menu groups, so pages and settings
+  share the always-open singleton group.
+- **Icons** — every collection and singleton has a Material Symbols `icon`
+  in the side menu.
 - **Live-site links** — `site_url` (the preview address until the domain
   moves, #15) and a `preview_path` on every collection and page give each
   entry a "View on Live Site" button (#17). The English version gets `/en/`

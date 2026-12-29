@@ -64,163 +64,9 @@ i18n:
   omit_default_locale_from_preview_path: true
 
 collections:
-  - name: pages
-    label: Sidor
-    label_singular: Sida
-    description: >-
-      De fasta sidorna. Varje sida finns på svenska och engelska; byt språk i
-      redigerarens meny. Ändringar syns på webbplatsen efter någon minut.
-    i18n: true
-    format: toml-frontmatter
-    files:
-      - name: home
-        label: Hem
-        file: content/pages/home.{{locale}}.md
-        preview_path: "/{{locale}}/"
-        i18n: true
-        fields:
-          - { name: title, label: Titel, widget: string, i18n: true }
-          - &summary_field
-            name: summary
-            label: Beskrivning
-            widget: text
-            i18n: true
-            hint: >-
-              En eller två meningar som sökmotorer och länkförhandsvisningar
-              visar. Syns inte på själva sidan.
-          - name: banner
-            label: Bild överst
-            widget: object
-            i18n: true
-            hint: >-
-              Fotot över hela bredden överst på startsidan, med en kort rad och
-              en slogan på. Välj en liggande bild med orkestern; den beskärs
-              till ungefär 21:9 på datorer och 4:3 på mobiler.
-            fields:
-              - name: eyebrow
-                label: Rad ovanför sloganen
-                widget: string
-                i18n: true
-                hint: >-
-                  Till exempel "Symfonisk blåsorkester i Uppsala sedan 2000".
-                  Håll den kort, högst ungefär 50 tecken.
-              - { name: slogan, label: Slogan, widget: string, i18n: true }
-              - name: image
-                label: Foto
-                widget: image
-                i18n: duplicate
-                media_folder: /assets/images/home
-                public_folder: /images/home
-              - name: image_alt
-                label: Bildbeskrivning
-                widget: string
-                i18n: true
-                hint: Vad bilden visar, för den som inte ser den.
-          - { name: body, label: Text, widget: markdown, i18n: true }
-          - name: join
-            label: Knapp "Spela med oss"
-            widget: string
-            i18n: true
-            hint: Den röda knappen under texten, som leder till Bli medlem.
-          - name: booking
-            label: Knapp "Boka oss"
-            widget: string
-            i18n: true
-            hint: Knappen bredvid, som leder till Boka oss på kontaktsidan.
-      - name: about
-        label: Om oss
-        file: content/pages/about.{{locale}}.md
-        preview_path: "/{{locale}}/om-oss/"
-        i18n: true
-        fields: &page_fields
-          - { name: title, label: Titel, widget: string, i18n: true }
-          - *summary_field
-          - { name: body, label: Text, widget: markdown, i18n: true }
-      - name: join
-        label: Bli medlem
-        file: content/pages/join.{{locale}}.md
-        preview_path: "/{{locale}}/bli-medlem/"
-        i18n: true
-        fields: *page_fields
-      - name: contact
-        label: Kontakt
-        file: content/pages/contact.{{locale}}.md
-        preview_path: "/{{locale}}/kontakt/"
-        i18n: true
-        fields:
-          - { name: title, label: Titel, widget: string, i18n: true }
-          - *summary_field
-          - { name: body, label: Text, widget: markdown, i18n: true }
-          - name: booking
-            label: Boka oss
-            widget: object
-            i18n: true
-            hint: >-
-              Avsnittet om att boka orkestern, som startsidans ruta "Boka oss"
-              länkar till. En knapp för att mejla läggs till efter texten.
-            fields:
-              - { name: title, label: Rubrik, widget: string, i18n: true }
-              - { name: text, label: Text, widget: markdown, i18n: true }
-          - name: press
-            label: Press
-            widget: object
-            i18n: true
-            hint: >-
-              Avsnittet Press längst ner på sidan. Det syns bara när en
-              pressmapp är angiven under Inställningar → Kontaktuppgifter.
-            fields:
-              - { name: text, label: Text, widget: markdown, i18n: true }
-              - name: email_lead
-                label: Inledning till e-postadressen
-                widget: string
-                i18n: true
-                hint: >-
-                  Till exempel "För intervjuer och frågor, mejla". Adressen
-                  läggs till efter, från Inställningar → Kontaktuppgifter.
-              - name: image
-                label: Gruppbild
-                widget: image
-                i18n: duplicate
-                media_folder: /assets/images/press
-                public_folder: /images/press
-              - name: image_alt
-                label: Bildbeskrivning
-                widget: string
-                i18n: true
-                hint: Vad bilden visar, för den som inte ser den.
-              - { name: caption, label: Bildtext, widget: string, i18n: true }
-              - { name: button, label: Knapptext, widget: string, i18n: true }
-      # The intro above a list the site builds from other content. Leave the
-      # text empty for no intro.
-      - name: concerts
-        label: Konserter
-        file: content/pages/concerts.{{locale}}.md
-        preview_path: "/{{locale}}/konserter/"
-        i18n: true
-        fields: &list_page_fields
-          - { name: title, label: Titel, widget: string, i18n: true }
-          - *summary_field
-          - name: body
-            label: Inledning
-            widget: markdown
-            i18n: true
-            required: false
-            hint: Visas överst, före listan. Lämna tomt för ingen inledning.
-      - name: competitions
-        label: Tävlingar
-        file: content/pages/competitions.{{locale}}.md
-        preview_path: "/{{locale}}/tavlingar/"
-        i18n: true
-        fields: *list_page_fields
-      - name: videos
-        label: Filmklipp
-        file: content/pages/videos.{{locale}}.md
-        preview_path: "/{{locale}}/filmklipp/"
-        i18n: true
-        fields: *list_page_fields
-
   - name: concerts
     label: Konserter
+    icon: event
     label_singular: Konsert
     description: >-
       Kommande konserter visas på startsidan och under Konserter; passerade
@@ -275,6 +121,7 @@ collections:
 
   - name: news
     label: Nyheter
+    icon: newspaper
     label_singular: Nyhet
     description: >-
       Nyheter visas med den senaste först. Skriv på svenska; slå på engelska i
@@ -373,6 +220,7 @@ collections:
   # current members only, no member list.
   - name: musicians
     label: Möt våra musiker
+    icon: music_note
     label_singular: Musiker
     description: >-
       Presentationer som medlemmar har skrivit om sig själva. Bara nuvarande
@@ -413,6 +261,7 @@ collections:
   # Read by src/ubs_website/data/quote.gleam. Shown newest first by year.
   - name: quotes
     label: Sagt om oss
+    icon: format_quote
     label_singular: Citat
     description: >-
       Vad musiker, dirigenter och domare har sagt om orkestern. Citaten visas
@@ -466,6 +315,7 @@ collections:
 
   - name: videos
     label: Filmklipp
+    icon: smart_display
     label_singular: Filmklipp
     description: >-
       Orkesterns inspelningar på YouTube, ett klipp per post. De visas under
@@ -529,47 +379,207 @@ collections:
         required: false
         default: false
 
-  - name: data
-    label: Inställningar
-    description: >-
-      Föreningens kontaktuppgifter, pressmapp och sponsorer.
-    format: toml
-    files:
-      - name: settings
-        label: Kontaktuppgifter
-        file: content/settings.toml
+# The fixed pages and the settings are singletons: each opens directly from
+# the side menu, without a list to pick it from. Sveltia has no collapsible
+# groups, so they share one open group below the collections.
+singletons:
+  - name: home
+    label: Hem
+    icon: home
+    format: toml-frontmatter
+    file: content/pages/home.{{locale}}.md
+    preview_path: "/{{locale}}/"
+    i18n: true
+    fields:
+      - { name: title, label: Titel, widget: string, i18n: true }
+      - &summary_field
+        name: summary
+        label: Beskrivning
+        widget: text
+        i18n: true
+        hint: >-
+          En eller två meningar som sökmotorer och länkförhandsvisningar
+          visar. Syns inte på själva sidan.
+      - name: banner
+        label: Bild överst
+        widget: object
+        i18n: true
+        hint: >-
+          Fotot över hela bredden överst på startsidan, med en kort rad och
+          en slogan på. Välj en liggande bild med orkestern; den beskärs
+          till ungefär 21:9 på datorer och 4:3 på mobiler.
         fields:
-          - { name: email, label: E-post, widget: string, type: email }
-          - { name: phone, label: Telefon, widget: string, required: false }
-          - name: postal_address
-            label: Postadress
-            widget: text
-            required: false
-          - { name: facebook, label: Facebook, widget: string, type: url, required: false }
-          - { name: instagram, label: Instagram, widget: string, type: url, required: false }
-          - name: press_folder
-            label: Pressmapp
+          - name: eyebrow
+            label: Rad ovanför sloganen
             widget: string
-            type: url
-            required: false
+            i18n: true
             hint: >-
-              Länk till mappen med pressbilder och logotyper (Google Drive,
-              "Pressmaterial"). Visas under Press på kontaktsidan.
-          - name: sponsors
-            label: Sponsorer
-            label_singular: Sponsor
-            widget: list
-            required: false
+              Till exempel "Symfonisk blåsorkester i Uppsala sedan 2000".
+              Håll den kort, högst ungefär 50 tecken.
+          - { name: slogan, label: Slogan, widget: string, i18n: true }
+          - name: image
+            label: Foto
+            widget: image
+            i18n: duplicate
+            media_folder: /assets/images/home
+            public_folder: /images/home
+          - name: image_alt
+            label: Bildbeskrivning
+            widget: string
+            i18n: true
+            hint: Vad bilden visar, för den som inte ser den.
+      - { name: body, label: Text, widget: markdown, i18n: true }
+      - name: join
+        label: Knapp "Spela med oss"
+        widget: string
+        i18n: true
+        hint: Den röda knappen under texten, som leder till Bli medlem.
+      - name: booking
+        label: Knapp "Boka oss"
+        widget: string
+        i18n: true
+        hint: Knappen bredvid, som leder till Boka oss på kontaktsidan.
+  - name: about
+    label: Om oss
+    icon: groups
+    format: toml-frontmatter
+    file: content/pages/about.{{locale}}.md
+    preview_path: "/{{locale}}/om-oss/"
+    i18n: true
+    fields: &page_fields
+      - { name: title, label: Titel, widget: string, i18n: true }
+      - *summary_field
+      - { name: body, label: Text, widget: markdown, i18n: true }
+  - name: join
+    label: Bli medlem
+    icon: person_add
+    format: toml-frontmatter
+    file: content/pages/join.{{locale}}.md
+    preview_path: "/{{locale}}/bli-medlem/"
+    i18n: true
+    fields: *page_fields
+  - name: contact
+    label: Kontakt
+    icon: mail
+    format: toml-frontmatter
+    file: content/pages/contact.{{locale}}.md
+    preview_path: "/{{locale}}/kontakt/"
+    i18n: true
+    fields:
+      - { name: title, label: Titel, widget: string, i18n: true }
+      - *summary_field
+      - { name: body, label: Text, widget: markdown, i18n: true }
+      - name: booking
+        label: Boka oss
+        widget: object
+        i18n: true
+        hint: >-
+          Avsnittet om att boka orkestern, som startsidans ruta "Boka oss"
+          länkar till. En knapp för att mejla läggs till efter texten.
+        fields:
+          - { name: title, label: Rubrik, widget: string, i18n: true }
+          - { name: text, label: Text, widget: markdown, i18n: true }
+      - name: press
+        label: Press
+        widget: object
+        i18n: true
+        hint: >-
+          Avsnittet Press längst ner på sidan. Det syns bara när en
+          pressmapp är angiven under Inställningar → Kontaktuppgifter.
+        fields:
+          - { name: text, label: Text, widget: markdown, i18n: true }
+          - name: email_lead
+            label: Inledning till e-postadressen
+            widget: string
+            i18n: true
             hint: >-
-              Visas i sidfoten under "Med stöd av", i den här ordningen. Logotypen
-              ska vara vit (sidfoten är mörk), helst SVG. Utan logotyp visas namnet.
-            summary: "{{fields.name}}"
-            fields:
-              - { name: name, label: Namn, widget: string }
-              - { name: url, label: Webbplats, widget: string, required: false }
-              - name: logo
-                label: Logotyp
-                widget: image
-                required: false
-                media_folder: /assets/images/sponsors
-                public_folder: /images/sponsors
+              Till exempel "För intervjuer och frågor, mejla". Adressen
+              läggs till efter, från Inställningar → Kontaktuppgifter.
+          - name: image
+            label: Gruppbild
+            widget: image
+            i18n: duplicate
+            media_folder: /assets/images/press
+            public_folder: /images/press
+          - name: image_alt
+            label: Bildbeskrivning
+            widget: string
+            i18n: true
+            hint: Vad bilden visar, för den som inte ser den.
+          - { name: caption, label: Bildtext, widget: string, i18n: true }
+          - { name: button, label: Knapptext, widget: string, i18n: true }
+  # The intro above a list the site builds from other content. Leave the
+  # text empty for no intro.
+  - name: concerts_page
+    label: Konsertsidan
+    icon: event_note
+    format: toml-frontmatter
+    file: content/pages/concerts.{{locale}}.md
+    preview_path: "/{{locale}}/konserter/"
+    i18n: true
+    fields: &list_page_fields
+      - { name: title, label: Titel, widget: string, i18n: true }
+      - *summary_field
+      - name: body
+        label: Inledning
+        widget: markdown
+        i18n: true
+        required: false
+        hint: Visas överst, före listan. Lämna tomt för ingen inledning.
+  - name: competitions_page
+    label: Tävlingssidan
+    icon: emoji_events
+    format: toml-frontmatter
+    file: content/pages/competitions.{{locale}}.md
+    preview_path: "/{{locale}}/tavlingar/"
+    i18n: true
+    fields: *list_page_fields
+  - name: videos_page
+    label: Filmklippssidan
+    icon: video_library
+    format: toml-frontmatter
+    file: content/pages/videos.{{locale}}.md
+    preview_path: "/{{locale}}/filmklipp/"
+    i18n: true
+    fields: *list_page_fields
+  - divider: true
+  - name: settings
+    label: Inställningar
+    icon: settings
+    format: toml
+    file: content/settings.toml
+    fields:
+      - { name: email, label: E-post, widget: string, type: email }
+      - { name: phone, label: Telefon, widget: string, required: false }
+      - name: postal_address
+        label: Postadress
+        widget: text
+        required: false
+      - { name: facebook, label: Facebook, widget: string, type: url, required: false }
+      - { name: instagram, label: Instagram, widget: string, type: url, required: false }
+      - name: press_folder
+        label: Pressmapp
+        widget: string
+        type: url
+        required: false
+        hint: >-
+          Länk till mappen med pressbilder och logotyper (Google Drive,
+          "Pressmaterial"). Visas under Press på kontaktsidan.
+      - name: sponsors
+        label: Sponsorer
+        label_singular: Sponsor
+        widget: list
+        required: false
+        hint: >-
+          Visas i sidfoten under "Med stöd av", i den här ordningen. Logotypen
+          ska vara vit (sidfoten är mörk), helst SVG. Utan logotyp visas namnet.
+        summary: "{{fields.name}}"
+        fields:
+          - { name: name, label: Namn, widget: string }
+          - { name: url, label: Webbplats, widget: string, required: false }
+          - name: logo
+            label: Logotyp
+            widget: image
+            required: false
+            media_folder: /assets/images/sponsors
+            public_folder: /images/sponsors
