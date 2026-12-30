@@ -220,16 +220,26 @@ i18n:
   switches English on to translate, and an English that is on must have its
   title, summary, and text. Language-neutral fields are `i18n: false`, stored
   in the Swedish file only, where the site reads them. File names: news
-  `<date>-<title>`, concerts `<first performance date>-<title>`, in ASCII.
+  `<date>-<title>`, concerts `<first performance date>-<title>`, in ASCII. The
+  file name can't be edited, since the build needs the date and renaming moves
+  the page. A news item's competition result is an object whose type is the
+  event, so the medal field only appears for the World Music Contest.
 - **musicians** — a folder collection like news: instrument and text
   translatable, name and photo in the Swedish file only.
 - **quotes** — a folder collection of plain TOML files (`format: toml`), no
-  i18n: one entry per quote.
+  i18n: one entry per quote. Portraits are shrunk to 160 px on upload, since the
+  build makes no copies of them.
 - **settings** — a singleton with `format: toml`, no i18n, after the pages
   and a divider. Sveltia has no collapsible menu groups, so pages and settings
   share the always-open singleton group.
 - **Icons** — every collection and singleton has a Material Symbols `icon`
   in the side menu.
+- **Lists** — newest first by default; concerts and news grouped by year;
+  filters for competition results and for what the home page shows; videos
+  and quotes as tables that can be edited several at a time.
+- **Text editor** — only the formatting the site styles: bold, italic, links,
+  headings 2 and 3, lists and quotes. No images in the text; news has its
+  gallery.
 - **Live-site links** — `site_url` (the preview address until the domain
   moves, #15) and a `preview_path` on every collection and page give each
   entry a "View on Live Site" button (#17). The English version gets `/en/`

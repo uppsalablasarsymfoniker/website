@@ -56,6 +56,14 @@ media_libraries:
           width: 1600
           height: 1600
 
+# The text editor offers only what the site styles: no Heading 1 (the page
+# title is the only one), no code, and no images in the text, which would skip
+# the build's resized copies. News has its own gallery field for pictures.
+field_defaults:
+  richtext:
+    buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+    editor_components: []
+
 i18n:
   structure: multiple_files
   locales: [sv, en]
@@ -77,20 +85,29 @@ collections:
       redigerarens meny när du vill översätta.
     folder: content/concerts
     preview_path: "/{{locale}}/konserter/{{slug}}/"
-    slug: "{{performances.0.start | date('YYYY-MM-DD')}}-{{title}}"
+    # Not editable: the build requires the date prefix, and renaming a saved
+    # concert would move its page.
+    slug:
+      template: "{{performances.0.start | date('YYYY-MM-DD')}}-{{title}}"
+      editable: false
     media_folder: /assets/images/concerts
     public_folder: /images/concerts
     extension: md
     format: toml-frontmatter
     create: true
     i18n: true
-    sortable_fields: [title, performances.0.start]
+    sortable_fields:
+      - title
+      - { field: performances.0.start, label: Datum, default_sort: desc }
+    view_groups:
+      - { label: År, field: performances.0.start, pattern: '\d{4}' }
     fields:
       - { name: title, label: Titel, widget: string, i18n: true }
       - name: summary
         label: Sammanfattning
         widget: text
         i18n: true
+        maxlength: 200
         hint: En eller två meningar som visas i konsertlistan.
       # Read by src/ubs_website/data/concert.gleam: each performance has its
       # own venue, so one concert can play in several places.
@@ -131,22 +148,38 @@ collections:
       redigerarens meny när du vill översätta.
     folder: content/news
     preview_path: "/{{locale}}/nyheter/{{slug}}/"
-    slug: "{{fields.date}}-{{title}}"
+    # Not editable: renaming a saved news item would move its page, which
+    # clips and redirects may point to.
+    slug:
+      template: "{{fields.date}}-{{title}}"
+      editable: false
     media_folder: /assets/images/news
     public_folder: /images/news
     extension: md
     format: toml-frontmatter
     create: true
     i18n: true
-    sortable_fields: [title, date]
+    sortable_fields:
+      - title
+      - { field: date, label: Datum, default_sort: desc }
+    view_groups:
+      - { label: År, field: date, pattern: '\d{4}' }
+    view_filters:
+      - { label: Tävlingsresultat, field: competition.event, pattern: 'sm|em|vm' }
     fields:
       - { name: title, label: Titel, widget: string, i18n: true }
       - name: summary
         label: Sammanfattning
         widget: text
         i18n: true
+        maxlength: 200
         hint: En eller två meningar som visas i nyhetslistan.
-      - { name: date, label: Datum, widget: datetime, type: date, i18n: false }
+      - name: date
+        label: Datum
+        widget: datetime
+        type: date
+        default: "{{now}}"
+        i18n: false
       - name: image
         label: Bild
         widget: image
@@ -179,43 +212,71 @@ collections:
         hint: >-
           Fyll i bara om nyheten handlar om en tävling. Då visas den också på
           sidan Tävlingar. Datum ovan ska vara tävlingsdagen.
-        fields:
-          - name: event
-            label: Tävling
-            widget: select
-            options:
-              - { value: sm, label: SM i blåsmusik }
-              - { value: em, label: EM (European Championship for Wind Orchestras) }
-              - { value: vm, label: VM (World Music Contest) }
-          - { name: city, label: Ort, widget: string }
-          - name: place
-            label: Placering
-            widget: number
-            value_type: int
-            min: 1
-            required: false
-          - name: entrants
-            label: Antal orkestrar
-            widget: number
-            value_type: int
-            min: 1
-            required: false
-            hint: Hur många orkestrar som tävlade i klassen, för "7:e plats av 9". Kräver placering.
-          - name: points
-            label: Poäng
-            widget: number
-            value_type: float
-            required: false
-            hint: Till exempel 97 eller 88.5.
-          - name: award
-            label: Utmärkelse
-            widget: select
-            required: false
-            hint: Bara för VM (World Music Contest). Lämna tomt för SM och EM.
-            options:
-              - { value: gold, label: Guld }
-              - { value: silver, label: Silver }
-              - { value: bronze, label: Brons }
+        # The type is stored as `event`, the key competition.gleam reads, so
+        # the medal field exists only for the World Music Contest.
+        typeKey: event
+        types:
+          - name: sm
+            label: SM i blåsmusik
+            fields: &result_fields
+              - { name: city, label: Ort, widget: string }
+              - name: place
+                label: Placering
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+              - name: entrants
+                label: Antal orkestrar
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+                hint: Hur många orkestrar som tävlade i klassen, för "7:e plats av 9". Kräver placering.
+              - name: points
+                label: Poäng
+                widget: number
+                value_type: float
+                min: 0
+                max: 100
+                required: false
+                hint: Till exempel 97 eller 88.5.
+          - name: em
+            label: EM (European Championship for Wind Orchestras)
+            fields: *result_fields
+          - name: vm
+            label: VM (World Music Contest)
+            fields:
+              - { name: city, label: Ort, widget: string }
+              - name: place
+                label: Placering
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+              - name: entrants
+                label: Antal orkestrar
+                widget: number
+                value_type: int
+                min: 1
+                required: false
+                hint: Hur många orkestrar som tävlade i klassen, för "7:e plats av 9". Kräver placering.
+              - name: points
+                label: Poäng
+                widget: number
+                value_type: float
+                min: 0
+                max: 100
+                required: false
+                hint: Till exempel 97 eller 88.5.
+              - name: award
+                label: Utmärkelse
+                widget: select
+                required: false
+                options:
+                  - { value: gold, label: Guld }
+                  - { value: silver, label: Silver }
+                  - { value: bronze, label: Brons }
       - { name: body, label: Text, widget: markdown, i18n: true }
 
   # Read by src/ubs_website/data/musician.gleam. Shown under "Möt våra
@@ -232,6 +293,8 @@ collections:
     preview_path: "/{{locale}}/musiker/{{slug}}/"
     slug: "{{fields.name}}"
     identifier_field: name
+    summary: "{{fields.name}}, {{fields.instrument}}"
+    sortable_fields: [name]
     media_folder: /assets/images/musicians
     public_folder: /images/musicians
     extension: md
@@ -277,7 +340,17 @@ collections:
     slug: "{{fields.year}}-{{fields.name}}"
     identifier_field: name
     summary: "{{fields.name}} ({{fields.year}})"
-    sortable_fields: [year, name]
+    sortable_fields:
+      - { field: year, label: År, default_sort: desc }
+      - name
+    view_filters:
+      - { label: Visas på startsidan, field: featured, pattern: true }
+    table_columns:
+      - name
+      - year
+      - featured
+    bulk_edit: true
+    editor: { preview: false }
     media_folder: /assets/images/quotes
     public_folder: /images/quotes
     create: true
@@ -305,11 +378,20 @@ collections:
           - { value: da, label: Danska }
           - { value: no, label: Norska }
           - { value: de, label: Tyska }
-      - { name: year, label: År, widget: number, value_type: int }
+      - { name: year, label: År, widget: number, value_type: int, min: 2000, max: 2100 }
+      # The build makes no smaller copies of quote portraits, so uploads are
+      # shrunk to a small square here. A field-level transformation replaces
+      # the top-level one, so format and quality are repeated.
       - name: portrait
         label: Porträtt
         widget: image
         required: false
+        hint: Ett litet porträtt. Bilden görs om till WebP och krymps automatiskt.
+        media_libraries:
+          default:
+            config:
+              transformations:
+                raster_image: { format: webp, quality: 85, width: 160, height: 160 }
       - name: featured
         label: Visa på startsidan
         widget: boolean
@@ -331,7 +413,18 @@ collections:
     slug: "{{fields.date | date('YYYY-MM-DD')}}-{{fields.title}}"
     identifier_field: title
     summary: "{{fields.title}} ({{fields.date | date('YYYY')}})"
-    sortable_fields: [date, title]
+    sortable_fields:
+      - { field: date, label: Datum, default_sort: desc }
+      - title
+    view_filters:
+      - { label: Visas på startsidan, field: featured, pattern: true }
+    table_columns:
+      - title
+      - composer
+      - date
+      - featured
+    bulk_edit: true
+    editor: { preview: false }
     media_folder: /assets/images/videos
     public_folder: /images/videos
     create: true
@@ -344,6 +437,10 @@ collections:
       - name: youtube
         label: YouTube-länk
         widget: string
+        # The same addresses youtube_id in src/ubs_website/data/video.gleam accepts.
+        pattern:
+          - '^\s*([A-Za-z0-9_-]{11}|\S*(youtube\.com/\S*v=|youtu\.be/|/embed/)[A-Za-z0-9_-]{11}([?&#]\S*)?)\s*$'
+          - Klistra in klippets adress från YouTube eller bara dess id (11 tecken).
         hint: >-
           Klistra in klippets adress från YouTube, till exempel
           https://www.youtube.com/watch?v=P5ZY_G49oSc, eller bara dess id.
@@ -400,6 +497,7 @@ singletons:
         label: Beskrivning
         widget: text
         i18n: true
+        maxlength: 200
         hint: >-
           En eller två meningar som sökmotorer och länkförhandsvisningar
           visar. Syns inte på själva sidan.
@@ -418,7 +516,8 @@ singletons:
             i18n: true
             hint: >-
               Till exempel "Symfonisk blåsorkester i Uppsala sedan 2000".
-              Håll den kort, högst ungefär 50 tecken.
+              Håll den kort.
+            maxlength: 60
           - { name: slogan, label: Slogan, widget: string, i18n: true }
           - name: image
             label: Foto
@@ -579,7 +678,7 @@ singletons:
         summary: "{{fields.name}}"
         fields:
           - { name: name, label: Namn, widget: string }
-          - { name: url, label: Webbplats, widget: string, required: false }
+          - { name: url, label: Webbplats, widget: string, type: url, required: false }
           - name: logo
             label: Logotyp
             widget: image
