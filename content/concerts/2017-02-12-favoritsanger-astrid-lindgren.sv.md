@@ -7,7 +7,9 @@ start = 2017-02-12T16:00:00
 venue = "Uppsala Missionskyrka"
 +++
 
-> ”Det har jag aldrig provat tidigare så det klarar jag helt säkert.” – Pippi
+Som Pippi säger:
+
+> ”Det har jag aldrig provat tidigare så det klarar jag helt säkert.”
 
 Uppsala Blåsarsymfoniker inledde spelåret med en stor familjekonsert. Gästsolister var de fantastiska unga sångarna från Uppsala Musikklasser. På programmet stod odödliga sånger ur Astrid Lindgrens filmer – musikskatter signerade Ulf Björlin, Georg Riedel och Jan Johansson. Uppsala Musikklassers unga sångare framträdde som solister och som kör i musik från Pippi, Madicken, Emil, Saltkråkan m.fl.
 
