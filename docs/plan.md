@@ -225,7 +225,9 @@ i18n:
   the page. A news item's competition result is an object whose type is the
   event, so the medal field only appears for the World Music Contest.
 - **musicians** — a folder collection like news: instrument and text
-  translatable, name and photo in the Swedish file only.
+  translatable, name and photo in the Swedish file only. The file name comes
+  from the name and can't be edited, since each musician's page is a redirect
+  target.
 - **quotes** — a folder collection of plain TOML files (`format: toml`), no
   i18n: one entry per quote. Portraits are shrunk to 160 px on upload, since the
   build makes no copies of them.
@@ -238,8 +240,8 @@ i18n:
   filters for competition results and for what the home page shows; videos
   and quotes as tables that can be edited several at a time.
 - **Text editor** — only the formatting the site styles: bold, italic, links,
-  headings 2 and 3, lists and quotes. No images in the text; news has its
-  gallery.
+  headings 2 and 3, and lists. No quotes, and no images in the text; news has
+  its gallery ([0034](decisions/0034-text-editor-formatting.md)).
 - **Live-site links** — `site_url` (the preview address until the domain
   moves, #15) and a `preview_path` on every collection and page give each
   entry a "View on Live Site" button (#17). The English version gets `/en/`

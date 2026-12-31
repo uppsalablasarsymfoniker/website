@@ -56,12 +56,13 @@ media_libraries:
           width: 1600
           height: 1600
 
-# The text editor offers only what the site styles: no Heading 1 (the page
-# title is the only one), no code, and no images in the text, which would skip
-# the build's resized copies. News has its own gallery field for pictures.
+# The text editor offers only what the site styles (decision 0034): no
+# Heading 1 (the page title is the only one), no code, no quotes (the prose
+# style has none), and no images in the text, which would skip the build's
+# resized copies. News has its own gallery field for pictures.
 field_defaults:
   richtext:
-    buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
+    buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
     editor_components: []
 
 i18n:
@@ -291,7 +292,10 @@ collections:
       medlemmar, och bara med deras ja. Ta bort presentationen när någon slutar.
     folder: content/musicians
     preview_path: "/{{locale}}/musiker/{{slug}}/"
-    slug: "{{fields.name}}"
+    # Each musician has a page that redirects point at; renaming would move it.
+    slug:
+      template: "{{fields.name}}"
+      editable: false
     identifier_field: name
     summary: "{{fields.name}}, {{fields.instrument}}"
     sortable_fields: [name]
