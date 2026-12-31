@@ -1,4 +1,4 @@
-# Redigera webbplatsen
+# Redigera innehållet på webbplatsen
 
 Redaktörer redigerar Uppsala Blåsarsymfonikers webbplats på
 <https://website.uppsalablasarsymfoniker.workers.dev/admin/>. Börja där det
