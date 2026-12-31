@@ -101,7 +101,9 @@ collections:
       - title
       - { field: performances.0.start, label: Datum, default_sort: desc }
     view_groups:
-      - { label: År, field: performances.0.start, pattern: '\d{4}' }
+      groups:
+        - { name: year, label: År, field: performances.0.start, pattern: '\d{4}' }
+      default: year
     fields:
       - { name: title, label: Titel, widget: string, i18n: true }
       - name: summary
@@ -164,7 +166,9 @@ collections:
       - title
       - { field: date, label: Datum, default_sort: desc }
     view_groups:
-      - { label: År, field: date, pattern: '\d{4}' }
+      groups:
+        - { name: year, label: År, field: date, pattern: '\d{4}' }
+      default: year
     view_filters:
       - { label: Tävlingsresultat, field: competition.event, pattern: 'sm|em|vm' }
     fields:
