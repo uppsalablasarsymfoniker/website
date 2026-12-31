@@ -752,6 +752,7 @@
   .ex-btn-primary:hover { background: var(--dark-red); }
   .ex-btn-secondary { color: var(--ubs-red); box-shadow: inset 0 0 0 2px var(--ubs-red); }
   .ex-btn-secondary:hover { background: var(--dark-red); color: #fff; box-shadow: inset 0 0 0 2px var(--dark-red); }
+  .ex-quote { margin: 0; max-width: 68ch; border-left: 4px solid var(--brass); padding-left: var(--space-4); }
   .ex-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: var(--space-6); width: 100%; }
   .ex-card { position: relative; display: flex; flex-direction: column; overflow: hidden; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius-lg); color: var(--black); }
   .ex-card:hover, .ex-card:has(:focus-visible) { border-color: var(--ubs-red); }
@@ -944,6 +945,24 @@
         <span>Source: <strong>Google Fonts, self-hosted</strong></span>
         <span>Weights: <strong>400</strong></span>
         <span class="code-chip">font-family: 'Source Code Pro', ui-monospace, monospace</span>
+      </div>
+    </div>
+
+    <h3 style="margin-top:var(--space-6)">Quotes in text</h3>
+    <p class="section-note">
+      A quote inside a page's text, such as a judge's words in a concert text, is set off by a brass line, not by a different face.
+    </p>
+    <div class="example example-wide" aria-label="Example">
+      <blockquote class="ex-quote" lang="sv">För egen del kan jag bara uttrycka min beundran över det Uppsala Blåsarsymfoniker har åstadkommit, helt unik för vårt land.</blockquote>
+    </div>
+    <div class="card-surface">
+      <div class="guideline-row">
+        <span class="guideline-label">Quote</span>
+        <span class="guideline-value">Body text in UBS&nbsp;Black, upright, with a 4px Warm&nbsp;Brass line on its left and 16px between line and text (<span class="mono">border-l-4 border-accent pl-4</span>). The line is decoration; the indent and the words around it carry the meaning, so brass's low contrast does not matter here</span>
+      </div>
+      <div class="guideline-row">
+        <span class="guideline-label">Do not</span>
+        <span class="guideline-value">Not italic: italics mark the titles of works, and the site has no italic font file, so the browser would fake the slant. Not UBS&nbsp;Red, which marks what can be clicked. Not a filled panel, which reads as a card. Who said it goes in the text before or after the quote</span>
       </div>
     </div>
   </section>
@@ -1369,10 +1388,11 @@
 
 <footer class="footer">
   <span lang="sv">Uppsala Blåsarsymfoniker &mdash; Graphical Profile</span>
-  <span>Version 1.11 &middot; 2026-12-26</span>
+  <span>Version 1.12 &middot; 2026-12-31</span>
   <details class="history">
     <summary>Version history</summary>
     <dl>
+      <dt>1.12 &middot; 2026-12-31</dt><dd>Quotes in text: a brass line.</dd>
       <dt>1.11 &middot; 2026-12-26</dt><dd>Quotes on the shared card; a clip's whole card plays it; the brand tile as a use of the mark; bold card titles and the result line.</dd>
       <dt>1.10 &middot; 2026-12-26</dt><dd>One card for every list, with the brand tile for items without a picture.</dd>
       <dt>1.9 &middot; 2026-12-21</dt><dd>Logo files named as in the press folder, with the black logos with the name; the horizontal logo in the header; contents and essentials; Source Sans section numbers; Components and Photography sections with live examples; logo downloads; readable rule tables; font weights as used.</dd>

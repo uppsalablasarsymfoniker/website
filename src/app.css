@@ -233,4 +233,14 @@
   & strong {
     font-weight: 600;
   }
+
+  /* Profile §03, Quotes in text. */
+  & blockquote {
+    border-left: 4px solid var(--color-accent);
+    padding-left: --spacing(4);
+
+    & > * + * {
+      margin-top: 1em;
+    }
+  }
 }

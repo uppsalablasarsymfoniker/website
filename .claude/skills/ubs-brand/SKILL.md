@@ -88,6 +88,7 @@ Seven steps. Size, line-height, and letter-spacing travel together in one utilit
 - `text-h3` is weight 400 for running headings; card titles add `font-bold` (700).
 - Playfair is display-only; its hairlines break down below 20px. Never use `font-display` below `text-h3`.
 - Weight is not part of the scale — add `font-bold` explicitly where a step needs it.
+- **Quotes in text** (`blockquote` in Markdown, styled by `prose`): upright body text with a 4px brass line on the left and `pl-4` (`border-l-4 border-accent pl-4`). Never italic (italics mark titles of works, and there is no italic font file), never a red line (red means clickable), never a filled panel.
 
 ## Logo
 
