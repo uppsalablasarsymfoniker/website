@@ -6,17 +6,19 @@
     <meta name="robots" content="noindex" />
     <title>UBS – redigera webbplatsen</title>
     <style>
-      /* Sveltia has no setting for text on its login page, so this link sits
-         on top of it, above Sveltia's "Powered by" line. */
+      /* Sveltia has no setting for text on its login page, so the script
+         below moves this link into the sign-in screen, after its buttons. */
       #editor-help {
-        position: fixed;
-        bottom: 4rem;
-        left: 0;
-        right: 0;
-        z-index: 1;
+        margin: 1rem 0 0;
         text-align: center;
         font: 15px/1.4 "Source Sans 3", system-ui, sans-serif;
         color-scheme: light dark;
+      }
+      /* Sveltia pins "Powered by Sveltia CMS" to the bottom of the window,
+         so in a short window it covers the end of the sign-in screen; the
+         padding lets that end scroll clear of it. */
+      .container.app-frame {
+        padding-bottom: 4rem;
       }
       #editor-help a {
         color: light-dark(#1466b8, #90caf9);
@@ -30,14 +32,19 @@
       </a>
     </p>
     <script>
-      // Show the link only on Sveltia's sign-in screen: its start screen is
-      // the only .container.app-frame, and it has buttons only for signing
-      // in. Going by the screen, not by a stored sign-in, keeps the link
-      // right whatever the browser remembers. The observer catches each
-      // re-render.
+      // Show the link only on Sveltia's sign-in screen, placed right after its
+      // buttons so it never covers them: the start screen is the only
+      // .container.app-frame, and it has buttons only for signing in. Going
+      // by the screen, not by a stored sign-in, keeps the link right whatever
+      // the browser remembers. The observer catches each re-render; Sveltia
+      // throws the screen away on sign-in, and the link with it, so it is
+      // put back the next time the screen appears.
       const help = document.getElementById("editor-help");
       const update = () => {
-        help.hidden = !document.querySelector(".container.app-frame .buttons button");
+        const buttons = document.querySelector(".container.app-frame .buttons");
+        const signIn = buttons !== null && buttons.querySelector("button") !== null;
+        if (signIn && buttons.nextElementSibling !== help) buttons.after(help);
+        help.hidden = !signIn;
       };
       update();
       new MutationObserver(update).observe(document.body, {
