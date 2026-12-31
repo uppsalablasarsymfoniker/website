@@ -57,12 +57,12 @@ media_libraries:
           height: 1600
 
 # The text editor offers only what the site styles (decision 0034): no
-# Heading 1 (the page title is the only one), no code, no quotes (the prose
-# style has none), and no images in the text, which would skip the build's
-# resized copies. News has its own gallery field for pictures.
+# Heading 1 (the page title is the only one), no code, and no images in the
+# text, which would skip the build's resized copies. News has its own gallery
+# field for pictures.
 field_defaults:
   richtext:
-    buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list]
+    buttons: [bold, italic, link, heading-two, heading-three, bulleted-list, numbered-list, quote]
     editor_components: []
 
 i18n:

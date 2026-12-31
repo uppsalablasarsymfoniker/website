@@ -240,8 +240,9 @@ i18n:
   filters for competition results and for what the home page shows; videos
   and quotes as tables that can be edited several at a time.
 - **Text editor** — only the formatting the site styles: bold, italic, links,
-  headings 2 and 3, and lists. No quotes, and no images in the text; news has
-  its gallery ([0034](decisions/0034-text-editor-formatting.md)).
+  headings 2 and 3, lists, and quotes, which get the profile's brass line. No
+  images in the text; news has its gallery
+  ([0034](decisions/0034-text-editor-formatting.md)).
 - **Live-site links** — `site_url` (the preview address until the domain
   moves, #15) and a `preview_path` on every collection and page give each
   entry a "View on Live Site" button (#17). The English version gets `/en/`
