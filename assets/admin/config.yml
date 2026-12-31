@@ -345,17 +345,19 @@ collections:
     preview_path: "/om-oss/#sagt-om-oss"
     extension: toml
     format: toml
-    slug: "{{fields.year}}-{{fields.name}}"
+    # Sveltia shows a number with a thousands separator (2,016); `digits`,
+    # registered in index.html, keeps the year as written.
+    slug: "{{fields.year | digits}}-{{fields.name}}"
     identifier_field: name
-    summary: "{{fields.name}} ({{fields.year}})"
+    summary: "{{fields.name}} ({{fields.year | digits}})"
     sortable_fields:
       - { field: year, label: År, default_sort: desc }
       - name
     view_filters:
       - { label: Visas på startsidan, field: featured, pattern: true }
     table_columns:
-      - name
-      - year
+      - { field: name, label: Namn }
+      - { field: "{{year | digits}}", label: År }
       - featured
     bulk_edit: true
     editor: { preview: false }

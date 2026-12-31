@@ -54,5 +54,13 @@
     </script>
     <!-- Unversioned and without type="module", as Sveltia's docs recommend. -->
     <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+    <script>
+      // Keeps only the digits of a value, so a year reads 2016 and not with
+      // the thousands separator Sveltia gives numbers (2,016). Used in the
+      // quotes collection in config.yml.
+      CMS.registerStringTransformation("digits", (value) =>
+        String(value ?? "").replace(/\D/g, ""),
+      );
+    </script>
   </body>
 </html>
