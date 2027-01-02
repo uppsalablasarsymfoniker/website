@@ -3,4 +3,4 @@ title = "Tävlingar"
 summary = "Uppsala Blåsarsymfonikers resultat i SM, EM och VM i blåsmusik."
 +++
 
-Orkesterns resultat i SM, EM och VM i blåsmusik. Varje tävling har en nyhet med programmet och berättelsen från dagen.
+Orkesterns resultat i de blåsmusiktävlingar vi deltagit i. Klicka på en tävling för att läsa mer om den.
